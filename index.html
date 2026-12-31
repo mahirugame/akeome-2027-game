@@ -1174,7 +1174,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.3</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.3.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1216,7 +1216,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.3</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.3.1</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>実績18種＆おみくじ全7種</strong>（超レア羊神大吉）を集めよう。</p>
 
@@ -1372,12 +1372,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.3</div>
+        <div class="card-kicker">UPDATE LOG • v1.3.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
           <li class="log-item">
+            <strong>v1.3.1（軽量化＆安定化パッチ）</strong>
+            星空（最大60→3パス）・太陽ビーム（12→1パス）・花びら（16→2パス）のバッチ描画と花火スパークのfillRect化で毎フレームの描画コールを大幅削減。あわせてポインタキャプチャ確実解放（endDrag統合）、引き直し時の二重保存解消、タイトル復帰時のカウントダウン状態リセット、おみくじ図鑑等の波ダッシュ文字化け対策を実施。
+          </li>
+          <li class="log-item">
             <strong>v1.3（第3弾・おみくじ図鑑＆羊神大吉）</strong>
-            おみくじコレクション図鑑（全7種・超レア「令和9年 羊神大吉」＆厄払い「大凶」・ラッキーカラー/吉方角・コンプ率）、リザルト画面の「1日1回だけおみくじ引き直し」、プレイ中のベスト超え細線ゲージ、残り3・2・1の除夜の鐘カウントダウン演出を追加。あわせてR19〜R25（pagehide/pauseループ＆操作解除、音復帰ガード、PNG保存6秒保険＆花火位置補正、zoom基準点＆ビーム半径調整、共有URL整形・達成概要追記）を反映。
+            おみくじコレクション図鑑（全7種・超レア「令和9年 羊神大吉」＆厄払い「大凶」・ラッキーカラー/吉方角・コンプ率）、リザルト画面の「1日1回だけおみくじ引き直し」、プレイ中のベスト超え細線ゲージ、残り3・2・1の除夜の鐘カウントダウン演出を追加。あわせてR19-R25（pagehide/pauseループ＆操作解除、音復帰ガード、PNG保存6秒保険＆花火位置補正、zoom基準点＆ビーム半径調整、共有URL整形・達成概要追記）を反映。
           </li>
           <li class="log-item">
             <strong>v1.2.1（軽量化＆安定化パッチ）</strong>
@@ -1442,7 +1446,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const OMIKUJI_KEY = 'akeome2027_omikuji_v13';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.3';
+  const GAME_VERSION = 'v1.3.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1880,7 +1884,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
           } else if (t.kyou) {
             desc.textContent = '低スコア帯やまれなハズレ枠で出る厄払いレア';
           } else {
-            desc.textContent = t.min > 0 ? `換算スコア ${t.min.toLocaleString()}点〜で狙える` : 'プレイ完了で引ける定番運勢';
+            desc.textContent = t.min > 0 ? `換算スコア ${t.min.toLocaleString()}点以上で狙える` : 'プレイ完了で引ける定番運勢';
           }
           meta.appendChild(top);
           meta.appendChild(desc);
@@ -2406,6 +2410,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
   // Stars & ambient clouds
   let stars = [];
+  const starBuckets = [[], [], []];
   function initStars() {
     const count = liteMode ? 30 : 60;
     stars = Array.from({ length: count }, () => ({
@@ -2826,7 +2831,6 @@ html.lite-mode .achieve-toast{box-shadow:none}
       omikujiDex.redrawDate = getTodayStampKey();
       lastOmikuji = drawOmikuji(score, true);
       recordOmikuji(lastOmikuji);
-      saveOmikujiDex();
       applyOmikujiSlip(lastOmikuji, true);
       if (ui.nextGoalHint) ui.nextGoalHint.textContent = buildNextGoalHint();
       if (lastOmikuji.rare) {
@@ -3229,6 +3233,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     paused = false;
     hitstopTimer = 0;
     zoomPunch = 0;
+    countdownFlash = 0;
+    lastCountdownBell = 4;
     items = [];
     feverTimer = 0;
     shieldCount = 0;
@@ -3885,14 +3891,25 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.fillStyle = cachedSkyGrad;
     ctx.fillRect(0, 0, W, horizonY + 4);
 
-    // Twinkling stars (fade gently as dawn arrives)
+    // Twinkling stars (3 alpha buckets, reused arrays to avoid GC)
     const starAlpha = clamp(1 - rawProg * 0.85, 0.1, 1);
     ctx.fillStyle = '#fff9df';
+    starBuckets[0].length = 0; starBuckets[1].length = 0; starBuckets[2].length = 0;
     for (const s of stars) {
       const tw = 0.35 + 0.65 * Math.abs(Math.sin(bgClock * s.speed + s.phase));
-      ctx.globalAlpha = tw * starAlpha;
+      starBuckets[tw < 0.56 ? 0 : tw < 0.78 ? 1 : 2].push(s);
+    }
+    const bMult = [0.45, 0.68, 0.92];
+    for (let bi = 0; bi < 3; bi++) {
+      const bucket = starBuckets[bi];
+      if (!bucket.length) continue;
+      ctx.globalAlpha = bMult[bi] * starAlpha;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      for (let j = 0; j < bucket.length; j++) {
+        const s = bucket[j];
+        ctx.moveTo(s.x + s.r, s.y);
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      }
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -3911,15 +3928,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
       const rayCount = liteMode ? 6 : 12;
       const rayLen = Math.hypot(W * 0.5, horizonY) * 1.05;
       ctx.fillStyle = `rgba(255,226,122,${beamAlpha})`;
+      const step = (Math.PI * 2) / rayCount;
+      ctx.beginPath();
       for (let i = 0; i < rayCount; i++) {
-        ctx.rotate((Math.PI * 2) / rayCount);
-        ctx.beginPath();
+        ctx.rotate(step);
         ctx.moveTo(0, 0);
         ctx.lineTo(-rayLen * 0.08, -rayLen);
         ctx.lineTo(rayLen * 0.08, -rayLen);
         ctx.closePath();
-        ctx.fill();
       }
+      ctx.fill();
       ctx.restore();
     }
 
@@ -4480,12 +4498,19 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     drawSkyAndScenery();
 
-    // Ambient gold/sakura petals
-    for (const p of petals) {
-      ctx.fillStyle = p.gold ? 'rgba(255,220,115,0.65)' : 'rgba(255,190,210,0.58)';
+    // Ambient gold/sakura petals (2 batched paths)
+    for (let gi = 0; gi < 2; gi++) {
+      const isGold = gi === 0;
+      ctx.fillStyle = isGold ? 'rgba(255,220,115,0.65)' : 'rgba(255,190,210,0.58)';
       ctx.beginPath();
-      ctx.ellipse(p.x, p.y, p.s, p.s * 0.55, p.rot, 0, Math.PI * 2);
-      ctx.fill();
+      let any = false;
+      for (const p of petals) {
+        if (p.gold !== isGold) continue;
+        any = true;
+        ctx.moveTo(p.x + p.s * Math.cos(p.rot), p.y + p.s * Math.sin(p.rot));
+        ctx.ellipse(p.x, p.y, p.s, p.s * 0.55, p.rot, 0, Math.PI * 2);
+      }
+      if (any) ctx.fill();
     }
 
     // Falling items
@@ -4513,9 +4538,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
       const a = clamp(p.life / p.maxLife, 0, 1);
       ctx.globalAlpha = a;
       ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * (p.spark ? 0.6 + a * 0.6 : 1), 0, Math.PI * 2);
-      ctx.fill();
+      if (p.spark) {
+        const sz = p.size * (0.6 + a * 0.6);
+        ctx.fillRect(p.x - sz, p.y - sz, sz * 2, sz * 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.globalAlpha = 1;
 
@@ -4523,10 +4553,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.textAlign = 'center';
     ctx.lineWidth = 4;
     ctx.strokeStyle = 'rgba(24,10,36,0.85)';
+    let lastFontSize = -1;
     for (const t of floatingTexts) {
       const a = clamp(t.life / t.maxLife, 0, 1);
       ctx.globalAlpha = a;
-      ctx.font = `900 ${t.size}px sans-serif`;
+      if (lastFontSize !== t.size) {
+        lastFontSize = t.size;
+        ctx.font = `900 ${t.size}px sans-serif`;
+      }
       if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
       const halfW = Math.min(W * 0.45, t.textHalf);
       const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
@@ -4592,8 +4626,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function clearHeldInputs() {
     keys.left = false;
     keys.right = false;
-    dragging = false;
-    arenaPointerId = null;
+    endDrag();
     if (typeof resetLeftBtn === 'function') resetLeftBtn();
     if (typeof resetRightBtn === 'function') resetRightBtn();
   }
