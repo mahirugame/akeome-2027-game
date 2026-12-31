@@ -161,7 +161,9 @@ body{
 }
 #scoreVal{color:var(--gold)}
 #timeVal.urgent{color:#ff7b7b;animation:pulse 0.55s ease-in-out infinite alternate}
+#timeVal.urgent-pop{animation:timeBounce 0.36s ease-out}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes timeBounce{0%{transform:scale(1.38)}100%{transform:scale(1)}}
 
 /* Fever bar */
 .fever-strip{
@@ -929,24 +931,145 @@ html.lite-mode .achieve-toast{box-shadow:none}
 }
 .dex-tabs{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
   margin:6px 0 8px;
 }
 .dex-tab{
   border:1px solid rgba(255,215,107,0.28);
   background:rgba(255,255,255,0.06);
   color:#dfd0f4;
-  font-size:11.5px;
+  font-size:10.5px;
   font-weight:900;
-  padding:7px 6px;
+  padding:7px 4px;
   border-radius:11px;
   cursor:pointer;
+  white-space:nowrap;
 }
 .dex-tab.active{
   background:linear-gradient(145deg,rgba(255,215,107,0.28),rgba(230,57,70,0.22));
   border-color:var(--gold);
   color:#fff6d6;
+}
+.wardrobe-preview-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  margin:0 0 8px;
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,215,107,0.12),rgba(25,15,50,0.45));
+  border:1px solid rgba(255,215,107,0.34);
+  text-align:left;
+}
+.wardrobe-canvas{
+  width:80px;
+  height:64px;
+  flex:0 0 80px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#25164b,#5a1e52 60%,#e36b55);
+  border:1px solid rgba(255,215,107,0.4);
+}
+.wardrobe-preview-info{min-width:0;flex:1}
+.wardrobe-preview-title{font-size:12px;font-weight:900;color:#fff6d6;line-height:1.25}
+.wardrobe-preview-sub{font-size:10px;color:#dfd0f4;line-height:1.35;margin-top:2px}
+.wardrobe-sec-title{
+  font-size:10.5px;
+  font-weight:900;
+  color:#ffe39a;
+  text-align:left;
+  margin:6px 0 4px;
+  letter-spacing:0.04em;
+}
+.wardrobe-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:5px;
+  margin-bottom:6px;
+}
+.wardrobe-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  text-align:left;
+  padding:6px 7px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  color:#d9cae9;
+  cursor:pointer;
+  font-family:inherit;
+  min-width:0;
+}
+.wardrobe-item.locked{opacity:0.55;cursor:default}
+.wardrobe-item.equipped{
+  background:linear-gradient(145deg,rgba(255,215,107,0.26),rgba(230,57,70,0.18));
+  border-color:var(--gold);
+  color:#fff6d6;
+}
+.wardrobe-swatch{
+  flex:0 0 24px;
+  height:24px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  border:1px solid rgba(255,255,255,0.28);
+  line-height:1;
+}
+.wardrobe-meta{min-width:0;flex:1}
+.wardrobe-name{font-size:10.5px;font-weight:900;color:#fff6d6;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wardrobe-cond{font-size:9px;color:#cfbfea;line-height:1.25;margin-top:1px}
+.motto-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:8px 0 10px;
+  padding:7px 8px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,215,107,0.25);
+}
+.motto-row label{font-size:10px;font-weight:900;color:#ffe39a;white-space:nowrap}
+.motto-input{
+  flex:1;
+  min-width:0;
+  padding:5px 8px;
+  border-radius:8px;
+  border:1px solid rgba(255,215,107,0.35);
+  background:rgba(16,10,32,0.72);
+  color:#fff8e8;
+  font-size:12px;
+  font-weight:700;
+}
+.style-badge{
+  display:inline-block;
+  margin:4px 4px 0;
+  padding:2px 9px;
+  border-radius:999px;
+  background:rgba(114,239,221,0.16);
+  border:1px solid rgba(114,239,221,0.5);
+  color:#d9fff8;
+  font-size:10.5px;
+  font-weight:900;
+}
+.break-memo{
+  margin:-4px 0 8px;
+  font-size:10px;
+  color:#e2d4f5;
+  line-height:1.35;
+}
+.copy-fallback-box{
+  width:100%;
+  margin-top:6px;
+  padding:6px 8px;
+  border-radius:10px;
+  border:1px solid rgba(255,215,107,0.45);
+  background:rgba(16,10,32,0.86);
+  color:#fff6d6;
+  font-size:11px;
+  line-height:1.4;
+  resize:none;
 }
 .omikuji-grid{
   display:grid;
@@ -1091,6 +1214,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
   .pad-btn{flex:0 0 54px;height:38px}
   .btn-row-3 .btn-secondary{font-size:11px;padding:8px 4px}
   .trophy-grid{grid-template-columns:1fr}
+  .wardrobe-grid{grid-template-columns:1fr}
+  .title-actions-row .btn-secondary{padding:7px 4px;font-size:11px}
+  .omikuji-actions{flex-wrap:wrap}
 }
 @media(max-width:350px) and (max-height:600px){
   .overlay{padding:8px}
@@ -1174,7 +1300,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.3.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.4</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1216,9 +1342,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.3.1</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.4</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>実績18種＆おみくじ全7種</strong>（超レア羊神大吉）を集めよう。</p>
+        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
         <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
           <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
@@ -1274,6 +1400,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
         <div class="title-actions-row">
           <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/18</button>
           <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ おみくじ 0/7</button>
+          <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 きせかえ</button>
         </div>
         <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー</p>
       </div>
@@ -1287,6 +1414,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
         <div>
           <span id="newRecordBadge" class="new-record" hidden>NEW RECORD!</span>
           <span id="goalStampBadge" class="stamp-badge" hidden>目標未達成</span>
+          <span id="styleBadge" class="style-badge" hidden>🌅 初日の出ランナー</span>
         </div>
         <div><button type="button" class="title-chip" id="resultTitleChip" style="cursor:pointer">称号：2027チャレンジャー</button></div>
 
@@ -1298,10 +1426,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
           <div class="omikuji-actions">
             <button type="button" class="omikuji-mini-btn" id="redrawOmikujiBtn">🔄 引き直す（本日あと1回）</button>
             <button type="button" class="omikuji-mini-btn" id="resOpenOmikujiBtn">図鑑 0/7</button>
+            <button type="button" class="omikuji-mini-btn" id="resOpenWardrobeBtn">🐑 きせかえ</button>
           </div>
         </div>
 
         <div class="next-hint" id="nextGoalHint" hidden></div>
+        <div class="break-memo" id="breakMemo" hidden></div>
 
         <div class="result-stats">
           <div class="rstat"><small>SCORE</small><b id="resScore">0</b></div>
@@ -1321,17 +1451,19 @@ html.lite-mode .achieve-toast{box-shadow:none}
           <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
         </div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
+        <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
       </div>
     </div>
 
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.3</div>
+        <div class="card-kicker">COLLECTION DEX • v1.4</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績 0/18</button>
           <button type="button" class="dex-tab" id="tabOmikujiBtn" role="tab" aria-selected="false">⛩ おみくじ 0/7</button>
+          <button type="button" class="dex-tab" id="tabWardrobeBtn" role="tab" aria-selected="false">🐑 きせかえ</button>
         </div>
         <div class="trophy-summary">
           <div class="trophy-summary-row">
@@ -1349,6 +1481,23 @@ html.lite-mode .achieve-toast{box-shadow:none}
         </div>
         <div id="omikujiTabPanel" hidden>
           <div class="omikuji-grid" id="omikujiGrid"></div>
+        </div>
+        <div id="wardrobeTabPanel" hidden>
+          <div class="wardrobe-preview-box">
+            <canvas id="wardrobePreview" class="wardrobe-canvas" width="160" height="128" aria-label="羊のきせかえプレビュー"></canvas>
+            <div class="wardrobe-preview-info">
+              <div class="wardrobe-preview-title" id="wardrobeEquippedTitle">白もこ羊 × なし</div>
+              <div class="wardrobe-preview-sub" id="wardrobeEquippedSub">累計スコア・プレイ回数・実績・おみくじ発見で装いが解放！</div>
+            </div>
+          </div>
+          <div class="wardrobe-sec-title">毛色・テーマ（6種）</div>
+          <div class="wardrobe-grid" id="skinGrid"></div>
+          <div class="wardrobe-sec-title">帽子・かざり（7種）</div>
+          <div class="wardrobe-grid" id="hatGrid"></div>
+          <div class="motto-row">
+            <label for="mottoInput">今年の抱負</label>
+            <input id="mottoInput" class="motto-input" type="text" maxlength="14" placeholder="任意・PNG隅に印字（例：健康第一！）">
+          </div>
         </div>
         <p class="trophy-stats-line" id="trophyStatsLine">累計プレイ 0回 ｜ 累計キャッチ 0個</p>
         <button type="button" class="btn-primary" id="closeTrophyBtn">閉じる</button>
@@ -1372,9 +1521,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.3.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.4</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.4（第4弾・羊のきせかえ図鑑＆書き初め抱負）</strong>
+            羊のきせかえ（毛色6種・帽子7種＝計13種）を図鑑第3タブに追加！リアルタイムプレビュー付きで、累計プレイ/キャッチ/実績/おみくじ発見数に応じて自動解放され、本編とリザルトPNGに反映されます。あわせて「今年のひとこと抱負」書き初め印字、三が日セット成立ボーナス（+300）、プレイスタイル1行バッジ、こたつ小休憩メモを追加。さらにR26-R34（非表示時トースト退避、超レア羊神大吉の引き直し誤タップ防止、大凶引き直し厄落とし保証＆0時またぎ更新、共有文に吉方角/カラー追加＆長押しコピー救済、カウントダウン鐘D4化＆優先枠強化＆数字バウンス、高負荷時パーティクル軽量化、PNG四隅十字星、次目標ヒントの達成率順ソート）を反映。
+          </li>
           <li class="log-item">
             <strong>v1.3.1（軽量化＆安定化パッチ）</strong>
             星空（最大60→3パス）・太陽ビーム（12→1パス）・花びら（16→2パス）のバッチ描画と花火スパークのfillRect化で毎フレームの描画コールを大幅削減。あわせてポインタキャプチャ確実解放（endDrag統合）、引き直し時の二重保存解消、タイトル復帰時のカウントダウン状態リセット、おみくじ図鑑等の波ダッシュ文字化け対策を実施。
@@ -1444,9 +1597,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const STATS_KEY = 'akeome2027_stats_v12';
   const GOAL_KEY = 'akeome2027_goal_v12';
   const OMIKUJI_KEY = 'akeome2027_omikuji_v13';
+  const WARDROBE_KEY = 'akeome2027_wardrobe_v14';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.3.1';
+  const GAME_VERSION = 'v1.4';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1541,13 +1695,22 @@ html.lite-mode .achieve-toast{box-shadow:none}
     achieveToast: $('achieveToast'),
     openTrophyBtn: $('openTrophyBtn'),
     openOmikujiBtn: $('openOmikujiBtn'),
+    openWardrobeBtn: $('openWardrobeBtn'),
     logOpenTrophyBtn: $('logOpenTrophyBtn'),
     trophyOverlay: $('trophyOverlay'),
     dexHeading: $('dexHeading'),
     tabTrophyBtn: $('tabTrophyBtn'),
     tabOmikujiBtn: $('tabOmikujiBtn'),
+    tabWardrobeBtn: $('tabWardrobeBtn'),
     trophyTabPanel: $('trophyTabPanel'),
     omikujiTabPanel: $('omikujiTabPanel'),
+    wardrobeTabPanel: $('wardrobeTabPanel'),
+    wardrobePreview: $('wardrobePreview'),
+    wardrobeEquippedTitle: $('wardrobeEquippedTitle'),
+    wardrobeEquippedSub: $('wardrobeEquippedSub'),
+    skinGrid: $('skinGrid'),
+    hatGrid: $('hatGrid'),
+    mottoInput: $('mottoInput'),
     stampBookTitle: $('stampBookTitle'),
     omikujiGrid: $('omikujiGrid'),
     closeTrophyBtn: $('closeTrophyBtn'),
@@ -1558,7 +1721,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
     trophyGrid: $('trophyGrid'),
     trophyStatsLine: $('trophyStatsLine'),
     goalStampBadge: $('goalStampBadge'),
+    styleBadge: $('styleBadge'),
     nextGoalHint: $('nextGoalHint'),
+    breakMemo: $('breakMemo'),
     bestRelaxed: $('bestRelaxed'),
     bestNormal: $('bestNormal'),
     bestHot: $('bestHot'),
@@ -1588,10 +1753,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     omikujiMeta: $('omikujiMeta'),
     redrawOmikujiBtn: $('redrawOmikujiBtn'),
     resOpenOmikujiBtn: $('resOpenOmikujiBtn'),
+    resOpenWardrobeBtn: $('resOpenWardrobeBtn'),
     resScore: $('resScore'),
     resCombo: $('resCombo'),
     resBest: $('resBest'),
     shareToast: $('shareToast'),
+    copyFallbackBox: $('copyFallbackBox'),
   };
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
   const goalChips = Array.from(document.querySelectorAll('.goal-chip'));
@@ -1613,6 +1780,72 @@ html.lite-mode .achieve-toast{box-shadow:none}
     redrawDate: '',
   };
   let activeDexTab = 'trophy';
+  let wardrobe = { skin: 'white', hat: 'none', motto: '' };
+  let sessionPlays = 0;
+
+  const SKIN_DEFS = [
+    {
+      id: 'white', name: '白もこ羊', cond: '初期解放',
+      wool: '#fffaf0', stroke: '#e6d5bd', face: '#f8e6cf', ear: '#5c3c44', leg: '#4c323a', ribbon: '#e63946', bell: '#ffd76b',
+      unlocked: () => true,
+    },
+    {
+      id: 'sakura', name: '桜もち羊', cond: '累計キャッチ30個 or 実績2個',
+      wool: '#ffe8f0', stroke: '#f0a6c0', face: '#fff0f3', ear: '#8a3d56', leg: '#7a344c', ribbon: '#d6336c', bell: '#ffe066',
+      unlocked: () => playerStats.totalCaught >= 30 || unlockedTitles.length >= 2,
+    },
+    {
+      id: 'matcha', name: '宇治抹茶羊', cond: '累計プレイ2回',
+      wool: '#dff2d8', stroke: '#7fb069', face: '#f6ebd4', ear: '#4a5d3e', leg: '#3e4f34', ribbon: '#d9480f', bell: '#ffd76b',
+      unlocked: () => playerStats.plays >= 2,
+    },
+    {
+      id: 'sora', name: '初富士そら羊', cond: 'おみくじ3種発見',
+      wool: '#e3f2fd', stroke: '#64b5f6', face: '#f7ece0', ear: '#2c4c7c', leg: '#26416b', ribbon: '#ff6b6b', bell: '#ffd76b',
+      unlocked: () => getFoundOmikujiCount() >= 3,
+    },
+    {
+      id: 'shrine', name: '紅白神社羊', cond: '累計プレイ5回 or 実績5個',
+      wool: '#fff1f0', stroke: '#e63946', face: '#fceadb', ear: '#8b1e2d', leg: '#6e1a28', ribbon: '#ffd76b', bell: '#ff8c42',
+      unlocked: () => playerStats.plays >= 5 || unlockedTitles.length >= 5,
+    },
+    {
+      id: 'gold', name: '黄金福羊', cond: '最高ベスト6,000点 or 羊神大吉',
+      wool: '#ffe999', stroke: '#d97706', face: '#fff4cc', ear: '#8a4b08', leg: '#753f06', ribbon: '#b91c34', bell: '#fff6b0',
+      unlocked: () => getOverallBestScore() >= 6000 || (omikujiDex.counts.sheep_god || 0) > 0,
+    },
+  ];
+  const HAT_DEFS = [
+    { id: 'none',        icon: '－', name: 'なし',               cond: '初期解放', unlocked: () => true },
+    { id: 'mikan',       icon: '🍊', name: 'のせみかん',         cond: '初期解放', unlocked: () => true },
+    { id: 'hachimaki',   icon: '🎀', name: '紅白はちまき',       cond: '累計プレイ1回', unlocked: () => playerStats.plays >= 1 },
+    { id: 'kagamimochi', icon: '🎍', name: 'ミニ鏡餅帽',         cond: '最高ベスト2,500点', unlocked: () => getOverallBestScore() >= 2500 },
+    { id: 'eboshi',      icon: '🎩', name: '神主えぼし',         cond: 'おみくじ3種発見', unlocked: () => getFoundOmikujiCount() >= 3 },
+    { id: 'daruma',      icon: '🧧', name: 'だるまカチューシャ', cond: '累計キャッチ100個', unlocked: () => playerStats.totalCaught >= 100 },
+    { id: 'crown',       icon: '👑', name: '初日の出クラウン',   cond: '実績8個 or 羊神大吉', unlocked: () => unlockedTitles.length >= 8 || (omikujiDex.counts.sheep_god || 0) > 0 },
+  ];
+  const validSkinIds = new Set(SKIN_DEFS.map(s => s.id));
+  const validHatIds = new Set(HAT_DEFS.map(h => h.id));
+  function getOverallBestScore() {
+    return Math.max(bestByMode.relaxed || 0, bestByMode.normal || 0, bestByMode.hot || 0);
+  }
+  function sanitizeMotto(raw) {
+    return String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim().slice(0, 14);
+  }
+  function getActiveSkinDef() {
+    const found = SKIN_DEFS.find(s => s.id === wardrobe.skin);
+    return found && found.unlocked() ? found : SKIN_DEFS[0];
+  }
+  function getActiveHatDef() {
+    const found = HAT_DEFS.find(h => h.id === wardrobe.hat);
+    return found && found.unlocked() ? found : HAT_DEFS[0];
+  }
+  function getUnlockedWardrobeCount() {
+    return SKIN_DEFS.filter(s => s.unlocked()).length + HAT_DEFS.filter(h => h.unlocked()).length;
+  }
+  function saveWardrobe() {
+    try { localStorage.setItem(WARDROBE_KEY, JSON.stringify(wardrobe)); } catch (_) {}
+  }
 
   // Omikuji table (7 tiers including ultra-rare Sheep God Daikichi & humorous Daikyo charm)
   const OMIKUJI_TABLE = [
@@ -1733,7 +1966,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
         omikujiDex.redrawDate = rawOm.redrawDate;
       }
     }
+    const rawW = JSON.parse(localStorage.getItem(WARDROBE_KEY) || '{}');
+    if (rawW && typeof rawW === 'object') {
+      if (typeof rawW.skin === 'string' && validSkinIds.has(rawW.skin)) wardrobe.skin = rawW.skin;
+      if (typeof rawW.hat === 'string' && validHatIds.has(rawW.hat)) wardrobe.hat = rawW.hat;
+      if (typeof rawW.motto === 'string') wardrobe.motto = sanitizeMotto(rawW.motto);
+    }
   } catch (_) {}
+  if (!getActiveSkinDef()) wardrobe.skin = 'white';
+  if (!getActiveHatDef()) wardrobe.hat = 'none';
+  if (ui.mottoInput) ui.mottoInput.value = wardrobe.motto;
   function saveOmikujiDex() {
     try { localStorage.setItem(OMIKUJI_KEY, JSON.stringify(omikujiDex)); } catch (_) {}
   }
@@ -1760,6 +2002,25 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
   }
   ui.nickInput.value = savedNick;
+  let mottoSaveTimer = 0;
+  function persistMotto() {
+    clearTimeout(mottoSaveTimer);
+    mottoSaveTimer = 0;
+    if (!ui.mottoInput) return;
+    const next = sanitizeMotto(ui.mottoInput.value);
+    if (next !== ui.mottoInput.value) ui.mottoInput.value = next;
+    wardrobe.motto = next;
+    saveWardrobe();
+    if (activeDexTab === 'wardrobe' && ui.trophyOverlay && !ui.trophyOverlay.hidden) renderWardrobePreview();
+  }
+  if (ui.mottoInput) {
+    ui.mottoInput.addEventListener('input', () => {
+      clearTimeout(mottoSaveTimer);
+      mottoSaveTimer = setTimeout(persistMotto, 350);
+    });
+    ui.mottoInput.addEventListener('change', persistMotto);
+    ui.mottoInput.addEventListener('blur', persistMotto);
+  }
   const getModeCfg = () => MODES[currentModeId] || MODES.normal;
   const getBestScore = () => bestByMode[currentModeId] || 0;
   function syncGoalChips() {
@@ -1793,9 +2054,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const omText = `${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
     if (ui.openTrophyBtn) ui.openTrophyBtn.textContent = `🏆 実績 ${dexText}`;
     if (ui.openOmikujiBtn) ui.openOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
+    if (ui.openWardrobeBtn) ui.openWardrobeBtn.textContent = `🐑 装い ${getUnlockedWardrobeCount()}/${SKIN_DEFS.length + HAT_DEFS.length}`;
     if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.textContent = `図鑑 ${omText}`;
     if (ui.tabTrophyBtn) ui.tabTrophyBtn.textContent = `🏆 実績 ${dexText}`;
     if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
+    if (ui.tabWardrobeBtn) ui.tabWardrobeBtn.textContent = `🐑 きせかえ`;
     ui.titleDexHint.textContent = 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー';
     ui.logTitleDex.textContent = `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`;
   }
@@ -1803,12 +2066,15 @@ html.lite-mode .achieve-toast{box-shadow:none}
   // Achievement toast queue (non-blocking, zero backdrop-filter)
   let toastQueue = [];
   let toastTimer = 0;
+  let activeToastMsg = '';
   function showNextToast() {
     if (!ui.achieveToast || toastTimer || toastQueue.length === 0) return;
     const msg = toastQueue.shift();
+    activeToastMsg = msg;
     ui.achieveToast.textContent = msg;
     ui.achieveToast.classList.add('show');
     toastTimer = setTimeout(() => {
+      activeToastMsg = '';
       ui.achieveToast.classList.remove('show');
       toastTimer = setTimeout(() => {
         toastTimer = 0;
@@ -1825,24 +2091,272 @@ html.lite-mode .achieve-toast{box-shadow:none}
     clearTimeout(toastTimer);
     toastTimer = 0;
     if (ui.achieveToast) ui.achieveToast.classList.remove('show');
-    if (dropQueue) toastQueue = [];
+    if (dropQueue) {
+      activeToastMsg = '';
+      toastQueue = [];
+    } else if (activeToastMsg) {
+      // R26: preserve currently displayed toast across visibility pauses
+      toastQueue.unshift(activeToastMsg);
+      activeToastMsg = '';
+    }
+  }
+
+  // Shared cute hat renderer (gameplay + preview + PNG)
+  function drawSheepHat(c, hatId, topY, scale = 1) {
+    c.save();
+    c.translate(0, topY);
+    c.scale(scale, scale);
+    if (hatId === 'crown') {
+      c.fillStyle = '#ffd76b';
+      c.strokeStyle = '#b46a10';
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.moveTo(-10, 0); c.lineTo(-12, -12); c.lineTo(-4, -5);
+      c.lineTo(0, -15); c.lineTo(4, -5); c.lineTo(12, -12); c.lineTo(10, 0);
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#e63946';
+      c.beginPath(); c.arc(0, -4, 2.2, 0, Math.PI * 2); c.fill();
+    } else if (hatId === 'mikan') {
+      c.fillStyle = '#ff8c24';
+      c.strokeStyle = '#c2410c';
+      c.lineWidth = 1;
+      c.beginPath(); c.ellipse(0, -4, 7.5, 5.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#38a169';
+      c.beginPath(); c.ellipse(4.2, -10.2, 4.4, 2.2, -0.45, 0, Math.PI * 2); c.fill();
+    } else if (hatId === 'hachimaki') {
+      c.fillStyle = '#ffffff';
+      c.strokeStyle = '#e63946';
+      c.lineWidth = 1.4;
+      c.fillRect(-15, 2, 30, 5.5);
+      c.strokeRect(-15, 2, 30, 5.5);
+      c.fillStyle = '#e63946';
+      c.beginPath(); c.arc(0, 4.8, 2.6, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.moveTo(15, 4); c.lineTo(22, 0); c.lineTo(20, 8); c.closePath(); c.fill();
+    } else if (hatId === 'kagamimochi') {
+      c.fillStyle = '#fffcf5';
+      c.strokeStyle = '#dfd0b8';
+      c.lineWidth = 1.2;
+      c.beginPath(); c.ellipse(0, -1, 10.5, 5.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -7, 7.2, 4.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#ff8c24';
+      c.beginPath(); c.arc(0, -12, 3.6, 0, Math.PI * 2); c.fill();
+    } else if (hatId === 'eboshi') {
+      c.fillStyle = '#1f1636';
+      c.strokeStyle = '#ffd76b';
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.moveTo(-10, 1); c.quadraticCurveTo(-8, -17, 1, -18);
+      c.quadraticCurveTo(10, -17, 10, 1); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = '#e63946';
+      c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-9, -1); c.lineTo(9, -1); c.stroke();
+    } else if (hatId === 'daruma') {
+      c.strokeStyle = '#e63946';
+      c.lineWidth = 2.6;
+      c.beginPath(); c.arc(0, 8, 15, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+      for (const sx of [-10, 10]) {
+        c.fillStyle = '#d62839';
+        c.strokeStyle = '#ffd76b';
+        c.lineWidth = 1.1;
+        c.beginPath(); c.arc(sx, -5, 5.4, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#fff1d9';
+        c.beginPath(); c.ellipse(sx, -5.8, 3.1, 2.2, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#24141d';
+        c.beginPath(); c.arc(sx - 1.1, -5.8, 0.9, 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.restore();
+  }
+  function renderWardrobePreview() {
+    const cv = ui.wardrobePreview;
+    if (!cv) return;
+    const pc = cv.getContext('2d');
+    if (!pc) return;
+    const skin = getActiveSkinDef();
+    const hat = getActiveHatDef();
+    const hatId = crownUnlocked && hat.id === 'none' ? 'crown' : hat.id;
+    pc.clearRect(0, 0, cv.width, cv.height);
+    const sunG = pc.createRadialGradient(80, 96, 8, 80, 96, 56);
+    sunG.addColorStop(0, 'rgba(255,244,175,0.92)');
+    sunG.addColorStop(0.55, 'rgba(255,170,70,0.45)');
+    sunG.addColorStop(1, 'rgba(255,120,60,0)');
+    pc.fillStyle = sunG;
+    pc.beginPath(); pc.arc(80, 96, 56, 0, Math.PI * 2); pc.fill();
+
+    pc.save();
+    pc.translate(80, 108);
+    pc.scale(1.42, 1.42);
+    pc.fillStyle = skin.leg;
+    pc.fillRect(-13, -6, 7, 13);
+    pc.fillRect(6, -6, 7, 13);
+    pc.fillStyle = skin.wool;
+    pc.strokeStyle = skin.stroke;
+    pc.lineWidth = 1.4;
+    pc.beginPath();
+    for (const [px, py, pr] of [[-16, -15, 13], [0, -23, 16], [16, -15, 13], [-9, -5, 12], [9, -5, 12], [0, -12, 15]]) {
+      pc.moveTo(px + pr, py); pc.arc(px, py, pr, 0, Math.PI * 2);
+    }
+    pc.fill(); pc.stroke();
+    pc.strokeStyle = skin.ribbon;
+    pc.lineWidth = 3.5;
+    pc.beginPath(); pc.arc(0, -16, 14, 0.28, Math.PI - 0.28); pc.stroke();
+    pc.fillStyle = skin.bell;
+    pc.beginPath(); pc.arc(0, -2.5, 4.4, 0, Math.PI * 2); pc.fill();
+    pc.fillStyle = skin.ear;
+    pc.beginPath();
+    pc.ellipse(-17, -27, 7, 4, -0.45, 0, Math.PI * 2);
+    pc.ellipse(17, -27, 7, 4, 0.45, 0, Math.PI * 2);
+    pc.fill();
+    pc.fillStyle = skin.face;
+    pc.beginPath(); pc.ellipse(0, -22, 13.5, 11.5, 0, 0, Math.PI * 2); pc.fill();
+    pc.fillStyle = skin.wool;
+    pc.beginPath();
+    pc.arc(-5, -33, 6.2, 0, Math.PI * 2);
+    pc.arc(2, -34.5, 7, 0, Math.PI * 2);
+    pc.arc(7.5, -32, 5.5, 0, Math.PI * 2);
+    pc.fill();
+    pc.strokeStyle = '#e5a52a'; pc.lineWidth = 2.6; pc.lineCap = 'round';
+    pc.beginPath(); pc.arc(-11.5, -33, 4.2, Math.PI * 0.6, Math.PI * 1.9); pc.stroke();
+    pc.beginPath(); pc.arc(11.5, -33, 4.2, Math.PI * 1.1, Math.PI * 2.4); pc.stroke();
+    pc.fillStyle = 'rgba(255,120,130,0.48)';
+    pc.beginPath(); pc.ellipse(-7.5, -19, 3.2, 1.9, 0, 0, Math.PI * 2); pc.ellipse(7.5, -19, 3.2, 1.9, 0, 0, Math.PI * 2); pc.fill();
+    pc.fillStyle = '#2d1a24';
+    pc.beginPath(); pc.arc(-5.2, -23, 2, 0, Math.PI * 2); pc.arc(5.2, -23, 2, 0, Math.PI * 2); pc.fill();
+    pc.fillStyle = '#ffffff';
+    pc.beginPath(); pc.arc(-4.6, -23.7, 0.8, 0, Math.PI * 2); pc.arc(5.8, -23.7, 0.8, 0, Math.PI * 2); pc.fill();
+    pc.strokeStyle = '#4a2932'; pc.lineWidth = 1.4;
+    pc.beginPath(); pc.arc(0, -19.5, 2.8, 0.2, Math.PI - 0.2); pc.stroke();
+    if (hatId !== 'none') drawSheepHat(pc, hatId, -37, 0.92);
+    pc.restore();
+
+    if (ui.wardrobeEquippedTitle) {
+      const hatLabel = crownUnlocked && hat.id === 'none' ? '隠し黄金王冠' : hat.name;
+      ui.wardrobeEquippedTitle.textContent = `${skin.name} × ${hatLabel}`;
+    }
+    if (ui.wardrobeEquippedSub) {
+      ui.wardrobeEquippedSub.textContent = wardrobe.motto
+        ? `抱負「${wardrobe.motto}」（PNG保存カードに印字）`
+        : '本編の羊＆リザルトPNGにそのまま反映されます！';
+    }
   }
 
   // Trophy Dex renderer (safe DOM creation, no innerHTML)
   function renderTrophyDex() {
     const isOmikuji = activeDexTab === 'omikuji';
+    const isWardrobe = activeDexTab === 'wardrobe';
+    const isTrophy = !isOmikuji && !isWardrobe;
     if (ui.tabTrophyBtn) {
-      ui.tabTrophyBtn.classList.toggle('active', !isOmikuji);
-      ui.tabTrophyBtn.setAttribute('aria-selected', String(!isOmikuji));
+      ui.tabTrophyBtn.classList.toggle('active', isTrophy);
+      ui.tabTrophyBtn.setAttribute('aria-selected', String(isTrophy));
     }
     if (ui.tabOmikujiBtn) {
       ui.tabOmikujiBtn.classList.toggle('active', isOmikuji);
       ui.tabOmikujiBtn.setAttribute('aria-selected', String(isOmikuji));
     }
-    if (ui.trophyTabPanel) ui.trophyTabPanel.hidden = isOmikuji;
+    if (ui.tabWardrobeBtn) {
+      ui.tabWardrobeBtn.classList.toggle('active', isWardrobe);
+      ui.tabWardrobeBtn.setAttribute('aria-selected', String(isWardrobe));
+    }
+    if (ui.trophyTabPanel) ui.trophyTabPanel.hidden = !isTrophy;
     if (ui.omikujiTabPanel) ui.omikujiTabPanel.hidden = !isOmikuji;
-    if (ui.dexHeading) ui.dexHeading.textContent = isOmikuji ? 'おみくじ図鑑（全7種）' : '実績図鑑＆スタンプ帳';
+    if (ui.wardrobeTabPanel) ui.wardrobeTabPanel.hidden = !isWardrobe;
+    if (ui.dexHeading) {
+      ui.dexHeading.textContent = isOmikuji ? 'おみくじ図鑑（全7種）'
+        : isWardrobe ? '羊のきせかえ＆抱負'
+        : '実績図鑑＆スタンプ帳';
+    }
     syncModeButtons();
+
+    if (isWardrobe) {
+      const total = SKIN_DEFS.length + HAT_DEFS.length;
+      const got = getUnlockedWardrobeCount();
+      const pct = Math.round((got / total) * 100);
+      ui.trophyProgressText.textContent = `解放 ${got} / ${total}`;
+      ui.trophyPctText.textContent = `${pct}%`;
+      ui.trophyBarFill.style.width = `${pct}%`;
+      ui.trophyStatsLine.textContent = `最高ベスト ${getOverallBestScore().toLocaleString()}点 ｜ 累計プレイ ${playerStats.plays}回 ｜ おみくじ ${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
+      const curSkin = getActiveSkinDef().id;
+      const curHat = getActiveHatDef().id;
+      if (ui.skinGrid) {
+        ui.skinGrid.textContent = '';
+        for (const s of SKIN_DEFS) {
+          const unl = s.unlocked();
+          const eq = curSkin === s.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wardrobe-item' + (unl ? '' : ' locked') + (eq ? ' equipped' : '');
+          btn.disabled = !unl;
+          const sw = document.createElement('div');
+          sw.className = 'wardrobe-swatch';
+          sw.style.background = s.wool;
+          sw.style.borderColor = s.stroke;
+          sw.textContent = unl ? (eq ? '✓' : '') : '🔒';
+          sw.style.color = s.ear;
+          const meta = document.createElement('div');
+          meta.className = 'wardrobe-meta';
+          const nm = document.createElement('div');
+          nm.className = 'wardrobe-name';
+          nm.textContent = s.name;
+          const cd = document.createElement('div');
+          cd.className = 'wardrobe-cond';
+          cd.textContent = unl ? (eq ? '装着中' : 'タップで着る') : s.cond;
+          meta.appendChild(nm); meta.appendChild(cd);
+          btn.appendChild(sw); btn.appendChild(meta);
+          if (unl) {
+            btn.addEventListener('click', () => {
+              wardrobe.skin = s.id;
+              saveWardrobe();
+              ensureAudio();
+              sfx.catch(4);
+              renderTrophyDex();
+              if (paused || mode !== 'playing') render();
+            });
+          }
+          ui.skinGrid.appendChild(btn);
+        }
+      }
+      if (ui.hatGrid) {
+        ui.hatGrid.textContent = '';
+        for (const h of HAT_DEFS) {
+          const unl = h.unlocked();
+          const eq = curHat === h.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wardrobe-item' + (unl ? '' : ' locked') + (eq ? ' equipped' : '');
+          btn.disabled = !unl;
+          const sw = document.createElement('div');
+          sw.className = 'wardrobe-swatch';
+          sw.style.background = 'rgba(255,255,255,0.09)';
+          sw.textContent = unl ? h.icon : '🔒';
+          const meta = document.createElement('div');
+          meta.className = 'wardrobe-meta';
+          const nm = document.createElement('div');
+          nm.className = 'wardrobe-name';
+          nm.textContent = h.name;
+          const cd = document.createElement('div');
+          cd.className = 'wardrobe-cond';
+          cd.textContent = unl ? (eq ? '装着中' : 'タップでかぶる') : h.cond;
+          meta.appendChild(nm); meta.appendChild(cd);
+          btn.appendChild(sw); btn.appendChild(meta);
+          if (unl) {
+            btn.addEventListener('click', () => {
+              wardrobe.hat = h.id;
+              saveWardrobe();
+              ensureAudio();
+              sfx.catch(5);
+              renderTrophyDex();
+              if (paused || mode !== 'playing') render();
+            });
+          }
+          ui.hatGrid.appendChild(btn);
+        }
+      }
+      if (ui.mottoInput && document.activeElement !== ui.mottoInput) {
+        ui.mottoInput.value = wardrobe.motto;
+      }
+      renderWardrobePreview();
+      return;
+    }
 
     if (isOmikuji) {
       const total = OMIKUJI_TABLE.length;
@@ -1880,9 +2394,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
           if (found) {
             desc.textContent = `吉方角：${t.direction} ／ 色：${t.color} ／ ラッキー：${t.lucky}`;
           } else if (t.rare) {
-            desc.textContent = '全スコア帯でごく低確率出現（高得点ほど確率UP）';
+            desc.textContent = '全スコア帯で低確率（換算6,500+・引き直しでUP）';
           } else if (t.kyou) {
-            desc.textContent = '低スコア帯やまれなハズレ枠で出る厄払いレア';
+            desc.textContent = '低スコア帯約25%・通常2.5%で出る厄払いレア';
           } else {
             desc.textContent = t.min > 0 ? `換算スコア ${t.min.toLocaleString()}点以上で狙える` : 'プレイ完了で引ける定番運勢';
           }
@@ -1950,20 +2464,24 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
   }
   function openTrophyDex(tab = 'trophy') {
-    activeDexTab = tab === 'omikuji' ? 'omikuji' : 'trophy';
+    activeDexTab = tab === 'omikuji' || tab === 'wardrobe' ? tab : 'trophy';
     closeChangelog();
     renderTrophyDex();
     ui.trophyOverlay.hidden = false;
   }
   function openOmikujiDex() { openTrophyDex('omikuji'); }
+  function openWardrobeDex() { openTrophyDex('wardrobe'); }
   function closeTrophyDex() {
     ui.trophyOverlay.hidden = true;
   }
   if (ui.openTrophyBtn) ui.openTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.openOmikujiBtn) ui.openOmikujiBtn.addEventListener('click', openOmikujiDex);
+  if (ui.openWardrobeBtn) ui.openWardrobeBtn.addEventListener('click', openWardrobeDex);
   if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.addEventListener('click', openOmikujiDex);
+  if (ui.resOpenWardrobeBtn) ui.resOpenWardrobeBtn.addEventListener('click', openWardrobeDex);
   if (ui.tabTrophyBtn) ui.tabTrophyBtn.addEventListener('click', () => { activeDexTab = 'trophy'; renderTrophyDex(); });
   if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.addEventListener('click', () => { activeDexTab = 'omikuji'; renderTrophyDex(); });
+  if (ui.tabWardrobeBtn) ui.tabWardrobeBtn.addEventListener('click', () => { activeDexTab = 'wardrobe'; renderTrophyDex(); });
   if (ui.logOpenTrophyBtn) ui.logOpenTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.closeTrophyBtn) ui.closeTrophyBtn.addEventListener('click', closeTrophyDex);
   if (ui.trophyOverlay) ui.trophyOverlay.addEventListener('click', e => {
@@ -2066,9 +2584,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
   }
 
-  function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0, priority = false) {
+  function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0, priority = 0) {
     const ac = ensureAudio();
-    const limit = getMaxVoices() + (priority ? 1 : 0);
+    const boost = priority === true ? 1 : (Number(priority) || 0);
+    const limit = getMaxVoices() + boost;
     if (!ac || ac.state !== 'running' || activeVoices >= limit) return;
     let osc = null;
     let g = null;
@@ -2142,9 +2661,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
       playTone(987.77, 0.1, 'sine', 0.055, 1318.51, 0, true);
     },
     countdownBell(n) {
-      const base = n === 1 ? 261.63 : 220.0;
-      playTone(base, 0.55, 'sine', 0.09, base * 0.99, 0, true);
-      playTone(base * 2.02, 0.34, 'triangle', 0.032, null, 0.01, true);
+      // R31/R32: resolve final bell to D4 (293.66Hz) with extra priority headroom for harmonics
+      const base = n === 1 ? 293.66 : 220.0;
+      playTone(base, 0.55, 'sine', 0.09, base * 0.99, 0, 2);
+      playTone(base * 2.02, 0.34, 'triangle', 0.032, null, 0.01, 2);
     },
     redraw() {
       [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.065, null, i * 0.05));
@@ -2490,6 +3010,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
     magnetUsed: 0,
     slowUsed: 0,
     closeCalls: 0,
+    setOtoshidama: false,
+    setKagami: false,
+    setDaruma: false,
+    setCompleted: false,
   };
 
   const player = {
@@ -2675,6 +3199,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (hudCache.time !== timeTxt) {
       hudCache.time = timeTxt;
       ui.time.textContent = timeTxt;
+      if (mode === 'playing' && t >= 1 && t <= 3) {
+        ui.time.classList.remove('urgent-pop');
+        void ui.time.offsetWidth;
+        ui.time.classList.add('urgent-pop');
+      }
     }
     const urgent = mode === 'playing' && t <= 10;
     if (hudCache.urgent !== urgent) {
@@ -2766,10 +3295,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
   }
 
   // Omikuji generator (7 tiers with ultra-rare Sheep God Daikichi & humorous Daikyo charm)
-  function drawOmikuji(sc, isRedraw = false) {
+  function drawOmikuji(sc, isRedraw = false, prevFortune = null) {
     const normSc = sc / (getModeCfg().scoreMul || 1);
     const godChance = (normSc >= 6500 ? 0.06 : 0.025) + (isRedraw ? 0.035 : 0);
-    const kyouChance = normSc < 900 ? 0.25 : 0.025;
+    // R28: guarantee Daikyo redraws never hit Daikyo again (厄落とし保証)
+    const kyouChance = (isRedraw && prevFortune && prevFortune.id === 'daikyo')
+      ? 0
+      : (normSc < 900 ? 0.25 : 0.025);
     const roll = Math.random();
     let tier = null;
     if (roll < godChance) {
@@ -2780,7 +3312,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
       tier = OMIKUJI_TABLE.find(t => !t.rare && !t.kyou && normSc >= t.min) ||
         OMIKUJI_TABLE.find(t => t.id === 'shokichi');
     }
-    const msg = tier.msgs[Math.floor(Math.random() * tier.msgs.length)];
+    let msgIdx = Math.floor(Math.random() * tier.msgs.length);
+    if (isRedraw && prevFortune && prevFortune.id === tier.id && tier.msgs.length > 1 && tier.msgs[msgIdx] === prevFortune.msg) {
+      msgIdx = (msgIdx + 1) % tier.msgs.length;
+    }
+    const msg = tier.msgs[msgIdx];
     return {
       id: tier.id,
       rank: tier.rank,
@@ -2801,7 +3337,18 @@ html.lite-mode .achieve-toast{box-shadow:none}
     else if (isNew) queueToast(`⛩ 図鑑NEW！${fortune.rank}`);
     return isNew;
   }
-  function applyOmikujiSlip(fortune, pulse = false) {
+  function syncRedrawBtnState() {
+    if (!ui.redrawOmikujiBtn) return;
+    if (lastOmikuji && lastOmikuji.rare) {
+      ui.redrawOmikujiBtn.disabled = true;
+      ui.redrawOmikujiBtn.textContent = '🌟 超レア出現中！';
+      return;
+    }
+    const avail = canRedrawToday();
+    ui.redrawOmikujiBtn.disabled = !avail;
+    ui.redrawOmikujiBtn.textContent = avail ? '🔄 引き直す（本日あと1回）' : '本日の引き直し済み';
+  }
+  function applyOmikujiSlip(fortune, pulse = false, skipSync = false) {
     if (!fortune) return;
     ui.omikujiRank.textContent = fortune.rank;
     ui.omikujiMsg.textContent = fortune.msg;
@@ -2816,23 +3363,23 @@ html.lite-mode .achieve-toast{box-shadow:none}
         ui.omikujiSlip.classList.add('pulse');
       }
     }
-    if (ui.redrawOmikujiBtn) {
-      const avail = canRedrawToday();
-      ui.redrawOmikujiBtn.disabled = !avail;
-      ui.redrawOmikujiBtn.textContent = avail ? '🔄 引き直す（本日あと1回）' : '本日の引き直し済み';
-    }
-    syncModeButtons();
+    syncRedrawBtnState();
+    if (!skipSync) syncModeButtons();
   }
   if (ui.redrawOmikujiBtn) {
     ui.redrawOmikujiBtn.addEventListener('click', () => {
-      if (mode !== 'result' || !canRedrawToday()) return;
+      if (mode !== 'result' || !canRedrawToday() || (lastOmikuji && lastOmikuji.rare)) return;
       ensureAudio();
       sfx.redraw();
+      const prev = lastOmikuji;
       omikujiDex.redrawDate = getTodayStampKey();
-      lastOmikuji = drawOmikuji(score, true);
+      lastOmikuji = drawOmikuji(score, true, prev);
       recordOmikuji(lastOmikuji);
       applyOmikujiSlip(lastOmikuji, true);
       if (ui.nextGoalHint) ui.nextGoalHint.textContent = buildNextGoalHint();
+      // R29: clear any stale copy toast after omikuji changes
+      if (ui.shareToast) ui.shareToast.textContent = 'おみくじを更新しました！再コピー・再保存できます';
+      if (ui.copyFallbackBox) ui.copyFallbackBox.hidden = true;
       if (lastOmikuji.rare) {
         launchFirework(W * 0.3, H * 0.2, 1.4, true);
         launchFirework(W * 0.7, H * 0.2, 1.4, true);
@@ -3007,6 +3554,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function pauseGame() {
     if (mode !== 'playing' || paused) return;
     paused = true;
+    countdownFlash = 0;
     clearHeldInputs();
     ui.pauseOverlay.hidden = false;
     ui.pauseBtn.hidden = true;
@@ -3077,6 +3625,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     runStats = {
       moneyCaught: 0, sheepCaught: 0, feverCount: 0,
       damageTaken: 0, shieldBlocked: 0, magnetUsed: 0, slowUsed: 0, closeCalls: 0,
+      setOtoshidama: false, setKagami: false, setDaruma: false, setCompleted: false,
     };
     items = [];
     floatingTexts = [];
@@ -3088,6 +3637,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     player.hurtTimer = 0;
     player.usingPointer = false;
     ui.shareToast.textContent = '';
+    if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = true;
     ui.resultOverlay.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
@@ -3136,21 +3686,58 @@ html.lite-mode .achieve-toast{box-shadow:none}
     return pick ? pick.name : '2027チャレンジャー';
   }
 
+  function resolvePlayStyleBadge(reason) {
+    if (reason === 'time' && runStats.damageTaken === 0) return '✨ ノーミス完走型';
+    if (runStats.shieldBlocked >= 1) return '🛡 鉄壁お守り型';
+    if (runStats.closeCalls >= 3) return '💨 ギリ攻め達人';
+    if (runStats.feverCount >= 2) return '🔥 フィーバー職人';
+    if (runStats.setCompleted) return '🎍 三が日コンプ型';
+    if (runStats.magnetUsed + runStats.slowUsed >= 2) return '🧲 招福テクニシャン';
+    if (maxCombo >= 20) return '⚡ 連鎖マスター型';
+    return '🌅 初日の出ランナー';
+  }
+  function getBreakMemoText() {
+    const hr = new Date().getHours();
+    if (sessionPlays >= 3 && sessionPlays % 2 === 1) {
+      return `☕ ${sessionPlays}連戦おつかれさま！こたつでおもち＆お茶のひと息どうぞ`;
+    }
+    if (hr >= 0 && hr < 5) {
+      return '🌙 深夜・早朝タイム！目と手をときどき休めながら遊んでね';
+    }
+    return '';
+  }
   function buildNextGoalHint() {
     const cfg = getModeCfg();
     const normSc = score / (cfg.scoreMul || 1);
     const stdTiers = OMIKUJI_TABLE.filter(t => !t.rare && !t.kyou).sort((a, b) => a.min - b.min);
     const nextTier = stdTiers.find(t => normSc < t.min);
     const unlockedSet = new Set(unlockedTitles);
-    const easyOrder = ['first_step', 'goal_clear', 'close_call', 'magnet_master', 'slow_sage', 'barrier_guard', 'combo_artisan', 'streak_3', 'all_modes', 'fever_star', 'otoshidama_rich', 'no_damage', 'sheep_friend', 'combo_god', 'play_10', 'total_100', 'hot_champion', 'hatsuhinode_master'];
-    let nextTrophy = null;
-    for (const id of easyOrder) {
-      if (!unlockedSet.has(id)) {
-        nextTrophy = TITLE_DEFS.find(d => d.id === id);
-        if (nextTrophy) break;
+    // R34: pick closest-to-unlock achievement by completion ratio descending
+    const ratioOf = id => {
+      switch (id) {
+        case 'combo_artisan': return Math.min(0.99, maxCombo / 20);
+        case 'combo_god': return Math.min(0.99, maxCombo / 35);
+        case 'otoshidama_rich': return Math.min(0.99, runStats.moneyCaught / 12);
+        case 'close_call': return Math.min(0.99, runStats.closeCalls / 3);
+        case 'fever_star': return Math.min(0.99, runStats.feverCount / 2);
+        case 'sheep_friend': return Math.min(0.99, runStats.sheepCaught / 2);
+        case 'streak_3': return Math.min(0.99, playerStats.plays / 3);
+        case 'play_10': return Math.min(0.99, playerStats.plays / 10);
+        case 'total_100': return Math.min(0.99, playerStats.totalCaught / 100);
+        case 'all_modes': return Math.min(0.99, playerStats.modesPlayed.length / 3);
+        case 'hatsuhinode_master': return Math.min(0.99, normSc / 7500);
+        case 'hot_champion': return currentModeId === 'hot' ? Math.min(0.99, normSc / 6500) : 0.05;
+        case 'magnet_master': return 0.35;
+        case 'slow_sage': return 0.35;
+        case 'barrier_guard': return 0.3;
+        case 'goal_clear': return activeGoalTarget > 0 ? Math.min(0.99, score / activeGoalTarget) : 0.25;
+        case 'no_damage': return 0.2;
+        default: return 0.1;
       }
-    }
-    if (!nextTrophy) nextTrophy = TITLE_DEFS.find(d => !unlockedSet.has(d.id));
+    };
+    const locked = TITLE_DEFS.filter(d => !unlockedSet.has(d.id));
+    locked.sort((a, b) => ratioOf(b.id) - ratioOf(a.id));
+    const nextTrophy = locked[0] || null;
     const omFound = getFoundOmikujiCount();
     const omLeft = OMIKUJI_TABLE.length - omFound;
     if (nextTier) {
@@ -3187,6 +3774,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       } catch (_) {}
     }
     playerStats.plays++;
+    sessionPlays++;
     playerStats.totalCaught += caughtCount;
     if (!playerStats.modesPlayed.includes(currentModeId)) playerStats.modesPlayed.push(currentModeId);
     recordDailyStamp();
@@ -3208,16 +3796,26 @@ html.lite-mode .achieve-toast{box-shadow:none}
         ui.goalStampBadge.hidden = true;
       }
     }
+    if (ui.styleBadge) {
+      ui.styleBadge.hidden = false;
+      ui.styleBadge.textContent = resolvePlayStyleBadge(reason);
+    }
     ui.resultTitleChip.textContent = `称号：${lastTitleName}（${unlockedTitles.length}/${TITLE_DEFS.length}）`;
-    applyOmikujiSlip(lastOmikuji, false);
+    applyOmikujiSlip(lastOmikuji, false, true);
     if (ui.nextGoalHint) {
       ui.nextGoalHint.hidden = false;
       ui.nextGoalHint.textContent = buildNextGoalHint();
+    }
+    if (ui.breakMemo) {
+      const bm = getBreakMemoText();
+      ui.breakMemo.hidden = !bm;
+      ui.breakMemo.textContent = bm;
     }
     ui.resScore.textContent = score.toLocaleString();
     ui.resCombo.textContent = String(maxCombo);
     ui.resBest.textContent = getBestScore().toLocaleString();
     ui.shareToast.textContent = '';
+    if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.resultOverlay.hidden = false;
     ui.bottomStatus.innerHTML = '結果をシェアしてみんなと<b>2027年の運勢</b>を比べよう！';
     syncModeButtons();
@@ -3245,6 +3843,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
     ui.resultOverlay.hidden = true;
+    if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = false;
     ui.bottomStatus.innerHTML = 'ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！';
     syncModeButtons();
@@ -3268,9 +3867,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const summaryParts = [`実績${unlockedTitles.length}/${TITLE_DEFS.length}`, `おみくじ図鑑${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`];
     if (goalDone) summaryParts.push('目標達成');
     if (runStats.closeCalls > 0) summaryParts.push(`ギリ回避${runStats.closeCalls}回`);
-    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n称号：${lastTitleName}\nおみくじ：${rank}！\n${summaryParts.join('・')}\nみんなも挑戦しよう👇\n${url}`;
+    if (runStats.setCompleted) summaryParts.push('三が日セット');
+    const extraOm = lastOmikuji && lastOmikuji.direction ? `\n吉方角：${lastOmikuji.direction} ／ カラー：${lastOmikuji.color}` : '';
+    const mottoLine = wardrobe.motto ? `\n今年の抱負：${wardrobe.motto}` : '';
+    const styleLine = ui.styleBadge && !ui.styleBadge.hidden ? `（${ui.styleBadge.textContent}）` : '';
+    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）${styleLine}\n称号：${lastTitleName}\nおみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦しよう👇\n${url}`;
 
     const done = () => {
+      if (ui.copyFallbackBox) ui.copyFallbackBox.hidden = true;
       ui.shareToast.textContent = 'コピー完了！LINEにそのまま貼り付けてね♪';
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3281,6 +3885,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
   }
 
   function fallbackCopy(text, cb) {
+    const showManual = () => {
+      if (ui.copyFallbackBox) {
+        ui.copyFallbackBox.value = text;
+        ui.copyFallbackBox.hidden = false;
+        try { ui.copyFallbackBox.focus(); ui.copyFallbackBox.select(); } catch (_) {}
+        ui.shareToast.textContent = '自動コピー非対応のため、下の枠を長押ししてコピーしてね';
+      } else {
+        ui.shareToast.textContent = 'コピーできなかったためURLを直接共有してください。';
+      }
+    };
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -3292,9 +3906,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
       const copied = document.execCommand('copy');
       document.body.removeChild(ta);
       if (copied) cb();
-      else ui.shareToast.textContent = 'コピーできなかったためURLを直接共有してください。';
+      else showManual();
     } catch (_) {
-      ui.shareToast.textContent = 'コピーできなかったためURLを直接共有してください。';
+      showManual();
     }
   }
 
@@ -3437,6 +4051,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
       g.beginPath();
       if (g.roundRect) g.roundRect(112, 502, cw - 224, 180, 20); else g.rect(112, 502, cw - 224, 180);
       g.fill(); g.stroke();
+      // R33: 4 corner golden cross-stars on ultra-rare Sheep God Daikichi card
+      if (isGod) {
+        g.fillStyle = '#f59e0b';
+        for (const [sx, sy] of [[128, 518], [cw - 128, 518], [128, 666], [cw - 128, 666]]) {
+          g.beginPath();
+          g.moveTo(sx, sy - 11); g.lineTo(sx + 3, sy - 3); g.lineTo(sx + 11, sy);
+          g.lineTo(sx + 3, sy + 3); g.lineTo(sx, sy + 11); g.lineTo(sx - 3, sy + 3);
+          g.lineTo(sx - 11, sy); g.lineTo(sx - 3, sy - 3); g.closePath(); g.fill();
+        }
+      }
       g.fillStyle = isGod ? '#9f1239' : isKyou ? '#4c1d95' : '#b91c34';
       g.font = isGod ? '900 44px sans-serif' : isKyou ? '900 46px sans-serif' : '900 58px sans-serif';
       g.fillText(rank, cw / 2, 564, 444);
@@ -3454,21 +4078,38 @@ html.lite-mode .achieve-toast{box-shadow:none}
       });
 
       g.fillStyle = '#e8d8ff'; g.font = '700 18px sans-serif';
-      g.fillText(`キャッチ ${caughtCount}個 ｜ 実績 ${unlockedTitles.length}/${TITLE_DEFS.length} ｜ おみくじ ${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`, cw / 2, 816, 520);
+      const summaryPng = `キャッチ ${caughtCount}個 ｜ 実績 ${unlockedTitles.length}/${TITLE_DEFS.length} ｜ おみくじ ${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
+      g.fillText(summaryPng, cw / 2, wardrobe.motto ? 804 : 816, 520);
+      if (wardrobe.motto) {
+        g.save();
+        g.fillStyle = 'rgba(255,248,225,0.92)';
+        g.strokeStyle = '#c92a3e';
+        g.lineWidth = 2;
+        g.beginPath();
+        if (g.roundRect) g.roundRect(cw / 2 - 190, 816, 380, 26, 6); else g.rect(cw / 2 - 190, 816, 380, 26);
+        g.fill(); g.stroke();
+        g.fillStyle = '#8a1c32'; g.font = '800 14px sans-serif';
+        g.fillText(`今年の抱負「${wardrobe.motto}」`, cw / 2, 834, 360);
+        g.restore();
+      }
 
       // Mini cute sheep emblem at footer beside caption
+      const pngSkin = getActiveSkinDef();
+      const pngHat = getActiveHatDef();
+      const pngHatId = crownUnlocked && pngHat.id === 'none' ? 'crown' : pngHat.id;
       g.save();
       g.translate(cw / 2 - 196, 892);
-      g.fillStyle = '#fffaf0';
+      g.fillStyle = pngSkin.wool;
       for (const [px, py, pr] of [[-12, -2, 10], [0, -10, 12], [12, -2, 10], [0, 4, 11]]) {
         g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
       }
-      g.fillStyle = '#f8e6cf'; g.beginPath(); g.ellipse(0, -1, 10, 8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = pngSkin.face; g.beginPath(); g.ellipse(0, -1, 10, 8, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#2d1a24';
       g.beginPath(); g.arc(-4, -2, 1.8, 0, Math.PI * 2); g.arc(4, -2, 1.8, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#e5a52a'; g.lineWidth = 2;
       g.beginPath(); g.arc(-9, -10, 3.5, Math.PI * 0.6, Math.PI * 1.9); g.stroke();
       g.beginPath(); g.arc(9, -10, 3.5, Math.PI * 1.1, Math.PI * 2.4); g.stroke();
+      if (pngHatId !== 'none') drawSheepHat(g, pngHatId, -13, 0.72);
       g.restore();
 
       g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
@@ -3715,6 +4356,20 @@ html.lite-mode .achieve-toast{box-shadow:none}
         if (it.type === 'otoshidama' || it.type === 'goldBag') {
           runStats.moneyCaught++;
           if (runStats.moneyCaught >= 12) unlockAchievementLive('otoshidama_rich');
+        }
+        // #49: Sanganichi mini set bonus (otoshidama + kagami + daruma)
+        if (!runStats.setCompleted) {
+          if (it.type === 'otoshidama') runStats.setOtoshidama = true;
+          else if (it.type === 'kagami') runStats.setKagami = true;
+          else if (it.type === 'daruma') runStats.setDaruma = true;
+          if (runStats.setOtoshidama && runStats.setKagami && runStats.setDaruma) {
+            runStats.setCompleted = true;
+            score += 300;
+            sfx.comboBurst();
+            spawnBurst(W / 2, H * 0.42, '#ffe066', 20, 175);
+            addText(W / 2, H * 0.36, '三が日セット！ +300', '#ffe066', 24);
+            launchFirework(W * 0.5, H * 0.24, 1.0, true);
+          }
         }
         const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
         const feverMult = feverTimer > 0 ? 2 : 1;
@@ -4091,13 +4746,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     // Little legs
     const runSwing = Math.min(1, Math.abs(player.vx) / 260) * Math.sin(bgClock * 20) * 6;
-    ctx.fillStyle = '#4c323a';
+    const curSkin = getActiveSkinDef();
+    const curHat = getActiveHatDef();
+    const activeHatId = crownUnlocked && curHat.id === 'none' ? 'crown' : curHat.id;
+    ctx.fillStyle = curSkin.leg;
     roundRect(-14 + runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
     roundRect(6 - runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
 
     // Fluffy wool body (cloud puffs)
-    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : '#fffaf0';
-    ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : '#e6d5bd';
+    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
+    ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : curSkin.stroke;
     ctx.lineWidth = 1.6;
     const puffs = [
       [-18, -14, 15], [0, -24, 19], [18, -14, 15],
@@ -4111,12 +4769,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.fill();
 
     // Red & white festive collar ribbon + gold bell
-    ctx.strokeStyle = '#e63946';
+    ctx.strokeStyle = curSkin.ribbon;
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.arc(0, -17, 16, 0.25, Math.PI - 0.25);
     ctx.stroke();
-    ctx.fillStyle = '#ffd76b';
+    ctx.fillStyle = curSkin.bell;
     ctx.beginPath();
     ctx.arc(0, -2, 5.2, 0, Math.PI * 2);
     ctx.fill();
@@ -4125,20 +4783,20 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.stroke();
 
     // Sheep ears
-    ctx.fillStyle = '#5c3c44';
+    ctx.fillStyle = curSkin.ear;
     ctx.beginPath();
     ctx.ellipse(-20, -30, 8, 4.5, -0.45, 0, Math.PI * 2);
     ctx.ellipse(20, -30, 8, 4.5, 0.45, 0, Math.PI * 2);
     ctx.fill();
 
     // Cute sheep face
-    ctx.fillStyle = '#f8e6cf';
+    ctx.fillStyle = curSkin.face;
     ctx.beginPath();
     ctx.ellipse(0, -24, 15.5, 13, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Fluffy head tuft
-    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : '#fffaf0';
+    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
     ctx.beginPath();
     ctx.arc(-6, -36, 7.5, 0, Math.PI * 2);
     ctx.arc(2, -38, 8.5, 0, Math.PI * 2);
@@ -4156,18 +4814,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.arc(13, -37, 5, Math.PI * 1.1, Math.PI * 2.4);
     ctx.stroke();
 
-    // Secret Golden Crown (unlocked by tapping the top-left 未 badge 7 times)
-    if (crownUnlocked) {
-      ctx.fillStyle = '#ffd76b';
-      ctx.strokeStyle = '#b46a10';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(-10, -42); ctx.lineTo(-12, -54); ctx.lineTo(-4, -47);
-      ctx.lineTo(0, -57); ctx.lineTo(4, -47); ctx.lineTo(12, -54); ctx.lineTo(10, -42);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#e63946';
-      ctx.beginPath(); ctx.arc(0, -46, 2.2, 0, Math.PI * 2); ctx.fill();
-    }
+    // Equipped hat / secret golden crown
+    if (activeHatId !== 'none') drawSheepHat(ctx, activeHatId, -42, 1);
 
     // Rosy cheeks
     ctx.fillStyle = 'rgba(255,120,130,0.5)';
@@ -4223,7 +4871,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
 
     // Tray arms
-    ctx.fillStyle = '#fffaf0';
+    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
     ctx.beginPath();
     ctx.ellipse(-28, -36, 7, 11, -0.5, 0, Math.PI * 2);
     ctx.ellipse(28, -36, 7, 11, 0.5, 0, Math.PI * 2);
@@ -4534,11 +5182,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     drawPlayer();
 
     // Burst & firework particles
+    const fastRectParticles = liteMode || feverTimer > 0 || particles.length > 90;
     for (const p of particles) {
       const a = clamp(p.life / p.maxLife, 0, 1);
       ctx.globalAlpha = a;
       ctx.fillStyle = p.color;
-      if (p.spark) {
+      if (p.spark || fastRectParticles) {
         const sz = p.size * (0.6 + a * 0.6);
         ctx.fillRect(p.x - sz, p.y - sz, sz * 2, sz * 2);
       } else {
@@ -4635,12 +5284,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
       stopLoop();
       clearHeldInputs();
       persistNick();
+      persistMotto();
       clearTimeout(resizeDebounceTimer);
       resizeDebounceTimer = 0;
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
       if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
     } else {
+      if (mode === 'result') syncRedrawBtnState();
       if (paused) render();
       else startLoop();
       showNextToast();
@@ -4650,6 +5301,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     stopLoop();
     clearHeldInputs();
     persistNick();
+    persistMotto();
     clearTimeout(resizeDebounceTimer);
     resizeDebounceTimer = 0;
     closeImgPreview();
@@ -4664,6 +5316,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   window.addEventListener('pageshow', () => {
     if (!document.hidden) {
       resize();
+      if (mode === 'result') syncRedrawBtnState();
       if (paused) render();
       else startLoop();
     }
