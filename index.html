@@ -1287,6 +1287,74 @@ html.lite-mode .achieve-toast{box-shadow:none}
   .btn-primary{padding:5px 10px;font-size:12px}
   .tiny-hint{font-size:8px;margin-top:2px}
 }
+/* v1.5 Daily & Challenge URL, Mood Chips, Random Coord, Set Indicator */
+.rule-row{
+  display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;
+  margin:0 0 8px;
+}
+.rule-chip{
+  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.06);
+  color:#ffe3a8;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;
+  cursor:pointer;line-height:1.25;transition:background .15s,border-color .15s;
+}
+.rule-chip.active{
+  background:linear-gradient(135deg,#c92a3e,#f59e0b);
+  border-color:#ffd76b;color:#fffdf6;
+}
+.challenge-banner{
+  margin:0 0 8px;padding:5px 10px;border-radius:10px;
+  background:rgba(245,158,11,.18);border:1px solid rgba(255,215,107,.55);
+  color:#fff2c2;font-size:11.5px;font-weight:800;line-height:1.35;text-align:center;
+}
+.challenge-banner.beaten{
+  background:rgba(220,38,38,.28);border-color:#ffe066;color:#fff8d6;
+}
+.challenge-clear-btn{
+  margin-left:6px;border:1px solid rgba(255,215,107,.5);background:rgba(0,0,0,.25);
+  color:#ffe6a3;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;cursor:pointer;
+}
+.set-chip{
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,215,107,.35);
+  color:rgba(255,244,214,.45);letter-spacing:1px;white-space:nowrap;
+}
+.set-chip .lit{color:#ffe066;text-shadow:0 0 4px rgba(255,215,107,.65)}
+.set-chip.done{background:rgba(245,158,11,.24);border-color:#ffe066;color:#fff6c2}
+.wardrobe-rand-btn{
+  margin-top:6px;border:1px solid rgba(255,215,107,.48);
+  background:rgba(255,215,107,.14);color:#ffe89e;border-radius:999px;
+  padding:4px 10px;font-size:10.5px;font-weight:800;cursor:pointer;
+}
+.wardrobe-rand-btn:active{transform:scale(.96)}
+.hatsuyume-line{
+  margin:4px 0 2px;font-size:11px;font-weight:700;color:#ffe6c2;
+  opacity:.95;line-height:1.35;
+}
+.mood-row{
+  display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;
+  margin:0 0 6px;
+}
+.mood-label{font-size:10.5px;font-weight:700;color:#e6d8f6}
+.mood-chip{
+  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.06);
+  color:#fff2d6;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;
+  cursor:pointer;
+}
+.mood-chip.active{
+  background:rgba(230,57,70,.35);border-color:#ffd76b;color:#fff9d6;
+}
+.challenge-copy-btn{
+  width:100%;margin-top:5px;padding:7px 10px;border-radius:11px;
+  border:1px solid rgba(255,215,107,.55);
+  background:linear-gradient(135deg,rgba(185,28,52,.42),rgba(217,119,6,.36));
+  color:#fff6d6;font-size:12px;font-weight:800;cursor:pointer;
+}
+.challenge-copy-btn:active{transform:scale(.98)}
+@media(max-width:420px){
+  .rule-chip{font-size:10.5px;padding:4px 8px}
+  .challenge-banner{font-size:10.5px;padding:4px 8px}
+  .mood-chip{font-size:10px;padding:3px 7px}
+}
 </style>
 </head>
 <body>
@@ -1300,7 +1368,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.4.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.5</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1327,6 +1395,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       <span class="buff-chip shield" id="chipShield" hidden>🛡守</span>
       <span class="buff-chip magnet" id="chipMagnet" hidden>招</span>
       <span class="buff-chip slow" id="chipSlow" hidden>遅</span>
+      <span class="set-chip" id="setChip" hidden aria-label="三が日セット進捗"><span id="setO">袋</span><span id="setK">餅</span><span id="setD">達</span></span>
     </div>
     <span class="best-mini" id="bestMini">BEST 0</span>
   </div>
@@ -1342,7 +1411,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.4.1</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.5</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
@@ -1361,6 +1430,15 @@ html.lite-mode .achieve-toast{box-shadow:none}
           </button>
         </div>
 
+        <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
+          <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
+          <button type="button" class="rule-chip" id="ruleDailyBtn" data-rule="daily" role="radio" aria-checked="false">📅 きょうの挑戦</button>
+          <button type="button" class="rule-chip" id="ruleChallBtn" data-rule="challenge" role="radio" aria-checked="false" hidden>⚔ 挑戦状</button>
+        </div>
+        <div class="challenge-banner" id="titleChallengeBanner" hidden>
+          <span id="titleChallengeText"></span>
+          <button type="button" class="challenge-clear-btn" id="clearChallengeBtn" hidden>解除</button>
+        </div>
         <div class="goal-row" role="radiogroup" aria-label="ひと勝負宣言">
           <span class="goal-label">目標宣言：</span>
           <button type="button" class="goal-chip active" data-goal="none" role="radio" aria-checked="true">なし</button>
@@ -1431,6 +1509,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
         </div>
 
         <div class="next-hint" id="nextGoalHint" hidden></div>
+        <div class="challenge-banner beaten" id="resChallengeBanner" hidden></div>
+        <div class="hatsuyume-line" id="hatsuyumeLine" hidden></div>
         <div class="break-memo" id="breakMemo" hidden></div>
 
         <div class="result-stats">
@@ -1444,12 +1524,19 @@ html.lite-mode .achieve-toast{box-shadow:none}
           <input id="nickInput" class="nick-input" type="text" maxlength="12" placeholder="ニックネーム（任意・端末保存のみ）" autocomplete="nickname">
         </div>
 
+        <div class="mood-row" role="group" aria-label="共有のひと言">
+          <span class="mood-label">共有ひと言：</span>
+          <button type="button" class="mood-chip" data-mood="god">神引き！</button>
+          <button type="button" class="mood-chip" data-mood="close">惜しかった…</button>
+          <button type="button" class="mood-chip" data-mood="chall">挑戦求む！</button>
+        </div>
         <button type="button" class="btn-primary" id="retryBtn">もう一度遊ぶ</button>
         <div class="btn-row-3">
           <button type="button" class="btn-secondary" id="shareBtn">結果をコピー</button>
           <button type="button" class="btn-secondary" id="saveImgBtn">画像を保存</button>
           <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
         </div>
+        <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 同じ落下パターンで挑戦状URLをコピー</button>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
         <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
       </div>
@@ -1458,7 +1545,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.4.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.5</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績 0/18</button>
@@ -1484,10 +1571,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
         </div>
         <div id="wardrobeTabPanel" hidden>
           <div class="wardrobe-preview-box">
-            <canvas id="wardrobePreview" class="wardrobe-canvas" width="160" height="128" aria-label="羊のきせかえプレビュー"></canvas>
+            <canvas id="wardrobePreview" class="wardrobe-canvas" width="320" height="256" aria-label="羊のきせかえプレビュー"></canvas>
             <div class="wardrobe-preview-info">
               <div class="wardrobe-preview-title" id="wardrobeEquippedTitle">白もこ羊 × なし</div>
               <div class="wardrobe-preview-sub" id="wardrobeEquippedSub">累計スコア・プレイ回数・実績・おみくじ発見で装いが解放！</div>
+              <button type="button" class="wardrobe-rand-btn" id="randomCoordBtn">🎲 おまかせコーデ</button>
             </div>
           </div>
           <div class="wardrobe-sec-title">毛色・テーマ（6種）</div>
@@ -1521,9 +1609,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.4.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.5</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.5（第5弾・デイリー挑戦＆挑戦状URL対戦）</strong>
+            毎日固定シードで全員同じ落下パターンに挑戦できる「きょうの挑戦（デイリーチャレンジ）」と、結果画面から友達へ同じ落下パターンを送れる「挑戦状URLコピー（厳密XSSサニタイズ済み）」を追加！相手のスコアを超えると「○○さん超え！」祝福演出が入ります。あわせて初夢3語ワード（#51）、きせかえ「おまかせコーデ」（#53）、共有の気分ひと言チップ3択（#56）、PNG右下の干支落款ハンコ（#58）を追加。さらにR35-R46（絵文字安全な折り返し、図鑑閉時即保存、pキー誤ポーズ防止、プレビュー2倍高精細化、三が日セット倍率連動＆HUD3文字点灯、バッジ優先順改善、小休憩メモローテ＆次装いヒント、iOS長押しコピー全選択改善、羊輪郭線復活＆フィーバー毛色保持、PNG余白調整、拍木SE分離）を全件反映。
+          </li>
           <li class="log-item">
             <strong>v1.4.1（軽量化＆安定化パッチ）</strong>
             非表示・ページ離脱時の不要なlocalStorage同期書き込み（ニックネーム・抱負未変更時）をゼロ化し、絵文字等のサロゲートペア切り詰め保護を追加。さらに毎フレームのきせかえ解決・配列確保をキャッシュ/定数化してパーティクル同色再指定とプレビュー背景グラデ再生成を抑制し、タイマー演出クラス残留とボタンDOM冗長書換を解消。
@@ -1602,9 +1694,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const GOAL_KEY = 'akeome2027_goal_v12';
   const OMIKUJI_KEY = 'akeome2027_omikuji_v13';
   const WARDROBE_KEY = 'akeome2027_wardrobe_v14';
+  const DAILY_KEY = 'akeome2027_daily_v15';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.4.1';
+  const GAME_VERSION = 'v1.5';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1680,6 +1773,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
     chipShield: $('chipShield'),
     chipMagnet: $('chipMagnet'),
     chipSlow: $('chipSlow'),
+    setChip: $('setChip'),
+    setO: $('setO'),
+    setK: $('setK'),
+    setD: $('setD'),
     bestMini: $('bestMini'),
     titleOverlay: $('titleOverlay'),
     resultOverlay: $('resultOverlay'),
@@ -1712,6 +1809,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     wardrobePreview: $('wardrobePreview'),
     wardrobeEquippedTitle: $('wardrobeEquippedTitle'),
     wardrobeEquippedSub: $('wardrobeEquippedSub'),
+    randomCoordBtn: $('randomCoordBtn'),
     skinGrid: $('skinGrid'),
     hatGrid: $('hatGrid'),
     mottoInput: $('mottoInput'),
@@ -1761,11 +1859,22 @@ html.lite-mode .achieve-toast{box-shadow:none}
     resScore: $('resScore'),
     resCombo: $('resCombo'),
     resBest: $('resBest'),
+    ruleFreeBtn: $('ruleFreeBtn'),
+    ruleDailyBtn: $('ruleDailyBtn'),
+    ruleChallBtn: $('ruleChallBtn'),
+    titleChallengeBanner: $('titleChallengeBanner'),
+    titleChallengeText: $('titleChallengeText'),
+    clearChallengeBtn: $('clearChallengeBtn'),
+    resChallengeBanner: $('resChallengeBanner'),
+    hatsuyumeLine: $('hatsuyumeLine'),
+    challengeCopyBtn: $('challengeCopyBtn'),
     shareToast: $('shareToast'),
     copyFallbackBox: $('copyFallbackBox'),
   };
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
   const goalChips = Array.from(document.querySelectorAll('.goal-chip'));
+  const ruleChips = Array.from(document.querySelectorAll('.rule-chip'));
+  const moodChips = Array.from(document.querySelectorAll('.mood-chip'));
 
   // Local-only persistence (migrate legacy v2 best score into normal mode)
   let bestByMode = { relaxed: 0, normal: 0, hot: 0 };
@@ -1786,6 +1895,84 @@ html.lite-mode .achieve-toast{box-shadow:none}
   let activeDexTab = 'trophy';
   let wardrobe = { skin: 'white', hat: 'none', motto: '' };
   let sessionPlays = 0;
+  let dailyData = { date: '', best: 0, plays: 0 };
+  let playRule = 'free'; // 'free' | 'daily' | 'challenge'
+  let activeChallenge = null; // { seed, targetScore, challengerName }
+  let lastRunSeed = '';
+  let lastRunRule = 'free';
+  let lastChallengeBeaten = false;
+  let selectedMood = '';
+  let spawnRng = Math.random;
+
+  // Seeded PRNG (Mulberry32) & strict XSS-safe URL parameter parsing (#16)
+  const MOOD_LABELS = { god: '神引き！', close: '惜しかった…', chall: '挑戦求む！' };
+  const HATSU_1 = ['一富士', '一初日', '一金袋', '一大吉', '一鏡餅'];
+  const HATSU_2 = ['二もふ', '二ひつじ', '二だるま', '二招福', '二鈴音'];
+  const HATSU_3 = ['三みかん', '三おもち', '三ココア', '三お年玉', '三笑顔'];
+  function pickHatsuyumeLine() {
+    const a = HATSU_1[Math.floor(Math.random() * HATSU_1.length)];
+    const b = HATSU_2[Math.floor(Math.random() * HATSU_2.length)];
+    const c = HATSU_3[Math.floor(Math.random() * HATSU_3.length)];
+    return `初夢ワード：${a}・${b}・${c}`;
+  }
+  function sanitizeSeedCode(raw) {
+    const cleaned = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return /^[A-Z0-9]{4,12}$/.test(cleaned) ? cleaned : '';
+  }
+  function sanitizeChallengeName(raw) {
+    return Array.from(String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f<>"'&]/g, '').trim()).slice(0, 10).join('');
+  }
+  function sanitizeChallengeScore(raw) {
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 1 || n > 999999) return 0;
+    return Math.floor(n);
+  }
+  function hashSeedStr(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str || 'AKEOME27');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return (h || 20270101) >>> 0;
+  }
+  function createSeededRng(seedStr) {
+    let a = hashSeedStr(seedStr);
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function generateSeedCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+  function getDailySeedCode() {
+    const d = new Date();
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function getActiveDailyBest() {
+    return dailyData.date === getTodayStampKey() ? (dailyData.best || 0) : 0;
+  }
+  function saveDailyData() {
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyData)); } catch (_) {}
+  }
+  function parseChallengeParams() {
+    try {
+      const params = new URLSearchParams(location.search || '');
+      const seed = sanitizeSeedCode(params.get('seed'));
+      if (!seed) return null;
+      const targetScore = sanitizeChallengeScore(params.get('cs'));
+      const challengerName = sanitizeChallengeName(params.get('cn')) || '友達';
+      return { seed, targetScore, challengerName };
+    } catch (_) {
+      return null;
+    }
+  }
 
   const SKIN_DEFS = [
     {
@@ -1989,7 +2176,17 @@ html.lite-mode .achieve-toast{box-shadow:none}
       if (typeof rawW.hat === 'string' && validHatIds.has(rawW.hat)) wardrobe.hat = rawW.hat;
       if (typeof rawW.motto === 'string') wardrobe.motto = sanitizeMotto(rawW.motto);
     }
+    const rawD = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+    if (rawD && typeof rawD === 'object') {
+      if (typeof rawD.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawD.date)) dailyData.date = rawD.date;
+      const db = Number(rawD.best);
+      const dp = Number(rawD.plays);
+      if (Number.isFinite(db) && db > 0) dailyData.best = Math.floor(db);
+      if (Number.isFinite(dp) && dp > 0) dailyData.plays = Math.floor(dp);
+    }
   } catch (_) {}
+  activeChallenge = parseChallengeParams();
+  if (activeChallenge) playRule = 'challenge';
   syncWardrobeCache();
   lastPersistedMotto = wardrobe.motto;
   lastPersistedNick = savedNick;
@@ -2060,6 +2257,75 @@ html.lite-mode .achieve-toast{box-shadow:none}
     });
   }
   syncGoalChips();
+  function syncRuleUI() {
+    const hasChall = Boolean(activeChallenge);
+    if (ui.ruleChallBtn) ui.ruleChallBtn.hidden = !hasChall;
+    if (!hasChall && playRule === 'challenge') playRule = 'free';
+    for (const chip of ruleChips) {
+      const active = chip.dataset.rule === playRule;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-checked', String(active));
+    }
+    if (ui.ruleDailyBtn) {
+      const db = getActiveDailyBest();
+      ui.ruleDailyBtn.textContent = db > 0 ? `📅 きょう(${db.toLocaleString()})` : '📅 きょうの挑戦';
+    }
+    if (ui.titleChallengeBanner && ui.titleChallengeText) {
+      if (playRule === 'challenge' && activeChallenge) {
+        const tgt = activeChallenge.targetScore > 0 ? ` ／ 目標 ${activeChallenge.targetScore.toLocaleString()}点` : '';
+        ui.titleChallengeText.textContent = `⚔ ${activeChallenge.challengerName}さんの挑戦状（シード ${activeChallenge.seed}${tgt}）`;
+        ui.titleChallengeBanner.hidden = false;
+        if (ui.clearChallengeBtn) ui.clearChallengeBtn.hidden = false;
+      } else if (playRule === 'daily') {
+        const dSeed = getDailySeedCode();
+        const db = getActiveDailyBest();
+        ui.titleChallengeText.textContent = `📅 きょう共通シード ${dSeed}（全員同じ落下順）${db > 0 ? ` ／ 本日ベスト ${db.toLocaleString()}点` : ''}`;
+        ui.titleChallengeBanner.hidden = false;
+        if (ui.clearChallengeBtn) ui.clearChallengeBtn.hidden = true;
+      } else {
+        ui.titleChallengeBanner.hidden = true;
+      }
+    }
+  }
+  for (const chip of ruleChips) {
+    chip.addEventListener('click', () => {
+      const r = chip.dataset.rule;
+      if (r === 'challenge' && !activeChallenge) return;
+      if (r !== 'free' && r !== 'daily' && r !== 'challenge') return;
+      playRule = r;
+      syncRuleUI();
+      updateHud();
+    });
+  }
+  if (ui.clearChallengeBtn) {
+    ui.clearChallengeBtn.addEventListener('click', () => {
+      activeChallenge = null;
+      playRule = 'free';
+      try {
+        const u = new URL(location.href);
+        u.searchParams.delete('seed');
+        u.searchParams.delete('cs');
+        u.searchParams.delete('cn');
+        history.replaceState(null, '', u.toString());
+      } catch (_) {}
+      syncRuleUI();
+      updateHud();
+    });
+  }
+  function syncMoodChips() {
+    for (const chip of moodChips) {
+      chip.classList.toggle('active', chip.dataset.mood === selectedMood);
+    }
+  }
+  for (const chip of moodChips) {
+    chip.addEventListener('click', () => {
+      const m = chip.dataset.mood;
+      if (!MOOD_LABELS[m]) return;
+      selectedMood = selectedMood === m ? '' : m;
+      syncMoodChips();
+    });
+  }
+  syncRuleUI();
 
   function syncModeButtons() {
     for (const btn of modeButtons) {
@@ -2082,6 +2348,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     setTxt(ui.tabWardrobeBtn, '🐑 きせかえ');
     setTxt(ui.titleDexHint, 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー');
     setTxt(ui.logTitleDex, `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`);
+    syncRuleUI();
   }
 
   // Achievement toast queue (non-blocking, zero backdrop-filter)
@@ -2196,7 +2463,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const skin = getActiveSkinDef();
     const hat = getActiveHatDef();
     const hatId = crownUnlocked && hat.id === 'none' ? 'crown' : hat.id;
-    pc.clearRect(0, 0, cv.width, cv.height);
+    // R38: 2x HiDPI backing store (320x256) with logical 160x128 coords
+    pc.setTransform(2, 0, 0, 2, 0, 0);
+    pc.clearRect(0, 0, 160, 128);
     if (!cachedPreviewSunGrad) {
       cachedPreviewSunGrad = pc.createRadialGradient(80, 96, 8, 80, 96, 56);
       cachedPreviewSunGrad.addColorStop(0, 'rgba(255,244,175,0.92)');
@@ -2499,7 +2768,30 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function openOmikujiDex() { openTrophyDex('omikuji'); }
   function openWardrobeDex() { openTrophyDex('wardrobe'); }
   function closeTrophyDex() {
+    persistMotto(false); // R36: flush pending motto edit before closing
     ui.trophyOverlay.hidden = true;
+  }
+  if (ui.randomCoordBtn) {
+    ui.randomCoordBtn.addEventListener('click', () => {
+      const unlSkins = SKIN_DEFS.filter(s => s.unlocked());
+      const unlHats = HAT_DEFS.filter(h => h.unlocked());
+      let nextSkin = unlSkins[Math.floor(Math.random() * unlSkins.length)] || SKIN_DEFS[0];
+      let nextHat = unlHats[Math.floor(Math.random() * unlHats.length)] || HAT_DEFS[0];
+      if (unlSkins.length > 1 || unlHats.length > 1) {
+        for (let tries = 0; tries < 6 && nextSkin.id === wardrobe.skin && nextHat.id === wardrobe.hat; tries++) {
+          nextSkin = unlSkins[Math.floor(Math.random() * unlSkins.length)] || nextSkin;
+          nextHat = unlHats[Math.floor(Math.random() * unlHats.length)] || nextHat;
+        }
+      }
+      wardrobe.skin = nextSkin.id;
+      wardrobe.hat = nextHat.id;
+      syncWardrobeCache();
+      saveWardrobe();
+      ensureAudio();
+      sfx.catch(5);
+      renderTrophyDex();
+      if (paused || mode !== 'playing') render();
+    });
   }
   if (ui.openTrophyBtn) ui.openTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.openOmikujiBtn) ui.openOmikujiBtn.addEventListener('click', openOmikujiDex);
@@ -2727,7 +3019,22 @@ html.lite-mode .achieve-toast{box-shadow:none}
     comboBurst() {
       [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.065, null, i * 0.035));
     },
+    setComplete() {
+      // R46: distinct crisp 2-beat wooden hyoshigi/clapper for Sanganichi set
+      playTone(1380, 0.065, 'square', 0.045, 920, 0, true);
+      playTone(1540, 0.08, 'square', 0.05, 1020, 0.11, true);
+    },
   };
+  function playSfxAfterResume(fn) {
+    // R37: wait for suspended AudioContext resume before playing one-shot UI SFX
+    const ac = ensureAudio();
+    if (!soundOn || !ac) return;
+    if (ac.state === 'suspended') {
+      ac.resume().then(() => { if (soundOn) fn(); }).catch(() => {});
+    } else {
+      fn();
+    }
+  }
 
   ui.soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
@@ -3137,13 +3444,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
       closeImgPreview();
       return;
     }
+    // R37: check typing BEFORE pause hotkey so typing 'p' never pauses
+    const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
+    if (typing) return;
     if ((e.key === 'Escape' || e.key === 'p' || e.key === 'P') && mode === 'playing') {
       if (paused) resumeGame();
       else pauseGame();
       return;
     }
-    const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
-    if (typing) return;
     const anyModalOpen = !ui.changelogOverlay.hidden ||
       (ui.imgOverlay && !ui.imgOverlay.hidden) ||
       (ui.trophyOverlay && !ui.trophyOverlay.hidden) ||
@@ -3219,6 +3527,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const hudCache = {
     score: '', time: '', urgent: null, combo: '', life: '', best: '',
     shield: null, magnet: null, magnetTxt: '', slow: null, slowTxt: '',
+    setHide: null, setO: null, setK: null, setD: null, setDone: null,
     fever: null, feverLabel: '', feverWidth: '',
     bestHide: null, bestPct: -1, bestOver: null,
   };
@@ -3255,7 +3564,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
       hudCache.life = lifeTxt;
       ui.life.textContent = lifeTxt;
     }
-    const bestTxt = `${cfg.label} ${getBestScore().toLocaleString()}`;
+    const bestTxt = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0
+      ? `目標 ${activeChallenge.targetScore.toLocaleString()}`
+      : playRule === 'daily'
+        ? `日替 ${getActiveDailyBest().toLocaleString()}`
+        : `${cfg.label} ${getBestScore().toLocaleString()}`;
     if (hudCache.best !== bestTxt) {
       hudCache.best = bestTxt;
       ui.bestMini.textContent = bestTxt;
@@ -3290,6 +3603,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
         ui.chipSlow.textContent = st;
       }
     }
+    if (ui.setChip) {
+      const hideSet = mode !== 'playing';
+      if (hudCache.setHide !== hideSet) { hudCache.setHide = hideSet; ui.setChip.hidden = hideSet; }
+      if (!hideSet) {
+        if (hudCache.setO !== runStats.setOtoshidama) { hudCache.setO = runStats.setOtoshidama; ui.setO.classList.toggle('lit', runStats.setOtoshidama); }
+        if (hudCache.setK !== runStats.setKagami) { hudCache.setK = runStats.setKagami; ui.setK.classList.toggle('lit', runStats.setKagami); }
+        if (hudCache.setD !== runStats.setDaruma) { hudCache.setD = runStats.setDaruma; ui.setD.classList.toggle('lit', runStats.setDaruma); }
+        if (hudCache.setDone !== runStats.setCompleted) { hudCache.setDone = runStats.setCompleted; ui.setChip.classList.toggle('done', runStats.setCompleted); }
+      }
+    }
 
     const isFever = feverTimer > 0;
     if (hudCache.fever !== isFever) {
@@ -3308,7 +3631,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
       ui.feverFill.style.width = fWidth;
     }
     if (ui.bestProgressWrap && ui.bestProgressFill) {
-      const bestNow = getBestScore();
+      const bestNow = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0
+        ? activeChallenge.targetScore
+        : playRule === 'daily' ? getActiveDailyBest() : getBestScore();
       const hideBest = mode !== 'playing' || bestNow <= 0;
       if (hudCache.bestHide !== hideBest) {
         hudCache.bestHide = hideBest;
@@ -3405,8 +3730,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   if (ui.redrawOmikujiBtn) {
     ui.redrawOmikujiBtn.addEventListener('click', () => {
       if (mode !== 'result' || !canRedrawToday() || (lastOmikuji && lastOmikuji.rare)) return;
-      ensureAudio();
-      sfx.redraw();
+      playSfxAfterResume(() => sfx.redraw());
       const prev = lastOmikuji;
       omikujiDex.redrawDate = getTodayStampKey();
       lastOmikuji = drawOmikuji(score, true, prev);
@@ -3415,7 +3739,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       if (ui.nextGoalHint) ui.nextGoalHint.textContent = buildNextGoalHint();
       // R29: clear any stale copy toast after omikuji changes
       if (ui.shareToast) ui.shareToast.textContent = 'おみくじを更新しました！再コピー・再保存できます';
-      if (ui.copyFallbackBox) ui.copyFallbackBox.hidden = true;
+      if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
       if (lastOmikuji.rare) {
         launchFirework(W * 0.3, H * 0.2, 1.4, true);
         launchFirework(W * 0.7, H * 0.2, 1.4, true);
@@ -3507,10 +3831,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const progress = clamp(elapsed / cfg.duration, 0, 1);
     const isFever = feverTimer > 0;
     const pad = Math.max(30, W * 0.08);
-    const x = pad + Math.random() * (W - pad * 2);
+    const x = pad + spawnRng() * (W - pad * 2);
 
     let type = 'otoshidama';
-    const r = Math.random();
+    const r = spawnRng();
 
     if (isFever) {
       if (r < 0.035 + cfg.sheepBonus * 0.5) type = 'sheep';
@@ -3551,11 +3875,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
       x,
       y: -34,
       r: sp.r,
-      vy: sp.speed * (0.9 + Math.random() * 0.25),
-      vx: (Math.random() - 0.5) * 28,
-      rot: (Math.random() - 0.5) * 0.35,
-      swayPhase: Math.random() * Math.PI * 2,
-      swayAmp: type === 'yaku' ? 18 : 12 + Math.random() * 14,
+      vy: sp.speed * (0.9 + spawnRng() * 0.25),
+      vx: (spawnRng() - 0.5) * 28,
+      rot: (spawnRng() - 0.5) * 0.35,
+      swayPhase: spawnRng() * Math.PI * 2,
+      swayAmp: type === 'yaku' ? 18 : 12 + spawnRng() * 14,
       pts: sp.pts,
       fever: sp.fever,
     });
@@ -3631,10 +3955,23 @@ html.lite-mode .achieve-toast{box-shadow:none}
     closeTrophyDex();
     clearHeldInputs();
     const cfg = getModeCfg();
-    ensureAudio();
-    sfx.start();
+    playSfxAfterResume(() => sfx.start());
     mode = 'playing';
     paused = false;
+    lastRunRule = playRule;
+    lastChallengeBeaten = false;
+    selectedMood = '';
+    syncMoodChips();
+    if (playRule === 'daily') {
+      lastRunSeed = getDailySeedCode();
+      spawnRng = createSeededRng(`${lastRunSeed}-${currentModeId}`);
+    } else if (playRule === 'challenge' && activeChallenge) {
+      lastRunSeed = activeChallenge.seed;
+      spawnRng = createSeededRng(`${lastRunSeed}-${currentModeId}`);
+    } else {
+      lastRunSeed = generateSeedCode();
+      spawnRng = createSeededRng(`${lastRunSeed}-${currentModeId}`);
+    }
     hitstopTimer = 0;
     zoomPunch = 0;
     countdownFlash = 0;
@@ -3724,22 +4061,30 @@ html.lite-mode .achieve-toast{box-shadow:none}
   }
 
   function resolvePlayStyleBadge(reason) {
+    // R40: prioritize rarer / higher-skill playstyles
     if (reason === 'time' && runStats.damageTaken === 0) return '✨ ノーミス完走型';
-    if (runStats.shieldBlocked >= 1) return '🛡 鉄壁お守り型';
-    if (runStats.closeCalls >= 3) return '💨 ギリ攻め達人';
     if (runStats.feverCount >= 2) return '🔥 フィーバー職人';
-    if (runStats.setCompleted) return '🎍 三が日コンプ型';
-    if (runStats.magnetUsed + runStats.slowUsed >= 2) return '🧲 招福テクニシャン';
     if (maxCombo >= 20) return '⚡ 連鎖マスター型';
+    if (runStats.closeCalls >= 3) return '💨 ギリ攻め達人';
+    if (runStats.setCompleted) return '🎍 三が日コンプ型';
+    if (runStats.shieldBlocked >= 1) return '🛡 鉄壁お守り型';
+    if (runStats.magnetUsed + runStats.slowUsed >= 2) return '🧲 招福テクニシャン';
     return '🌅 初日の出ランナー';
   }
   function getBreakMemoText() {
     const hr = new Date().getHours();
     if (sessionPlays >= 3 && sessionPlays % 2 === 1) {
-      return `☕ ${sessionPlays}連戦おつかれさま！こたつでおもち＆お茶のひと息どうぞ`;
+      const pool = [
+        `☕ ${sessionPlays}連戦おつかれさま！こたつでおもち＆お茶のひと息どうぞ`,
+        `🍊 ${sessionPlays}連戦ナイス！みかんでも食べて手首をほぐしてね`,
+        `🍵 ${sessionPlays}連戦ありがとう！温かいお茶で一息ついてもう1勝負？`,
+      ];
+      return pool[sessionPlays % pool.length];
     }
-    if (hr >= 0 && hr < 5) {
-      return '🌙 深夜・早朝タイム！目と手をときどき休めながら遊んでね';
+    if (hr >= 0 && hr < 6) {
+      return hr < 5
+        ? '🌙 深夜タイム！目と手をときどき休めながら遊んでね'
+        : '🌅 早朝おつかれさま！温かい飲み物で体をあたためてね';
     }
     return '';
   }
@@ -3777,15 +4122,19 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const nextTrophy = locked[0] || null;
     const omFound = getFoundOmikujiCount();
     const omLeft = OMIKUJI_TABLE.length - omFound;
+    const lockedSkin = SKIN_DEFS.find(s => !s.unlocked());
+    const lockedHat = HAT_DEFS.find(h => !h.unlocked());
+    const wardHint = lockedSkin ? ` ／ 次の毛色：${lockedSkin.name}（${lockedSkin.cond}）`
+      : lockedHat ? ` ／ 次の帽子：${lockedHat.name}（${lockedHat.cond}）` : '';
     if (nextTier) {
       const diffRaw = Math.max(10, Math.ceil(((nextTier.min - normSc) * (cfg.scoreMul || 1)) / 10) * 10);
       if (nextTrophy) {
-        return `次のおみくじ「${nextTier.rank}」まであと ${diffRaw.toLocaleString()}点！ ｜ 未解放：${nextTrophy.icon}${nextTrophy.name}（${nextTrophy.desc}）`;
+        return `次のおみくじ「${nextTier.rank}」まであと ${diffRaw.toLocaleString()}点！ ｜ 未解放：${nextTrophy.icon}${nextTrophy.name}（${nextTrophy.desc}）${wardHint}`;
       }
-      return `次のおみくじ「${nextTier.rank}」まであと ${diffRaw.toLocaleString()}点！`;
+      return `次のおみくじ「${nextTier.rank}」まであと ${diffRaw.toLocaleString()}点！${wardHint}`;
     }
     if (nextTrophy) {
-      return `未解放実績：${nextTrophy.icon}${nextTrophy.name}（${nextTrophy.desc}）`;
+      return `未解放実績：${nextTrophy.icon}${nextTrophy.name}（${nextTrophy.desc}）${wardHint}`;
     }
     if (omLeft > 0) {
       return `実績全${TITLE_DEFS.length}種コンプ済！おみくじ図鑑あと${omLeft}種（引き直しや再挑戦で狙おう）`;
@@ -3820,8 +4169,43 @@ html.lite-mode .achieve-toast{box-shadow:none}
     lastTitleName = evaluateTitles(reason, goalCleared);
     lastOmikuji = drawOmikuji(score, false);
     recordOmikuji(lastOmikuji);
-    syncWardrobeCache();
     ui.time.classList.remove('urgent-pop');
+    // Update daily challenge best record
+    const todayKey = getTodayStampKey();
+    if (lastRunRule === 'daily') {
+      if (dailyData.date !== todayKey) dailyData = { date: todayKey, best: score, plays: 1 };
+      else {
+        dailyData.plays = (dailyData.plays || 0) + 1;
+        if (score > (dailyData.best || 0)) dailyData.best = score;
+      }
+      saveDailyData();
+    }
+    lastChallengeBeaten = Boolean(lastRunRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0 && score > activeChallenge.targetScore);
+    if (ui.resChallengeBanner) {
+      if (lastRunRule === 'challenge' && activeChallenge) {
+        ui.resChallengeBanner.hidden = false;
+        if (lastChallengeBeaten) {
+          const diff = score - activeChallenge.targetScore;
+          ui.resChallengeBanner.classList.add('beaten');
+          ui.resChallengeBanner.textContent = `🎉 ${activeChallenge.challengerName}さん超え！ (+${diff.toLocaleString()}点)`;
+        } else if (activeChallenge.targetScore > 0) {
+          const gap = activeChallenge.targetScore - score;
+          ui.resChallengeBanner.classList.remove('beaten');
+          ui.resChallengeBanner.textContent = gap === 0
+            ? `⚔ ${activeChallenge.challengerName}さんと同点引き分け！`
+            : `⚔ あと${gap.toLocaleString()}点で${activeChallenge.challengerName}さん超え！`;
+        } else {
+          ui.resChallengeBanner.classList.remove('beaten');
+          ui.resChallengeBanner.textContent = `⚔ ${activeChallenge.challengerName}さんのシード(${activeChallenge.seed})で完走！`;
+        }
+      } else {
+        ui.resChallengeBanner.hidden = true;
+      }
+    }
+    if (ui.hatsuyumeLine) {
+      ui.hatsuyumeLine.textContent = pickHatsuyumeLine();
+      ui.hatsuyumeLine.hidden = false;
+    }
     const normScore = score / (cfg.scoreMul || 1);
     ui.resultKicker.textContent = `2027 新春結果 • ${cfg.label} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
     ui.resultHeading.textContent = normScore >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
@@ -3911,11 +4295,38 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const extraOm = lastOmikuji && lastOmikuji.direction ? `\n吉方角：${lastOmikuji.direction} ／ カラー：${lastOmikuji.color}` : '';
     const mottoLine = wardrobe.motto ? `\n今年の抱負：${wardrobe.motto}` : '';
     const styleLine = ui.styleBadge && !ui.styleBadge.hidden ? `（${ui.styleBadge.textContent}）` : '';
-    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）${styleLine}\n称号：${lastTitleName}\nおみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦しよう👇\n${url}`;
+    const moodPrefix = selectedMood && MOOD_LABELS[selectedMood] ? `【${MOOD_LABELS[selectedMood]}】` : '';
+    const beatLine = lastChallengeBeaten && activeChallenge ? `\n${activeChallenge.challengerName}さん超え達成！` : '';
+    const text = `${moodPrefix}${head}\n${cfg.label}（${GAME_VERSION}）｜${score.toLocaleString()}点・最大${maxCombo}コンボ${styleLine}${beatLine}\n称号：${lastTitleName}／おみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦👇\n${url}`;
 
+    doCopyWithFallback(text, 'コピー完了！LINEにそのまま貼り付けてね♪');
+  }
+
+  function copyChallengeUrl() {
+    const cfg = getModeCfg();
+    const seed = sanitizeSeedCode(lastRunSeed) || getDailySeedCode();
+    const nick = sanitizeChallengeName(ui.nickInput.value) || 'ななし';
+    const cs = sanitizeChallengeScore(score);
+    let url = location.href.split('?')[0].split('#')[0];
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('openExternalBrowser');
+      u.searchParams.set('seed', seed);
+      if (cs > 0) u.searchParams.set('cs', String(cs));
+      else u.searchParams.delete('cs');
+      u.searchParams.set('cn', nick);
+      u.hash = '';
+      url = u.toString();
+    } catch (_) {}
+    const moodPrefix = selectedMood && MOOD_LABELS[selectedMood] ? `【${MOOD_LABELS[selectedMood]}】` : '';
+    const text = `${moodPrefix}⚔ ${nick}からの挑戦状！（${cfg.label}・${cs.toLocaleString()}点）\n同じ落下パターンで勝負しよう👇\n${url}`;
+    doCopyWithFallback(text, '挑戦状URLをコピー！友達に送って勝負しよう♪');
+  }
+
+  function doCopyWithFallback(text, okMsg) {
     const done = () => {
       if (ui.copyFallbackBox) ui.copyFallbackBox.hidden = true;
-      ui.shareToast.textContent = 'コピー完了！LINEにそのまま貼り付けてね♪';
+      ui.shareToast.textContent = okMsg;
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -3929,7 +4340,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
       if (ui.copyFallbackBox) {
         ui.copyFallbackBox.value = text;
         ui.copyFallbackBox.hidden = false;
-        try { ui.copyFallbackBox.focus(); ui.copyFallbackBox.select(); } catch (_) {}
+        // R42: iOS WebView safe full selection
+        try { ui.copyFallbackBox.focus(); ui.copyFallbackBox.select(); ui.copyFallbackBox.setSelectionRange(0, text.length); } catch (_) {}
         ui.shareToast.textContent = '自動コピー非対応のため、下の枠を長押ししてコピーしてね';
       } else {
         ui.shareToast.textContent = 'コピーできなかったためURLを直接共有してください。';
@@ -3956,6 +4368,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   ui.retryBtn.addEventListener('click', startGame);
   ui.homeBtn.addEventListener('click', backToTitle);
   ui.shareBtn.addEventListener('click', copyShareText);
+  if (ui.challengeCopyBtn) ui.challengeCopyBtn.addEventListener('click', copyChallengeUrl);
   ui.saveImgBtn.addEventListener('click', saveResultImage);
 
   let savingImage = false;
@@ -3995,7 +4408,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
         if (line) out.push(line);
         if (truncated && out.length) {
           let last = out[out.length - 1];
-          while (last.length > 1 && g.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+          // R35: Array.from avoids slicing surrogate pairs / emojis in half
+          let chars = Array.from(last);
+          while (chars.length > 1 && g.measureText(chars.join('') + '…').width > maxW) chars.pop();
+          last = chars.join('');
           out[out.length - 1] = last + '…';
         }
         return out;
@@ -4119,17 +4535,18 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
       g.fillStyle = '#e8d8ff'; g.font = '700 18px sans-serif';
       const summaryPng = `キャッチ ${caughtCount}個 ｜ 実績 ${unlockedTitles.length}/${TITLE_DEFS.length} ｜ おみくじ ${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
-      g.fillText(summaryPng, cw / 2, wardrobe.motto ? 804 : 816, 520);
+      g.fillText(summaryPng, cw / 2, wardrobe.motto ? 798 : 816, 520);
       if (wardrobe.motto) {
         g.save();
         g.fillStyle = 'rgba(255,248,225,0.92)';
         g.strokeStyle = '#c92a3e';
         g.lineWidth = 2;
         g.beginPath();
-        if (g.roundRect) g.roundRect(cw / 2 - 190, 816, 380, 26, 6); else g.rect(cw / 2 - 190, 816, 380, 26);
+        // R45: extra breathing room above footer sheep hat
+        if (g.roundRect) g.roundRect(cw / 2 - 190, 812, 380, 28, 6); else g.rect(cw / 2 - 190, 812, 380, 28);
         g.fill(); g.stroke();
         g.fillStyle = '#8a1c32'; g.font = '800 14px sans-serif';
-        g.fillText(`今年の抱負「${wardrobe.motto}」`, cw / 2, 834, 360);
+        g.fillText(`今年の抱負「${wardrobe.motto}」`, cw / 2, 831, 360);
         g.restore();
       }
 
@@ -4149,7 +4566,27 @@ html.lite-mode .achieve-toast{box-shadow:none}
       g.strokeStyle = '#e5a52a'; g.lineWidth = 2;
       g.beginPath(); g.arc(-9, -10, 3.5, Math.PI * 0.6, Math.PI * 1.9); g.stroke();
       g.beginPath(); g.arc(9, -10, 3.5, Math.PI * 1.1, Math.PI * 2.4); g.stroke();
-      if (pngHatId !== 'none') drawSheepHat(g, pngHatId, -13, 0.72);
+      if (pngHatId !== 'none') drawSheepHat(g, pngHatId, -15, 0.66);
+      g.restore();
+
+      // #58: Tilted vermilion zodiac hanko stamp at bottom-right
+      const hankoChar = (lastOmikuji && lastOmikuji.rare) ? '神'
+        : (lastChallengeBeaten || score >= 5200) ? '福'
+        : score >= 1500 ? '吉' : '未';
+      g.save();
+      g.translate(cw - 92, 892);
+      g.rotate(-0.14);
+      g.fillStyle = 'rgba(201,42,62,0.12)';
+      g.strokeStyle = '#d62839';
+      g.lineWidth = 3.5;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(-24, -24, 48, 48, 6); else g.rect(-24, -24, 48, 48);
+      g.fill(); g.stroke();
+      g.fillStyle = '#d62839';
+      g.font = '900 28px serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(hankoChar, 0, 1);
       g.restore();
 
       g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
@@ -4347,10 +4784,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
       const cfg = getModeCfg();
       const progress = clamp(elapsed / cfg.duration, 0, 1);
       spawnItem();
-      if (feverTimer > 0 && Math.random() < 0.35) spawnItem();
+      if (feverTimer > 0 && spawnRng() < 0.35) spawnItem();
       spawnTimer = feverTimer > 0
-        ? 0.26 + Math.random() * 0.16
-        : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + Math.random() * 0.16;
+        ? 0.26 + spawnRng() * 0.16
+        : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + spawnRng() * 0.16;
     }
 
     // Tray catch zone (generous & forgiving so everyone has fun)
@@ -4404,10 +4841,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
           else if (it.type === 'daruma') runStats.setDaruma = true;
           if (runStats.setOtoshidama && runStats.setKagami && runStats.setDaruma) {
             runStats.setCompleted = true;
-            score += 300;
-            sfx.comboBurst();
+            // R39: scale Sanganichi set bonus by scoreMul + R46: distinct wooden clapper SE
+            const setBonus = Math.round((300 * cfg.scoreMul) / 10) * 10;
+            score += setBonus;
+            sfx.setComplete();
             spawnBurst(W / 2, H * 0.42, '#ffe066', 20, 175);
-            addText(W / 2, H * 0.36, '三が日セット！ +300', '#ffe066', 24);
+            addText(W / 2, H * 0.36, `三が日セット！ +${setBonus}`, '#ffe066', 24);
             launchFirework(W * 0.5, H * 0.24, 1.0, true);
           }
         }
@@ -4794,15 +5233,17 @@ html.lite-mode .achieve-toast{box-shadow:none}
     roundRect(6 - runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
 
     // Fluffy wool body (cloud puffs)
-    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
+    // R44: preserve equipped wool color during Fever (gold outline only)
+    ctx.fillStyle = curSkin.wool;
     ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : curSkin.stroke;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = feverTimer > 0 ? 2.6 : 1.6;
     ctx.beginPath();
     for (const [px, py, pr] of SHEEP_PUFFS) {
       ctx.moveTo(px + pr, py);
       ctx.arc(px, py, pr, 0, Math.PI * 2);
     }
     ctx.fill();
+    ctx.stroke(); // R43: restore wool outline so white sheep stands out
 
     // Red & white festive collar ribbon + gold bell
     ctx.strokeStyle = curSkin.ribbon;
@@ -4832,7 +5273,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.fill();
 
     // Fluffy head tuft
-    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
+    ctx.fillStyle = curSkin.wool;
     ctx.beginPath();
     ctx.arc(-6, -36, 7.5, 0, Math.PI * 2);
     ctx.arc(2, -38, 8.5, 0, Math.PI * 2);
@@ -4907,7 +5348,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
 
     // Tray arms
-    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
+    ctx.fillStyle = curSkin.wool;
     ctx.beginPath();
     ctx.ellipse(-28, -36, 7, 11, -0.5, 0, Math.PI * 2);
     ctx.ellipse(28, -36, 7, 11, 0.5, 0, Math.PI * 2);
