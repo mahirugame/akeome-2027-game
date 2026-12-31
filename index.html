@@ -856,6 +856,153 @@ html.lite-mode .achieve-toast{box-shadow:none}
   color:#7c3a2d;
   font-weight:700;
 }
+.omikuji-meta{
+  font-size:10px;
+  color:#8f4a3c;
+  font-weight:700;
+  margin-top:2px;
+}
+.omikuji-slip.rare-god{
+  background:linear-gradient(155deg,#fffdf2,#ffe89c 55%,#ffd0e0);
+  border:2.5px solid #d97706;
+  box-shadow:0 0 22px rgba(255,215,107,0.65),0 6px 20px rgba(0,0,0,0.34);
+}
+.omikuji-slip.rare-god .omikuji-rank{
+  color:#9f1239;
+  font-size:clamp(22px,5.6vw,30px);
+  letter-spacing:0.06em;
+}
+.omikuji-slip.is-kyou{
+  background:linear-gradient(180deg,#f5f0fb,#e7dcf4);
+  border-color:#6d28d9;
+}
+.omikuji-slip.is-kyou .omikuji-rank{
+  color:#4c1d95;
+}
+.omikuji-slip.pulse{
+  animation:omikujiPulse 0.45s ease;
+}
+@keyframes omikujiPulse{
+  0%{transform:scale(0.96);opacity:0.75}
+  60%{transform:scale(1.02);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.omikuji-actions{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:7px;
+  position:relative;
+  z-index:1;
+}
+.omikuji-mini-btn{
+  border:1px solid rgba(185,28,52,0.45);
+  background:rgba(255,255,255,0.88);
+  color:#8a1c32;
+  font-size:10.5px;
+  font-weight:900;
+  padding:4px 10px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.omikuji-mini-btn:disabled{
+  opacity:0.55;
+  cursor:default;
+}
+.best-progress-wrap{
+  height:3px;
+  width:100%;
+  background:rgba(255,255,255,0.08);
+  position:relative;
+  flex:0 0 auto;
+  overflow:hidden;
+  z-index:4;
+}
+.best-progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffd76b,#ff9f43);
+  transition:width 0.14s linear;
+}
+.best-progress-wrap.surpassed .best-progress-fill{
+  background:linear-gradient(90deg,#ffe66d,#ff6b6b,#72efdd);
+}
+.dex-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:6px 0 8px;
+}
+.dex-tab{
+  border:1px solid rgba(255,215,107,0.28);
+  background:rgba(255,255,255,0.06);
+  color:#dfd0f4;
+  font-size:11.5px;
+  font-weight:900;
+  padding:7px 6px;
+  border-radius:11px;
+  cursor:pointer;
+}
+.dex-tab.active{
+  background:linear-gradient(145deg,rgba(255,215,107,0.28),rgba(230,57,70,0.22));
+  border-color:var(--gold);
+  color:#fff6d6;
+}
+.omikuji-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:6px;
+  margin:0 0 12px;
+  text-align:left;
+}
+.omikuji-dex-item{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:8px 9px;
+  border-radius:11px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  opacity:0.62;
+}
+.omikuji-dex-item.found{
+  background:linear-gradient(145deg,rgba(255,248,225,0.14),rgba(201,42,62,0.12));
+  border-color:rgba(255,215,107,0.52);
+  opacity:1;
+}
+.omikuji-dex-item.found.is-rare{
+  background:linear-gradient(145deg,rgba(255,220,115,0.28),rgba(255,120,165,0.22));
+  border-color:#ffd76b;
+}
+.omikuji-dex-badge{
+  flex:0 0 58px;
+  text-align:center;
+  padding:4px 3px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.08);
+  font-size:11px;
+  font-weight:900;
+  color:#fff6d6;
+  line-height:1.15;
+}
+.omikuji-dex-item.found .omikuji-dex-badge{
+  background:rgba(255,249,235,0.92);
+  color:#b91c34;
+}
+.omikuji-dex-item.found.is-rare .omikuji-dex-badge{
+  background:linear-gradient(135deg,#ffe066,#ff99c8);
+  color:#7c1428;
+}
+.omikuji-dex-meta{min-width:0;flex:1}
+.omikuji-dex-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px;
+}
+.omikuji-dex-name{font-size:11.5px;font-weight:900;color:#fff6d6}
+.omikuji-dex-cnt{font-size:9.5px;font-weight:800;color:#ffd76b;white-space:nowrap}
+.omikuji-dex-desc{font-size:9.5px;color:#d8c8ee;line-height:1.35;margin-top:2px}
 .result-stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -1027,7 +1174,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.2.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.3</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1057,6 +1204,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
     </div>
     <span class="best-mini" id="bestMini">BEST 0</span>
   </div>
+  <div class="best-progress-wrap" id="bestProgressWrap" hidden>
+    <div class="best-progress-fill" id="bestProgressFill"></div>
+  </div>
 
   <main class="arena" id="arena" aria-label="ゲーム画面">
     <canvas id="gameCanvas"></canvas>
@@ -1066,9 +1216,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.2.1</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.3</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>実績トロフィー全18種＆おみくじ</strong>を集めよう。</p>
+        <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>実績18種＆おみくじ全7種</strong>（超レア羊神大吉）を集めよう。</p>
 
         <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
           <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
@@ -1122,8 +1272,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
         <button type="button" class="btn-primary" id="startBtn">スタート！</button>
         <div class="title-actions-row">
-          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績図鑑 0/18</button>
-          <button type="button" class="btn-secondary" id="openLogQuickBtn">更新履歴</button>
+          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/18</button>
+          <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ おみくじ 0/7</button>
         </div>
         <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー</p>
       </div>
@@ -1140,10 +1290,15 @@ html.lite-mode .achieve-toast{box-shadow:none}
         </div>
         <div><button type="button" class="title-chip" id="resultTitleChip" style="cursor:pointer">称号：2027チャレンジャー</button></div>
 
-        <div class="omikuji-slip" aria-label="新春おみくじ">
+        <div class="omikuji-slip" id="omikujiSlip" aria-label="新春おみくじ">
           <div class="omikuji-rank" id="omikujiRank">大吉</div>
           <div class="omikuji-msg" id="omikujiMsg">笑顔と幸運が次々舞い込む一年になりそう！</div>
           <div class="omikuji-lucky" id="omikujiLucky">ラッキーアイテム：金色の鈴</div>
+          <div class="omikuji-meta" id="omikujiMeta">吉方角：南 ／ ラッキーカラー：金色</div>
+          <div class="omikuji-actions">
+            <button type="button" class="omikuji-mini-btn" id="redrawOmikujiBtn">🔄 引き直す（本日あと1回）</button>
+            <button type="button" class="omikuji-mini-btn" id="resOpenOmikujiBtn">図鑑 0/7</button>
+          </div>
         </div>
 
         <div class="next-hint" id="nextGoalHint" hidden></div>
@@ -1172,8 +1327,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">TROPHY DEX • v1.2</div>
-        <h1>実績図鑑＆スタンプ帳</h1>
+        <div class="card-kicker">COLLECTION DEX • v1.3</div>
+        <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
+        <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
+          <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績 0/18</button>
+          <button type="button" class="dex-tab" id="tabOmikujiBtn" role="tab" aria-selected="false">⛩ おみくじ 0/7</button>
+        </div>
         <div class="trophy-summary">
           <div class="trophy-summary-row">
             <span id="trophyProgressText">獲得 0 / 18</span>
@@ -1181,11 +1340,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
           </div>
           <div class="trophy-bar"><div class="trophy-bar-fill" id="trophyBarFill"></div></div>
         </div>
-        <div class="stamp-book" aria-label="松の内スタンプ帳">
-          <div class="stamp-book-title">松の内スタンプ帳（1/1-1/7・端末保存）</div>
-          <div class="stamp-grid" id="stampGrid"></div>
+        <div id="trophyTabPanel">
+          <div class="stamp-book" aria-label="松の内スタンプ帳">
+            <div class="stamp-book-title" id="stampBookTitle">松の内スタンプ帳（1/1-1/7・端末保存）</div>
+            <div class="stamp-grid" id="stampGrid"></div>
+          </div>
+          <div class="trophy-grid" id="trophyGrid"></div>
         </div>
-        <div class="trophy-grid" id="trophyGrid"></div>
+        <div id="omikujiTabPanel" hidden>
+          <div class="omikuji-grid" id="omikujiGrid"></div>
+        </div>
         <p class="trophy-stats-line" id="trophyStatsLine">累計プレイ 0回 ｜ 累計キャッチ 0個</p>
         <button type="button" class="btn-primary" id="closeTrophyBtn">閉じる</button>
       </div>
@@ -1208,9 +1372,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.2.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.3</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.3（第3弾・おみくじ図鑑＆羊神大吉）</strong>
+            おみくじコレクション図鑑（全7種・超レア「令和9年 羊神大吉」＆厄払い「大凶」・ラッキーカラー/吉方角・コンプ率）、リザルト画面の「1日1回だけおみくじ引き直し」、プレイ中のベスト超え細線ゲージ、残り3・2・1の除夜の鐘カウントダウン演出を追加。あわせてR19〜R25（pagehide/pauseループ＆操作解除、音復帰ガード、PNG保存6秒保険＆花火位置補正、zoom基準点＆ビーム半径調整、共有URL整形・達成概要追記）を反映。
+          </li>
           <li class="log-item">
             <strong>v1.2.1（軽量化＆安定化パッチ）</strong>
             一時停止中の描画ループ停止で省電力・発熱対策を強化。blur/開始時の操作ロック（pointerId残留）修正、pagehide時の実績トースト残存解消、軽量モード切替時の星数即時反映、厄玉ギリ回避の範囲補正、PNG保存の空Blob保険、花びら・厄玉トゲ・テキスト幅計測の描画軽量化を実施。
@@ -1234,7 +1402,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
         </ul>
         <p class="title-dex" id="logTitleDex">獲得済み実績：0 / 18</p>
         <div class="btn-row-2">
-          <button type="button" class="btn-secondary" id="logOpenTrophyBtn">実績図鑑を見る</button>
+          <button type="button" class="btn-secondary" id="logOpenTrophyBtn">図鑑を見る</button>
           <button type="button" class="btn-primary" id="closeLogBtn">閉じる</button>
         </div>
       </div>
@@ -1271,9 +1439,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const LITE_KEY = 'akeome2027_lite_v111';
   const STATS_KEY = 'akeome2027_stats_v12';
   const GOAL_KEY = 'akeome2027_goal_v12';
+  const OMIKUJI_KEY = 'akeome2027_omikuji_v13';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.2.1';
+  const GAME_VERSION = 'v1.3';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1344,6 +1513,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     feverStrip: $('feverStrip'),
     feverLabel: $('feverLabel'),
     feverFill: $('feverFill'),
+    bestProgressWrap: $('bestProgressWrap'),
+    bestProgressFill: $('bestProgressFill'),
     chipShield: $('chipShield'),
     chipMagnet: $('chipMagnet'),
     chipSlow: $('chipSlow'),
@@ -1365,9 +1536,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
     pauseHomeBtn: $('pauseHomeBtn'),
     achieveToast: $('achieveToast'),
     openTrophyBtn: $('openTrophyBtn'),
-    openLogQuickBtn: $('openLogQuickBtn'),
+    openOmikujiBtn: $('openOmikujiBtn'),
     logOpenTrophyBtn: $('logOpenTrophyBtn'),
     trophyOverlay: $('trophyOverlay'),
+    dexHeading: $('dexHeading'),
+    tabTrophyBtn: $('tabTrophyBtn'),
+    tabOmikujiBtn: $('tabOmikujiBtn'),
+    trophyTabPanel: $('trophyTabPanel'),
+    omikujiTabPanel: $('omikujiTabPanel'),
+    stampBookTitle: $('stampBookTitle'),
+    omikujiGrid: $('omikujiGrid'),
     closeTrophyBtn: $('closeTrophyBtn'),
     trophyProgressText: $('trophyProgressText'),
     trophyPctText: $('trophyPctText'),
@@ -1399,9 +1577,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     resultHeading: $('resultHeading'),
     newRecordBadge: $('newRecordBadge'),
     resultTitleChip: $('resultTitleChip'),
+    omikujiSlip: $('omikujiSlip'),
     omikujiRank: $('omikujiRank'),
     omikujiMsg: $('omikujiMsg'),
     omikujiLucky: $('omikujiLucky'),
+    omikujiMeta: $('omikujiMeta'),
+    redrawOmikujiBtn: $('redrawOmikujiBtn'),
+    resOpenOmikujiBtn: $('resOpenOmikujiBtn'),
     resScore: $('resScore'),
     resCombo: $('resCombo'),
     resBest: $('resBest'),
@@ -1422,6 +1604,86 @@ html.lite-mode .achieve-toast{box-shadow:none}
     modesPlayed: [],
     stamps: [],
   };
+  let omikujiDex = {
+    counts: {},
+    redrawDate: '',
+  };
+  let activeDexTab = 'trophy';
+
+  // Omikuji table (7 tiers including ultra-rare Sheep God Daikichi & humorous Daikyo charm)
+  const OMIKUJI_TABLE = [
+    {
+      id: 'sheep_god', min: 999999, rank: '令和9年 羊神大吉', shortRank: '羊神大吉', rare: true, kyou: false,
+      msgs: [
+        '奇跡降臨!! 丁未の守護神があなたに微笑んだ！2027年、願い事が次々叶う無敵の一年。',
+        '超レア的中!! 初日の出と黄金羊のご加護がW発動！クラスLINEの幸運スター確定♪',
+      ],
+      lucky: '黄金のひつじ飾り・お餅',
+      direction: '全方位（特に東）',
+      color: '虹ゴールド',
+    },
+    {
+      id: 'ultra_lucky', min: 8500, rank: '超大吉', shortRank: '超大吉', rare: false, kyou: false,
+      msgs: [
+        '2027年の主役はあなた！初日の出のごとく運気が最高潮に輝きます。',
+        '丁未の追い風を独り占め！やりたいことに思い切って挑戦する大チャンス。',
+      ],
+      lucky: '黄金の羊グッズ・温かいお茶',
+      direction: '南東',
+      color: '山吹ゴールド',
+    },
+    {
+      id: 'daikichi', min: 5200, rank: '大吉', shortRank: '大吉', rare: false, kyou: false,
+      msgs: [
+        '笑顔と良いご縁がふんわり広がる一年。小さな親切が大きな福に育ちます。',
+        '努力がしっかり実を結ぶ年！焦らず自分のペースで進めば万事順調です。',
+      ],
+      lucky: '赤いお年玉袋・みかん',
+      direction: '南',
+      color: '朱赤（しゅあか）',
+    },
+    {
+      id: 'chukichi', min: 3000, rank: '中吉', shortRank: '中吉', rare: false, kyou: false,
+      msgs: [
+        'うれしい発見が次々と舞い込む予感。新しい趣味や場所に出かけてみよう。',
+        '人とのつながりが幸運のカギ。ひと言「ありがとう」を大切にすると◎。',
+      ],
+      lucky: '白いもこもこ小物・だるま',
+      direction: '東',
+      color: 'クリーム白',
+    },
+    {
+      id: 'kichi', min: 1500, rank: '吉', shortRank: '吉', rare: false, kyou: false,
+      msgs: [
+        '穏やかで心地よい毎日が続く一年。おいしいごはんと十分な休息が吉。',
+        'コツコツ続けるほど運気上昇！春の訪れとともにうれしい便りがありそう。',
+      ],
+      lucky: '鏡餅・お雑煮',
+      direction: '北西',
+      color: '若草グリーン',
+    },
+    {
+      id: 'shokichi', min: 0, rank: '小吉', shortRank: '小吉', rare: false, kyou: false,
+      msgs: [
+        '伸びしろたっぷりな2027年！まずは今日ひとつ楽しいことをしてみよう。',
+        '深呼吸してのんびり進めば大丈夫。もう一回遊ぶと大吉が出るかも？',
+      ],
+      lucky: '初日の出の写真・金平糖',
+      direction: '西',
+      color: 'さくらピンク',
+    },
+    {
+      id: 'daikyo', min: -1, rank: '大凶（厄払い）', shortRank: '大凶', rare: false, kyou: true,
+      msgs: [
+        '逆にレア枠的中！厄を全部ゲームに置いてきたので、この先は上がるだけ♪',
+        '笑って吹き飛ばせば福が来る！今日のラッキーは温かい飲み物で一休み。',
+      ],
+      lucky: 'お守り・温かいココア',
+      direction: '北東（厄除け）',
+      color: '藤むらさき',
+    },
+  ];
+  const validOmikujiIds = new Set(OMIKUJI_TABLE.map(t => t.id));
   try {
     const legacy = Number(localStorage.getItem(BEST_KEY));
     if (Number.isFinite(legacy) && legacy > 0) bestByMode.normal = Math.floor(legacy);
@@ -1454,7 +1716,29 @@ html.lite-mode .achieve-toast{box-shadow:none}
         playerStats.stamps = Array.from(new Set(rawStats.stamps.filter(d => typeof d === 'string' && /^2027-01-0[1-7]$/.test(d))));
       }
     }
+    const rawOm = JSON.parse(localStorage.getItem(OMIKUJI_KEY) || '{}');
+    if (rawOm && typeof rawOm === 'object') {
+      if (rawOm.counts && typeof rawOm.counts === 'object') {
+        for (const [k, v] of Object.entries(rawOm.counts)) {
+          if (validOmikujiIds.has(k) && Number.isFinite(Number(v)) && Number(v) > 0) {
+            omikujiDex.counts[k] = Math.floor(Number(v));
+          }
+        }
+      }
+      if (typeof rawOm.redrawDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawOm.redrawDate)) {
+        omikujiDex.redrawDate = rawOm.redrawDate;
+      }
+    }
   } catch (_) {}
+  function saveOmikujiDex() {
+    try { localStorage.setItem(OMIKUJI_KEY, JSON.stringify(omikujiDex)); } catch (_) {}
+  }
+  function getFoundOmikujiCount() {
+    return OMIKUJI_TABLE.filter(t => (omikujiDex.counts[t.id] || 0) > 0).length;
+  }
+  function canRedrawToday() {
+    return omikujiDex.redrawDate !== getTodayStampKey();
+  }
   function saveStats() {
     try { localStorage.setItem(STATS_KEY, JSON.stringify(playerStats)); } catch (_) {}
   }
@@ -1502,7 +1786,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ui.bestNormal.textContent = `BEST ${bestByMode.normal.toLocaleString()}`;
     ui.bestHot.textContent = `BEST ${bestByMode.hot.toLocaleString()}`;
     const dexText = `${unlockedTitles.length}/${TITLE_DEFS.length}`;
-    if (ui.openTrophyBtn) ui.openTrophyBtn.textContent = `🏆 実績図鑑 ${dexText}`;
+    const omText = `${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
+    if (ui.openTrophyBtn) ui.openTrophyBtn.textContent = `🏆 実績 ${dexText}`;
+    if (ui.openOmikujiBtn) ui.openOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
+    if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.textContent = `図鑑 ${omText}`;
+    if (ui.tabTrophyBtn) ui.tabTrophyBtn.textContent = `🏆 実績 ${dexText}`;
+    if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
     ui.titleDexHint.textContent = 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー';
     ui.logTitleDex.textContent = `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`;
   }
@@ -1537,6 +1826,72 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
   // Trophy Dex renderer (safe DOM creation, no innerHTML)
   function renderTrophyDex() {
+    const isOmikuji = activeDexTab === 'omikuji';
+    if (ui.tabTrophyBtn) {
+      ui.tabTrophyBtn.classList.toggle('active', !isOmikuji);
+      ui.tabTrophyBtn.setAttribute('aria-selected', String(!isOmikuji));
+    }
+    if (ui.tabOmikujiBtn) {
+      ui.tabOmikujiBtn.classList.toggle('active', isOmikuji);
+      ui.tabOmikujiBtn.setAttribute('aria-selected', String(isOmikuji));
+    }
+    if (ui.trophyTabPanel) ui.trophyTabPanel.hidden = isOmikuji;
+    if (ui.omikujiTabPanel) ui.omikujiTabPanel.hidden = !isOmikuji;
+    if (ui.dexHeading) ui.dexHeading.textContent = isOmikuji ? 'おみくじ図鑑（全7種）' : '実績図鑑＆スタンプ帳';
+    syncModeButtons();
+
+    if (isOmikuji) {
+      const total = OMIKUJI_TABLE.length;
+      const got = getFoundOmikujiCount();
+      const pct = Math.round((got / total) * 100);
+      const totalDraws = Object.values(omikujiDex.counts).reduce((a, b) => a + b, 0);
+      ui.trophyProgressText.textContent = `収集 ${got} / ${total}`;
+      ui.trophyPctText.textContent = `${pct}%`;
+      ui.trophyBarFill.style.width = `${pct}%`;
+      ui.trophyStatsLine.textContent = `累計おみくじ ${totalDraws}回 ｜ 超レア「羊神大吉」${omikujiDex.counts.sheep_god || 0}回`;
+      if (ui.omikujiGrid) {
+        ui.omikujiGrid.textContent = '';
+        for (const t of OMIKUJI_TABLE) {
+          const cnt = omikujiDex.counts[t.id] || 0;
+          const found = cnt > 0;
+          const card = document.createElement('div');
+          card.className = 'omikuji-dex-item' + (found ? ' found' : '') + (found && t.rare ? ' is-rare' : '');
+          const badge = document.createElement('div');
+          badge.className = 'omikuji-dex-badge';
+          badge.textContent = found ? t.shortRank : '？？？';
+          const meta = document.createElement('div');
+          meta.className = 'omikuji-dex-meta';
+          const top = document.createElement('div');
+          top.className = 'omikuji-dex-top';
+          const nm = document.createElement('div');
+          nm.className = 'omikuji-dex-name';
+          nm.textContent = found ? t.rank : (t.rare ? '超レア枠（未発見）' : '未発見のおみくじ');
+          const ct = document.createElement('div');
+          ct.className = 'omikuji-dex-cnt';
+          ct.textContent = found ? `×${cnt}` : '—';
+          top.appendChild(nm);
+          top.appendChild(ct);
+          const desc = document.createElement('div');
+          desc.className = 'omikuji-dex-desc';
+          if (found) {
+            desc.textContent = `吉方角：${t.direction} ／ 色：${t.color} ／ ラッキー：${t.lucky}`;
+          } else if (t.rare) {
+            desc.textContent = '全スコア帯でごく低確率出現（高得点ほど確率UP）';
+          } else if (t.kyou) {
+            desc.textContent = '低スコア帯やまれなハズレ枠で出る厄払いレア';
+          } else {
+            desc.textContent = t.min > 0 ? `換算スコア ${t.min.toLocaleString()}点〜で狙える` : 'プレイ完了で引ける定番運勢';
+          }
+          meta.appendChild(top);
+          meta.appendChild(desc);
+          card.appendChild(badge);
+          card.appendChild(meta);
+          ui.omikujiGrid.appendChild(card);
+        }
+      }
+      return;
+    }
+
     const total = TITLE_DEFS.length;
     const got = unlockedTitles.length;
     const pct = Math.round((got / total) * 100);
@@ -1545,6 +1900,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ui.trophyBarFill.style.width = `${pct}%`;
     ui.trophyStatsLine.textContent = `累計プレイ ${playerStats.plays}回 ｜ 累計キャッチ ${playerStats.totalCaught}個 ｜ 遊んだ難易度 ${playerStats.modesPlayed.length}/3`;
 
+    if (ui.stampBookTitle) {
+      ui.stampBookTitle.textContent = getTodayStampKey() > '2027-01-07'
+        ? '松の内スタンプ帳（期間終了・保存済み）'
+        : '松の内スタンプ帳（1/1-1/7・端末保存）';
+    }
     ui.stampGrid.textContent = '';
     for (let d = 1; d <= 7; d++) {
       const key = `2027-01-0${d}`;
@@ -1585,22 +1945,27 @@ html.lite-mode .achieve-toast{box-shadow:none}
       ui.trophyGrid.appendChild(item);
     }
   }
-  function openTrophyDex() {
+  function openTrophyDex(tab = 'trophy') {
+    activeDexTab = tab === 'omikuji' ? 'omikuji' : 'trophy';
     closeChangelog();
     renderTrophyDex();
     ui.trophyOverlay.hidden = false;
   }
+  function openOmikujiDex() { openTrophyDex('omikuji'); }
   function closeTrophyDex() {
     ui.trophyOverlay.hidden = true;
   }
-  if (ui.openTrophyBtn) ui.openTrophyBtn.addEventListener('click', openTrophyDex);
-  if (ui.openLogQuickBtn) ui.openLogQuickBtn.addEventListener('click', openChangelog);
-  if (ui.logOpenTrophyBtn) ui.logOpenTrophyBtn.addEventListener('click', openTrophyDex);
+  if (ui.openTrophyBtn) ui.openTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
+  if (ui.openOmikujiBtn) ui.openOmikujiBtn.addEventListener('click', openOmikujiDex);
+  if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.addEventListener('click', openOmikujiDex);
+  if (ui.tabTrophyBtn) ui.tabTrophyBtn.addEventListener('click', () => { activeDexTab = 'trophy'; renderTrophyDex(); });
+  if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.addEventListener('click', () => { activeDexTab = 'omikuji'; renderTrophyDex(); });
+  if (ui.logOpenTrophyBtn) ui.logOpenTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.closeTrophyBtn) ui.closeTrophyBtn.addEventListener('click', closeTrophyDex);
   if (ui.trophyOverlay) ui.trophyOverlay.addEventListener('click', e => {
     if (e.target === ui.trophyOverlay) closeTrophyDex();
   });
-  if (ui.resultTitleChip) ui.resultTitleChip.addEventListener('click', openTrophyDex);
+  if (ui.resultTitleChip) ui.resultTitleChip.addEventListener('click', () => openTrophyDex('trophy'));
 
   function unlockAchievementLive(id) {
     if (unlockedTitles.includes(id)) return false;
@@ -1697,9 +2062,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
   }
 
-  function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0) {
+  function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0, priority = false) {
     const ac = ensureAudio();
-    if (!ac || ac.state !== 'running' || activeVoices >= getMaxVoices()) return;
+    const limit = getMaxVoices() + (priority ? 1 : 0);
+    if (!ac || ac.state !== 'running' || activeVoices >= limit) return;
     let osc = null;
     let g = null;
     let safetyTimer = 0;
@@ -1769,7 +2135,15 @@ html.lite-mode .achieve-toast{box-shadow:none}
       playTone(108, 0.28, 'sine', 0.12, 48, 0.03);
     },
     nearMiss() {
-      playTone(987.77, 0.1, 'sine', 0.05, 1318.51, 0);
+      playTone(987.77, 0.1, 'sine', 0.055, 1318.51, 0, true);
+    },
+    countdownBell(n) {
+      const base = n === 1 ? 261.63 : 220.0;
+      playTone(base, 0.55, 'sine', 0.09, base * 0.99, 0, true);
+      playTone(base * 2.02, 0.34, 'triangle', 0.032, null, 0.01, true);
+    },
+    redraw() {
+      [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.065, null, i * 0.05));
     },
     achievement() {
       [783.99, 1046.5, 1318.51].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.065, null, i * 0.055));
@@ -1804,7 +2178,11 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (soundOn) {
       const ac = ensureAudio();
       if (ac && ac.state === 'suspended') {
-        ac.resume().then(() => { activeVoices = 0; sfx.catch(2); }).catch(() => {});
+        ac.resume().then(() => {
+          if (!soundOn) return;
+          activeVoices = 0;
+          sfx.catch(2);
+        }).catch(() => {});
       } else {
         sfx.catch(2);
       }
@@ -2050,6 +2428,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
   let paused = false;
   let hitstopTimer = 0;
   let zoomPunch = 0;
+  let countdownFlash = 0;
+  let lastCountdownBell = 4;
   let elapsed = 0;
   let timeLeft = MODES.normal.duration;
   let score = 0;
@@ -2258,15 +2638,25 @@ html.lite-mode .achieve-toast{box-shadow:none}
     btn.addEventListener('pointerup', up);
     btn.addEventListener('pointercancel', up);
     btn.addEventListener('lostpointercapture', up);
+    return () => {
+      const pid = activePointerId;
+      activePointerId = null;
+      keys[keyName] = false;
+      btn.classList.remove('pressed');
+      if (pid !== null) {
+        try { if (btn.hasPointerCapture?.(pid)) btn.releasePointerCapture(pid); } catch (_) {}
+      }
+    };
   }
-  bindHoldButton(ui.leftBtn, 'left');
-  bindHoldButton(ui.rightBtn, 'right');
+  const resetLeftBtn = bindHoldButton(ui.leftBtn, 'left');
+  const resetRightBtn = bindHoldButton(ui.rightBtn, 'right');
 
   // UI update
   const hudCache = {
     score: '', time: '', urgent: null, combo: '', life: '', best: '',
     shield: null, magnet: null, magnetTxt: '', slow: null, slowTxt: '',
     fever: null, feverLabel: '', feverWidth: '',
+    bestHide: null, bestPct: -1, bestOver: null,
   };
   function updateHud() {
     const cfg = getModeCfg();
@@ -2348,57 +2738,102 @@ html.lite-mode .achieve-toast{box-shadow:none}
       hudCache.feverWidth = fWidth;
       ui.feverFill.style.width = fWidth;
     }
+    if (ui.bestProgressWrap && ui.bestProgressFill) {
+      const bestNow = getBestScore();
+      const hideBest = mode !== 'playing' || bestNow <= 0;
+      if (hudCache.bestHide !== hideBest) {
+        hudCache.bestHide = hideBest;
+        ui.bestProgressWrap.hidden = hideBest;
+      }
+      if (!hideBest) {
+        const bp = Math.min(100, Math.floor((score / bestNow) * 100));
+        if (hudCache.bestPct !== bp) {
+          hudCache.bestPct = bp;
+          ui.bestProgressFill.style.width = `${bp}%`;
+        }
+        const over = score > bestNow;
+        if (hudCache.bestOver !== over) {
+          hudCache.bestOver = over;
+          ui.bestProgressWrap.classList.toggle('surpassed', over);
+        }
+      }
+    }
   }
 
-  // Omikuji generator (positive, crowd-pleasing 2027 Year of the Sheep fortunes)
-  const OMIKUJI_TABLE = [
-    {
-      min: 8500, rank: '超大吉',
-      msgs: [
-        '2027年の主役はあなた！初日の出のごとく運気が最高潮に輝きます。',
-        '丁未の追い風を独り占め！やりたいことに思い切って挑戦する大チャンス。',
-      ],
-      lucky: '黄金の羊グッズ・温かいお茶',
-    },
-    {
-      min: 5200, rank: '大吉',
-      msgs: [
-        '笑顔と良いご縁がふんわり広がる一年。小さな親切が大きな福に育ちます。',
-        '努力がしっかり実を結ぶ年！焦らず自分のペースで進めば万事順調です。',
-      ],
-      lucky: '赤いお年玉袋・みかん',
-    },
-    {
-      min: 3000, rank: '中吉',
-      msgs: [
-        'うれしい発見が次々と舞い込む予感。新しい趣味や場所に出かけてみよう。',
-        '人とのつながりが幸運のカギ。ひと言「ありがとう」を大切にすると◎。',
-      ],
-      lucky: '白いもこもこ小物・だるま',
-    },
-    {
-      min: 1500, rank: '吉',
-      msgs: [
-        '穏やかで心地よい毎日が続く一年。おいしいごはんと十分な休息が吉。',
-        'コツコツ続けるほど運気上昇！春の訪れとともにうれしい便りがありそう。',
-      ],
-      lucky: '鏡餅・お雑煮',
-    },
-    {
-      min: 0, rank: '小吉',
-      msgs: [
-        '伸びしろたっぷりな2027年！まずは今日ひとつ楽しいことをしてみよう。',
-        '深呼吸してのんびり進めば大丈夫。もう一回遊ぶと大吉が出るかも？',
-      ],
-      lucky: '初日の出の写真・金平糖',
-    },
-  ];
-
-  function drawOmikuji(sc) {
+  // Omikuji generator (7 tiers with ultra-rare Sheep God Daikichi & humorous Daikyo charm)
+  function drawOmikuji(sc, isRedraw = false) {
     const normSc = sc / (getModeCfg().scoreMul || 1);
-    const tier = OMIKUJI_TABLE.find(t => normSc >= t.min) || OMIKUJI_TABLE[OMIKUJI_TABLE.length - 1];
+    const godChance = (normSc >= 6500 ? 0.06 : 0.025) + (isRedraw ? 0.035 : 0);
+    const kyouChance = normSc < 900 ? 0.25 : 0.025;
+    const roll = Math.random();
+    let tier = null;
+    if (roll < godChance) {
+      tier = OMIKUJI_TABLE.find(t => t.id === 'sheep_god');
+    } else if (roll < godChance + kyouChance) {
+      tier = OMIKUJI_TABLE.find(t => t.id === 'daikyo');
+    } else {
+      tier = OMIKUJI_TABLE.find(t => !t.rare && !t.kyou && normSc >= t.min) ||
+        OMIKUJI_TABLE.find(t => t.id === 'shokichi');
+    }
     const msg = tier.msgs[Math.floor(Math.random() * tier.msgs.length)];
-    return { rank: tier.rank, msg, lucky: tier.lucky };
+    return {
+      id: tier.id,
+      rank: tier.rank,
+      msg,
+      lucky: tier.lucky,
+      direction: tier.direction,
+      color: tier.color,
+      rare: Boolean(tier.rare),
+      kyou: Boolean(tier.kyou),
+    };
+  }
+  function recordOmikuji(fortune) {
+    if (!fortune || !validOmikujiIds.has(fortune.id)) return false;
+    const isNew = !(omikujiDex.counts[fortune.id] > 0);
+    omikujiDex.counts[fortune.id] = (omikujiDex.counts[fortune.id] || 0) + 1;
+    saveOmikujiDex();
+    if (fortune.rare) queueToast(`🌟 超レア的中！${fortune.rank}!!`);
+    else if (isNew) queueToast(`⛩ 図鑑NEW！${fortune.rank}`);
+    return isNew;
+  }
+  function applyOmikujiSlip(fortune, pulse = false) {
+    if (!fortune) return;
+    ui.omikujiRank.textContent = fortune.rank;
+    ui.omikujiMsg.textContent = fortune.msg;
+    ui.omikujiLucky.textContent = `ラッキーアイテム：${fortune.lucky}`;
+    if (ui.omikujiMeta) ui.omikujiMeta.textContent = `吉方角：${fortune.direction} ／ ラッキーカラー：${fortune.color}`;
+    if (ui.omikujiSlip) {
+      ui.omikujiSlip.classList.toggle('rare-god', Boolean(fortune.rare));
+      ui.omikujiSlip.classList.toggle('is-kyou', Boolean(fortune.kyou));
+      if (pulse) {
+        ui.omikujiSlip.classList.remove('pulse');
+        void ui.omikujiSlip.offsetWidth;
+        ui.omikujiSlip.classList.add('pulse');
+      }
+    }
+    if (ui.redrawOmikujiBtn) {
+      const avail = canRedrawToday();
+      ui.redrawOmikujiBtn.disabled = !avail;
+      ui.redrawOmikujiBtn.textContent = avail ? '🔄 引き直す（本日あと1回）' : '本日の引き直し済み';
+    }
+    syncModeButtons();
+  }
+  if (ui.redrawOmikujiBtn) {
+    ui.redrawOmikujiBtn.addEventListener('click', () => {
+      if (mode !== 'result' || !canRedrawToday()) return;
+      ensureAudio();
+      sfx.redraw();
+      omikujiDex.redrawDate = getTodayStampKey();
+      lastOmikuji = drawOmikuji(score, true);
+      recordOmikuji(lastOmikuji);
+      saveOmikujiDex();
+      applyOmikujiSlip(lastOmikuji, true);
+      if (ui.nextGoalHint) ui.nextGoalHint.textContent = buildNextGoalHint();
+      if (lastOmikuji.rare) {
+        launchFirework(W * 0.3, H * 0.2, 1.4, true);
+        launchFirework(W * 0.7, H * 0.2, 1.4, true);
+      }
+    });
   }
 
   // Particles & fireworks
@@ -2596,7 +3031,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (selectedGoal === '5000') return { target: 5000, label: '5,000点' };
     if (selectedGoal === 'best') {
       const b = getBestScore();
-      return { target: b > 0 ? b + 1 : 1000, label: b > 0 ? `ベスト超え(${(b + 1).toLocaleString()})` : '初ベスト(1,000)' };
+      const stepTarget = b > 0 ? Math.ceil((b + 1) / 10) * 10 : 1000;
+      return { target: stepTarget, label: b > 0 ? `ベスト超え(${stepTarget.toLocaleString()})` : '初ベスト(1,000)' };
     }
     return { target: 0, label: '' };
   }
@@ -2613,6 +3049,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     paused = false;
     hitstopTimer = 0;
     zoomPunch = 0;
+    countdownFlash = 0;
+    lastCountdownBell = 4;
     elapsed = 0;
     timeLeft = cfg.duration;
     score = 0;
@@ -2697,9 +3135,20 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function buildNextGoalHint() {
     const cfg = getModeCfg();
     const normSc = score / (cfg.scoreMul || 1);
-    const nextTier = OMIKUJI_TABLE.slice().reverse().find(t => normSc < t.min);
+    const stdTiers = OMIKUJI_TABLE.filter(t => !t.rare && !t.kyou).sort((a, b) => a.min - b.min);
+    const nextTier = stdTiers.find(t => normSc < t.min);
     const unlockedSet = new Set(unlockedTitles);
-    const nextTrophy = TITLE_DEFS.find(d => !unlockedSet.has(d.id));
+    const easyOrder = ['first_step', 'goal_clear', 'close_call', 'magnet_master', 'slow_sage', 'barrier_guard', 'combo_artisan', 'streak_3', 'all_modes', 'fever_star', 'otoshidama_rich', 'no_damage', 'sheep_friend', 'combo_god', 'play_10', 'total_100', 'hot_champion', 'hatsuhinode_master'];
+    let nextTrophy = null;
+    for (const id of easyOrder) {
+      if (!unlockedSet.has(id)) {
+        nextTrophy = TITLE_DEFS.find(d => d.id === id);
+        if (nextTrophy) break;
+      }
+    }
+    if (!nextTrophy) nextTrophy = TITLE_DEFS.find(d => !unlockedSet.has(d.id));
+    const omFound = getFoundOmikujiCount();
+    const omLeft = OMIKUJI_TABLE.length - omFound;
     if (nextTier) {
       const diffRaw = Math.max(10, Math.ceil(((nextTier.min - normSc) * (cfg.scoreMul || 1)) / 10) * 10);
       if (nextTrophy) {
@@ -2710,10 +3159,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (nextTrophy) {
       return `未解放実績：${nextTrophy.icon}${nextTrophy.name}（${nextTrophy.desc}）`;
     }
-    return '全18種コンプリート達成！おめでとう！';
+    if (omLeft > 0) {
+      return `実績全${TITLE_DEFS.length}種コンプ済！おみくじ図鑑あと${omLeft}種（引き直しや再挑戦で狙おう）`;
+    }
+    return `実績${TITLE_DEFS.length}種＆おみくじ${OMIKUJI_TABLE.length}種 完全コンプリート！`;
   }
 
   function finishGame(reason) {
+    clearHeldInputs();
     mode = 'result';
     paused = false;
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
@@ -2736,7 +3189,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     saveStats();
     const goalCleared = activeGoalTarget > 0 && score >= activeGoalTarget;
     lastTitleName = evaluateTitles(reason, goalCleared);
-    lastOmikuji = drawOmikuji(score);
+    lastOmikuji = drawOmikuji(score, false);
+    recordOmikuji(lastOmikuji);
     const normScore = score / (cfg.scoreMul || 1);
     ui.resultKicker.textContent = `2027 新春結果 • ${cfg.label} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
     ui.resultHeading.textContent = normScore >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
@@ -2751,9 +3205,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       }
     }
     ui.resultTitleChip.textContent = `称号：${lastTitleName}（${unlockedTitles.length}/${TITLE_DEFS.length}）`;
-    ui.omikujiRank.textContent = lastOmikuji.rank;
-    ui.omikujiMsg.textContent = lastOmikuji.msg;
-    ui.omikujiLucky.textContent = `ラッキーアイテム：${lastOmikuji.lucky}`;
+    applyOmikujiSlip(lastOmikuji, false);
     if (ui.nextGoalHint) {
       ui.nextGoalHint.hidden = false;
       ui.nextGoalHint.textContent = buildNextGoalHint();
@@ -2796,11 +3248,21 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
   function copyShareText() {
     const cfg = getModeCfg();
-    const url = location.href.split('#')[0];
+    let url = location.href.split('#')[0];
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('openExternalBrowser');
+      u.hash = '';
+      url = u.toString();
+    } catch (_) {}
     const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
     const nick = sanitizeNick(ui.nickInput.value);
     const head = nick ? `【${nick}の2027新春結果】` : '【あけおめ！2027 初日の出キャッチャー】';
-    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n称号：${lastTitleName}\nおみくじ：${rank}！\nみんなも挑戦しよう👇\n${url}`;
+    const goalDone = activeGoalTarget > 0 && score >= activeGoalTarget;
+    const summaryParts = [`実績${unlockedTitles.length}/${TITLE_DEFS.length}`, `おみくじ図鑑${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`];
+    if (goalDone) summaryParts.push('目標達成');
+    if (runStats.closeCalls > 0) summaryParts.push(`ギリ回避${runStats.closeCalls}回`);
+    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n称号：${lastTitleName}\nおみくじ：${rank}！\n${summaryParts.join('・')}\nみんなも挑戦しよう👇\n${url}`;
 
     const done = () => {
       ui.shareToast.textContent = 'コピー完了！LINEにそのまま貼り付けてね♪';
@@ -2930,7 +3392,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       }
 
       // Tiny festive fireworks
-      for (const [fx, fy, col] of [[104, 198, '#ffd76b'], [614, 206, '#ff99c8'], [148, 282, '#72efdd'], [590, 278, '#ffe66d']]) {
+      for (const [fx, fy, col] of [[104, 198, '#ffd76b'], [614, 206, '#ff99c8'], [152, 236, '#72efdd'], [568, 232, '#ffe66d']]) {
         for (let i = 0; i < 14; i++) {
           const a = (Math.PI * 2 * i) / 14;
           g.fillStyle = col; g.beginPath();
@@ -2961,17 +3423,23 @@ html.lite-mode .achieve-toast{box-shadow:none}
       g.fillStyle = '#ffd76b'; g.font = '900 24px sans-serif';
       g.fillText(`称号：${lastTitleName}`, cw / 2, 482, 520);
 
-      g.fillStyle = '#fff9ec'; g.strokeStyle = '#c92a3e'; g.lineWidth = 5;
+      const isGod = Boolean(lastOmikuji && lastOmikuji.rare);
+      const isKyou = Boolean(lastOmikuji && lastOmikuji.kyou);
+      g.fillStyle = isGod ? '#fff0b3' : isKyou ? '#efe6fa' : '#fff9ec';
+      g.strokeStyle = isGod ? '#d97706' : isKyou ? '#6d28d9' : '#c92a3e';
+      g.lineWidth = 5;
       g.beginPath();
       if (g.roundRect) g.roundRect(112, 502, cw - 224, 180, 20); else g.rect(112, 502, cw - 224, 180);
       g.fill(); g.stroke();
-      g.fillStyle = '#b91c34'; g.font = '900 58px sans-serif';
-      g.fillText(rank, cw / 2, 566, 420);
+      g.fillStyle = isGod ? '#9f1239' : isKyou ? '#4c1d95' : '#b91c34';
+      g.font = isGod ? '900 44px sans-serif' : isKyou ? '900 46px sans-serif' : '900 58px sans-serif';
+      g.fillText(rank, cw / 2, 564, 444);
       g.fillStyle = '#3c202a'; g.font = '700 18px sans-serif';
       const msgLines = wrapLines(msg, 444, 2);
       msgLines.forEach((ln, idx) => g.fillText(ln, cw / 2, 602 + idx * 24, 452));
       g.fillStyle = '#7c3a2d'; g.font = '700 17px sans-serif';
-      g.fillText(`ラッキー：${lucky}`, cw / 2, 662, 444);
+      const dirTxt = lastOmikuji && lastOmikuji.direction ? ` ／ 吉方角：${lastOmikuji.direction}` : '';
+      g.fillText(`ラッキー：${lucky}${dirTxt}`, cw / 2, 662, 456);
 
       [['SCORE', score.toLocaleString()], ['MAX COMBO', String(maxCombo)], ['BEST', getBestScore().toLocaleString()]].forEach(([k, v], i) => {
         const cx = 185 + i * 175;
@@ -2980,7 +3448,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       });
 
       g.fillStyle = '#e8d8ff'; g.font = '700 18px sans-serif';
-      g.fillText(`キャッチ ${caughtCount}個 ｜ 獲得実績 ${unlockedTitles.length}/${TITLE_DEFS.length}`, cw / 2, 816, 520);
+      g.fillText(`キャッチ ${caughtCount}個 ｜ 実績 ${unlockedTitles.length}/${TITLE_DEFS.length} ｜ おみくじ ${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`, cw / 2, 816, 520);
 
       // Mini cute sheep emblem at footer beside caption
       g.save();
@@ -3038,7 +3506,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
             c = null;
             savingImage = false;
           }
-        }, 4000);
+        }, 6000);
         refCanvas.toBlob(blob => {
           if (settled) return;
           settled = true;
@@ -3072,6 +3540,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function update(dt) {
     if (paused) return;
     if (zoomPunch > 0) zoomPunch = Math.max(0, zoomPunch - dt * 5.2);
+    if (countdownFlash > 0) countdownFlash = Math.max(0, countdownFlash - dt * 2.1);
     if (hitstopTimer > 0) {
       hitstopTimer = Math.max(0, hitstopTimer - dt);
       if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt * 0.5);
@@ -3147,6 +3616,15 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     elapsed += dt;
     timeLeft -= dt;
+    if (timeLeft > 0 && timeLeft <= 3.0) {
+      const secCeil = Math.ceil(timeLeft);
+      if (secCeil >= 1 && secCeil <= 3 && secCeil < lastCountdownBell) {
+        lastCountdownBell = secCeil;
+        sfx.countdownBell(secCeil);
+        if (!liteMode) countdownFlash = 0.55;
+        addText(W / 2, H * 0.3, `${secCeil}!`, '#fff3a1', 36);
+      }
+    }
     if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
     if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
     if (slowTimer > 0) slowTimer = Math.max(0, slowTimer - dt);
@@ -3288,7 +3766,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
         } else if (it.type === 'sheep') {
           runStats.sheepCaught++;
           if (runStats.sheepCaught >= 2) unlockAchievementLive('sheep_friend');
-          hitstopTimer = liteMode ? 0.04 : 0.075;
+          if (!liteMode) hitstopTimer = 0.075;
           zoomPunch = 1;
           sfx.sheep();
           spawnBurst(it.x, it.y, '#ffe066', 28, 210);
@@ -3431,13 +3909,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
       ctx.rotate(bgClock * 0.08);
       const beamAlpha = isFever ? 0.2 : clamp((rawProg - 0.12) * 0.26, 0, 0.22);
       const rayCount = liteMode ? 6 : 12;
+      const rayLen = Math.hypot(W * 0.5, horizonY) * 1.05;
       ctx.fillStyle = `rgba(255,226,122,${beamAlpha})`;
       for (let i = 0; i < rayCount; i++) {
         ctx.rotate((Math.PI * 2) / rayCount);
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(-Math.max(W, H) * 0.07, -Math.max(W, H) * 0.9);
-        ctx.lineTo(Math.max(W, H) * 0.07, -Math.max(W, H) * 0.9);
+        ctx.lineTo(-rayLen * 0.08, -rayLen);
+        ctx.lineTo(rayLen * 0.08, -rayLen);
         ctx.closePath();
         ctx.fill();
       }
@@ -3987,10 +4466,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function render() {
     ctx.save();
     if (zoomPunch > 0 && !liteMode) {
-      const z = 1 + Math.sin(zoomPunch * Math.PI) * 0.028;
-      ctx.translate(W / 2, H / 2);
+      const z = 1 + Math.sin(zoomPunch * Math.PI) * 0.022;
+      const px = clamp(player.x, 0, W);
+      const py = clamp(groundY - 40, 0, H);
+      ctx.translate(px, py);
       ctx.scale(z, z);
-      ctx.translate(-W / 2, -H / 2);
+      ctx.translate(-px, -py);
     }
     if (shakeTimer > 0) {
       const m = shakeMag * (shakeTimer / 0.32);
@@ -4067,6 +4548,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
       ctx.lineWidth = 6;
       ctx.strokeRect(3, 3, W - 6, H - 6);
     }
+    if (mode === 'playing' && countdownFlash > 0 && !liteMode) {
+      ctx.fillStyle = `rgba(255,232,140,${(countdownFlash * 0.24).toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     ctx.restore();
   }
@@ -4099,7 +4584,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     lastTime = now;
     update(dt);
     render();
-    if (loopActive && !document.hidden) {
+    if (loopActive && !document.hidden && !paused) {
       rafId = requestAnimationFrame(frame);
     }
   }
@@ -4109,8 +4594,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     keys.right = false;
     dragging = false;
     arenaPointerId = null;
-    ui.leftBtn.classList.remove('pressed');
-    ui.rightBtn.classList.remove('pressed');
+    if (typeof resetLeftBtn === 'function') resetLeftBtn();
+    if (typeof resetRightBtn === 'function') resetRightBtn();
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -4119,6 +4604,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       persistNick();
       clearTimeout(resizeDebounceTimer);
       resizeDebounceTimer = 0;
+      clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
       if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
     } else {
@@ -4131,6 +4617,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     stopLoop();
     clearHeldInputs();
     persistNick();
+    clearTimeout(resizeDebounceTimer);
+    resizeDebounceTimer = 0;
     closeImgPreview();
     clearToast(true);
     if (audioCtx && audioCtx.state !== 'closed') {
