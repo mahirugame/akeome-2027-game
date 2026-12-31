@@ -15,15 +15,8 @@
 :root{
   color-scheme:dark;
   --gold:#ffd76b;
-  --gold-deep:#e5a52a;
-  --vermilion:#e63946;
-  --vermilion-soft:#ff6b6b;
   --ivory:#fff9ec;
   --indigo:#120d2a;
-  --indigo-mid:#211442;
-  --ink:#261220;
-  --panel:rgba(16,10,36,0.72);
-  --line:rgba(255,215,107,0.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 [hidden]{display:none !important}
@@ -52,7 +45,7 @@ body{
   display:flex;
   flex-direction:column;
   background:var(--indigo);
-  box-shadow:0 24px 80px rgba(0,0,0,0.65);
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
   overflow:hidden;
 }
 @media(min-width:780px) and (min-height:640px){
@@ -258,11 +251,63 @@ body{
   border-radius:22px;
   padding:18px 18px 16px;
   text-align:center;
-  background:linear-gradient(165deg,rgba(32,16,58,0.88),rgba(16,10,36,0.94));
+  background:linear-gradient(165deg,rgba(30,15,54,0.94),rgba(14,9,32,0.97));
   border:1.5px solid rgba(255,215,107,0.55);
-  box-shadow:0 18px 50px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.18);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.5);
+}
+html.lite-mode .shell{box-shadow:none}
+html.lite-mode .card{
+  background:rgba(20,12,42,0.96);
+  box-shadow:none;
+}
+.img-preview{
+  display:block;
+  max-width:100%;
+  max-height:56svh;
+  margin:8px auto 10px;
+  border-radius:12px;
+  border:1.5px solid rgba(255,215,107,0.55);
+  -webkit-touch-callout:default;
+  user-select:auto;
+  -webkit-user-select:auto;
+}
+html.lite-mode .fever-fill{box-shadow:none}
+html.lite-mode .fever-strip.active .fever-label{text-shadow:none}
+html.lite-mode .card h1{text-shadow:0 2px 0 #8d1a38}
+.lite-btn{
+  padding:4px 8px;
+  font-size:10.5px;
+  font-weight:900;
+}
+.lite-btn[aria-pressed="true"]{
+  border-color:#9ef5c0;
+  background:rgba(47,158,107,0.32);
+  color:#d9ffea;
+}
+.line-banner{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:4px 12px;
+  background:rgba(26,74,56,0.92);
+  border-bottom:1px solid rgba(158,245,192,0.35);
+  font-size:10.5px;
+  font-weight:700;
+  color:#e2fff0;
+  z-index:5;
+}
+.line-banner a{
+  flex:0 0 auto;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#ffe27a;
+  color:#2b1120;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:900;
+  white-space:nowrap;
 }
 .card-kicker{
   display:inline-flex;
@@ -351,12 +396,6 @@ body{
 .btn-primary:hover{filter:brightness(1.05)}
 .btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 #a13a2a}
 
-.btn-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:10px;
-}
 .btn-secondary{
   border:1px solid rgba(255,215,107,0.48);
   border-radius:12px;
@@ -729,12 +768,18 @@ body{
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.1.1</button>
+      <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText">音ON</span>
       </button>
     </div>
   </header>
+
+  <div class="line-banner" id="lineBanner" hidden>
+    <span>軽量ON・外部へはLINEメニューからも可</span>
+    <a id="openExtLink" href="#" rel="noopener noreferrer">外部ブラウザへ</a>
+  </div>
 
   <section class="hud" aria-label="スコア情報">
     <div class="stat"><small>SCORE</small><b id="scoreVal">0</b></div>
@@ -760,7 +805,7 @@ body{
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.1</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.1.1</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>おみくじ＆称号</strong>を集めよう。</p>
 
@@ -784,7 +829,7 @@ body{
             <span class="legend-icon" aria-hidden="true">
               <svg width="24" height="28" viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="3" fill="#e63946" stroke="#ffd76b" stroke-width="1.5"/><path d="M3 12 Q12 16 21 12" fill="none" stroke="#ffd76b" stroke-width="1.6"/><circle cx="12" cy="13.5" r="3" fill="#ffd76b"/></svg>
             </span>
-            お年玉・縁起物<strong>+100〜300</strong>
+            お年玉・縁起物<strong>+100-300</strong>
           </div>
           <div class="legend-item">
             <span class="legend-icon" aria-hidden="true">
@@ -849,9 +894,13 @@ body{
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.1.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.1.1（軽量化＆安定化パッチ）</strong>
+            LINE内ブラウザでの強制終了対策（自動軽量モード・外部ブラウザ起動案内・DPR上限・ブラー軽減・AudioContextノード解放と同時発音制限・PNG生成のtoBlob化＆即時解放）、背景/光キャッシュ、HUD差分更新、パーティクル上限、rAF二重起動防止＆非表示休止を実装。あわせてお助けアイテムの開運ゲージ加算・お守り重複スコア・サウンド保存・スマホ操作追従・無敵中セーフ演出・リザルト画像レイアウト＆折り返し・難易度＆称号バランスを改善。
+          </li>
           <li class="log-item">
             <strong>v1.1（第1弾アップデート）</strong>
             難易度3モード（のんびり／ふつう／激アツ）＆モード別ハイスコア追加、新アイテム3種（お守りバリア・招福マグネット・招き猫スロー）、コンボ花火演出強化、称号システム（全12種）、ニックネーム入りリザルト画像保存＆LINE共有コピー強化！
@@ -863,6 +912,16 @@ body{
         </ul>
         <p class="title-dex" id="logTitleDex">獲得済み称号：0 / 12</p>
         <button type="button" class="btn-primary" id="closeLogBtn">閉じる</button>
+      </div>
+    </div>
+
+    <!-- Result Image Preview Overlay (LINE WebView safe long-press save) -->
+    <div class="overlay" id="imgOverlay" hidden>
+      <div class="card">
+        <div class="card-kicker">RESULT IMAGE</div>
+        <h1>画像を長押しして保存</h1>
+        <img id="imgPreview" class="img-preview" alt="リザルト画像プレビュー">
+        <button type="button" class="btn-primary" id="closeImgBtn">閉じる</button>
       </div>
     </div>
   </main>
@@ -878,23 +937,34 @@ body{
 (() => {
   'use strict';
 
-  const GAME_DURATION = 45;
-  const MAX_LIFE = 3;
   const BEST_KEY = 'akeome2027_best_score_v2';
   const BEST_MODES_KEY = 'akeome2027_best_modes_v11';
   const LAST_MODE_KEY = 'akeome2027_last_mode_v11';
   const NICK_KEY = 'akeome2027_nickname_v11';
   const TITLES_KEY = 'akeome2027_titles_v11';
-  const GAME_VERSION = 'v1.1';
+  const SOUND_KEY = 'akeome2027_sound_v11';
+  const LITE_KEY = 'akeome2027_lite_v111';
+  const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+  const GAME_VERSION = 'v1.1.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
   const SLOW_DURATION = 5.0;
+  let liteMode = IS_LINE;
+  try {
+    const savedLite = localStorage.getItem(LITE_KEY);
+    if (savedLite === '1') liteMode = true;
+    else if (savedLite === '0') liteMode = false;
+  } catch (_) {}
+  const getMaxParticles = () => (liteMode ? 70 : 180);
+  const getMaxFireworks = () => (liteMode ? 4 : 10);
+  const getMaxTexts = () => (liteMode ? 10 : 16);
+  const getMaxVoices = () => (liteMode ? 6 : 12);
 
   const MODES = {
     relaxed: {
       id: 'relaxed', label: 'のんびり', duration: 45, maxLife: 4,
-      speedMul: 0.82, badBase: 0.09, badGrow: 0.08, scoreMul: 1.0,
+      speedMul: 0.82, badBase: 0.09, badGrow: 0.08, scoreMul: 0.85,
       spawnMin: 0.44, spawnBase: 0.78, feverGainMul: 1.05,
       goldBonus: 0, sheepBonus: 0,
     },
@@ -913,8 +983,8 @@ body{
   };
 
   const TITLE_DEFS = [
-    { id: 'hatsuhinode_master', name: '初日の出マスター', test: s => s.score >= 8000 },
-    { id: 'hot_champion',       name: '激アツの覇者',     test: s => s.modeId === 'hot' && s.score >= 5000 },
+    { id: 'hatsuhinode_master', name: '初日の出マスター', test: s => (s.score / (s.scoreMul || 1)) >= 7500 },
+    { id: 'hot_champion',       name: '激アツの覇者',     test: s => s.modeId === 'hot' && s.score >= 6500 },
     { id: 'combo_god',          name: '連鎖の達人',       test: s => s.maxCombo >= 35 },
     { id: 'sheep_friend',       name: '黄金羊の親友',     test: s => s.sheepCaught >= 2 },
     { id: 'no_damage',          name: '無傷の福神',       test: s => s.reason === 'time' && s.damageTaken === 0 },
@@ -922,8 +992,8 @@ body{
     { id: 'combo_artisan',      name: 'コンボ職人',       test: s => s.maxCombo >= 20 },
     { id: 'otoshidama_rich',    name: 'お年玉富豪',       test: s => s.moneyCaught >= 12 },
     { id: 'barrier_guard',      name: 'お守り守護神',     test: s => s.shieldBlocked >= 1 },
-    { id: 'magnet_master',      name: '招福の磁石',       test: s => s.magnetUsed >= 2 },
-    { id: 'slow_sage',          name: '時の招き猫',       test: s => s.slowUsed >= 2 },
+    { id: 'magnet_master',      name: '招福の磁石',       test: s => s.magnetUsed >= 1 },
+    { id: 'slow_sage',          name: '時の招き猫',       test: s => s.slowUsed >= 1 },
     { id: 'first_step',         name: '2027チャレンジャー', test: () => true },
   ];
 
@@ -950,6 +1020,9 @@ body{
     changelogBtn: $('changelogBtn'),
     closeLogBtn: $('closeLogBtn'),
     logTitleDex: $('logTitleDex'),
+    imgOverlay: $('imgOverlay'),
+    imgPreview: $('imgPreview'),
+    closeImgBtn: $('closeImgBtn'),
     titleDexHint: $('titleDexHint'),
     bestRelaxed: $('bestRelaxed'),
     bestNormal: $('bestNormal'),
@@ -961,6 +1034,9 @@ body{
     homeBtn: $('homeBtn'),
     nickInput: $('nickInput'),
     soundBtn: $('soundBtn'),
+    liteBtn: $('liteBtn'),
+    lineBanner: $('lineBanner'),
+    openExtLink: $('openExtLink'),
     soundIcon: $('soundIcon'),
     soundText: $('soundText'),
     leftBtn: $('leftBtn'),
@@ -1038,8 +1114,18 @@ body{
   }
   ui.nickInput.addEventListener('input', () => {
     savedNick = sanitizeNick(ui.nickInput.value);
-    try { localStorage.setItem(NICK_KEY, savedNick); } catch (_) {}
+    clearTimeout(nickSaveTimer);
+    nickSaveTimer = setTimeout(persistNick, 350);
   });
+  let nickSaveTimer = 0;
+  function persistNick() {
+    clearTimeout(nickSaveTimer);
+    nickSaveTimer = 0;
+    savedNick = sanitizeNick(ui.nickInput.value);
+    try { localStorage.setItem(NICK_KEY, savedNick); } catch (_) {}
+  }
+  ui.nickInput.addEventListener('change', persistNick);
+  ui.nickInput.addEventListener('blur', persistNick);
   function openChangelog() {
     syncModeButtons();
     ui.changelogOverlay.hidden = false;
@@ -1060,11 +1146,24 @@ body{
   const PENTATONIC = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
   let audioCtx = null;
   let soundOn = true;
+  let activeVoices = 0;
+  let lastCatchSfx = 0;
+  let lastFwSfx = 0;
+  try {
+    const savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound === '0') soundOn = false;
+  } catch (_) {}
+  function syncSoundBtn() {
+    ui.soundBtn.setAttribute('aria-pressed', String(soundOn));
+    ui.soundIcon.textContent = soundOn ? '🔊' : '🔇';
+    ui.soundText.textContent = soundOn ? '音ON' : '音OFF';
+  }
+  syncSoundBtn();
 
   function ensureAudio() {
     if (!soundOn) return null;
     try {
-      if (!audioCtx) {
+      if (!audioCtx || audioCtx.state === 'closed') {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
@@ -1077,10 +1176,12 @@ body{
 
   function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0) {
     const ac = ensureAudio();
-    if (!ac) return;
+    if (!ac || ac.state === 'closed' || activeVoices >= getMaxVoices()) return;
+    try {
     const now = ac.currentTime + delay;
     const osc = ac.createOscillator();
     const g = ac.createGain();
+    activeVoices++;
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
     if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
@@ -1089,15 +1190,25 @@ body{
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g);
     g.connect(ac.destination);
+    osc.onended = () => {
+      activeVoices = Math.max(0, activeVoices - 1);
+      try { osc.disconnect(); g.disconnect(); } catch (_) {}
+    };
     osc.start(now);
     osc.stop(now + dur + 0.03);
+    } catch (_) {
+      activeVoices = Math.max(0, activeVoices - 1);
+    }
   }
 
   const sfx = {
     catch(combo) {
+      const now = performance.now();
+      if (now - lastCatchSfx < 38) return;
+      lastCatchSfx = now;
       const f = PENTATONIC[Math.min(combo, PENTATONIC.length - 1)];
       playTone(f, 0.19, 'triangle', 0.09);
-      playTone(f * 2, 0.14, 'sine', 0.035, null, 0.01);
+      if (!liteMode) playTone(f * 2, 0.14, 'sine', 0.035, null, 0.01);
     },
     rare() {
       [587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
@@ -1123,6 +1234,9 @@ body{
       [587.33, 659.25, 783.99, 880.0, 1174.66].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.075, null, i * 0.07));
     },
     firework() {
+      const now = performance.now();
+      if (liteMode || now - lastFwSfx < 200) return;
+      lastFwSfx = now;
       playTone(150 + Math.random() * 60, 0.2, 'sine', 0.025, 45);
     },
     powerup() {
@@ -1138,11 +1252,58 @@ body{
 
   ui.soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
-    ui.soundBtn.setAttribute('aria-pressed', String(soundOn));
-    ui.soundIcon.textContent = soundOn ? '🔊' : '🔇';
-    ui.soundText.textContent = soundOn ? '音ON' : '音OFF';
+    try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (_) {}
+    syncSoundBtn();
     if (soundOn) sfx.catch(2);
   });
+
+  function buildExternalBrowserUrl() {
+    try {
+      const u = new URL(location.href);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+      u.searchParams.set('openExternalBrowser', '1');
+      return u.toString();
+    } catch (_) {
+      return '';
+    }
+  }
+  const extUrl = buildExternalBrowserUrl();
+  if (IS_LINE && ui.lineBanner) {
+    ui.lineBanner.hidden = false;
+    if (extUrl && ui.openExtLink) {
+      ui.openExtLink.href = extUrl;
+    } else if (ui.openExtLink) {
+      ui.openExtLink.hidden = true;
+    }
+  }
+
+  function syncLiteBtn() {
+    document.documentElement.classList.toggle('lite-mode', liteMode);
+    if (ui.liteBtn) {
+      ui.liteBtn.setAttribute('aria-pressed', String(liteMode));
+      ui.liteBtn.textContent = liteMode ? '軽ON' : '軽OFF';
+    }
+    if (IS_LINE && ui.lineBanner) {
+      const msg = ui.lineBanner.querySelector('span');
+      if (msg) msg.textContent = liteMode ? '軽量ON・外部へはLINEメニューからも可' : '通常モード・重い時は軽ONへ';
+    }
+  }
+  function trimPools() {
+    const mp = getMaxParticles(), mf = getMaxFireworks(), mt = getMaxTexts();
+    if (particles.length > mp) particles.length = mp;
+    if (fireworks.length > mf) fireworks.splice(0, fireworks.length - mf);
+    if (floatingTexts.length > mt) floatingTexts.splice(0, floatingTexts.length - mt);
+  }
+  if (ui.liteBtn) {
+    ui.liteBtn.addEventListener('click', () => {
+      liteMode = !liteMode;
+      try { localStorage.setItem(LITE_KEY, liteMode ? '1' : '0'); } catch (_) {}
+      syncLiteBtn();
+      trimPools();
+      initPetals();
+      resize();
+    });
+  }
 
   // Canvas & layout metrics
   let W = 640;
@@ -1150,14 +1311,121 @@ body{
   let DPR = 1;
   let horizonY = 340;
   let groundY = 420;
+  let lastCanvasW = 0;
+  let lastCanvasH = 0;
+  let lastCanvasDpr = 0;
+  let sceneryCache = null;
+  let sceneryW = 0;
+  let sceneryH = 0;
+  const glowCache = Object.create(null);
+
+  function getGlowSprite(key, radius, stops) {
+    const hit = glowCache[key];
+    if (hit) return hit;
+    const size = Math.ceil(radius * 2);
+    const oc = document.createElement('canvas');
+    oc.width = size; oc.height = size;
+    const og = oc.getContext('2d');
+    const g = og.createRadialGradient(radius, radius, stops[0][0], radius, radius, radius);
+    for (const [, offset, col] of stops) g.addColorStop(offset, col);
+    og.fillStyle = g;
+    og.beginPath(); og.arc(radius, radius, radius, 0, Math.PI * 2); og.fill();
+    glowCache[key] = oc;
+    return oc;
+  }
+  function clearCaches() {
+    if (sceneryCache) { sceneryCache.width = 0; sceneryCache.height = 0; sceneryCache = null; }
+    sceneryW = 0; sceneryH = 0;
+    for (const k of Object.keys(glowCache)) {
+      glowCache[k].width = 0; glowCache[k].height = 0;
+      delete glowCache[k];
+    }
+  }
+  function rebuildSceneryCache() {
+    if (W <= 0 || H <= 0) return;
+    if (!sceneryCache) sceneryCache = document.createElement('canvas');
+    const cw = Math.max(1, Math.round(W * DPR));
+    const ch = Math.max(1, Math.round(H * DPR));
+    if (sceneryW !== cw || sceneryH !== ch) {
+      sceneryCache.width = cw;
+      sceneryCache.height = ch;
+      sceneryW = cw; sceneryH = ch;
+    }
+    const sg = sceneryCache.getContext('2d');
+    sg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    sg.clearRect(0, 0, W, H);
+
+    const fujiW = Math.min(W * 0.88, 660);
+    const fujiH = Math.min(horizonY * 0.54, 175);
+    const fx = W * 0.5;
+    const fy = horizonY + 1;
+
+    const fujiGrad = sg.createLinearGradient(fx, fy - fujiH, fx, fy);
+    fujiGrad.addColorStop(0, '#363b78');
+    fujiGrad.addColorStop(0.55, '#251d4c');
+    fujiGrad.addColorStop(1, '#171033');
+    sg.fillStyle = fujiGrad;
+    sg.beginPath();
+    sg.moveTo(fx - fujiW * 0.5, fy);
+    sg.quadraticCurveTo(fx - fujiW * 0.18, fy - fujiH * 0.25, fx - fujiW * 0.085, fy - fujiH);
+    sg.lineTo(fx + fujiW * 0.085, fy - fujiH);
+    sg.quadraticCurveTo(fx + fujiW * 0.18, fy - fujiH * 0.25, fx + fujiW * 0.5, fy);
+    sg.closePath();
+    sg.fill();
+
+    const snowH = fujiH * 0.36;
+    const snowGrad = sg.createLinearGradient(fx, fy - fujiH, fx, fy - fujiH + snowH);
+    snowGrad.addColorStop(0, '#fffdf8');
+    snowGrad.addColorStop(1, '#e8d9f3');
+    sg.fillStyle = snowGrad;
+    sg.beginPath();
+    sg.moveTo(fx - fujiW * 0.085, fy - fujiH);
+    sg.lineTo(fx + fujiW * 0.085, fy - fujiH);
+    sg.lineTo(fx + fujiW * 0.165, fy - fujiH + snowH);
+    sg.lineTo(fx + fujiW * 0.09, fy - fujiH + snowH * 0.78);
+    sg.lineTo(fx + fujiW * 0.025, fy - fujiH + snowH * 1.05);
+    sg.lineTo(fx - fujiW * 0.04, fy - fujiH + snowH * 0.8);
+    sg.lineTo(fx - fujiW * 0.10, fy - fujiH + snowH * 1.02);
+    sg.lineTo(fx - fujiW * 0.165, fy - fujiH + snowH);
+    sg.closePath();
+    sg.fill();
+
+    // Side pine hills
+    sg.fillStyle = '#120a29';
+    sg.beginPath();
+    sg.moveTo(0, fy); sg.quadraticCurveTo(W * 0.12, fy - 38, W * 0.28, fy); sg.closePath(); sg.fill();
+    sg.beginPath();
+    sg.moveTo(W, fy); sg.quadraticCurveTo(W * 0.88, fy - 42, W * 0.72, fy); sg.closePath(); sg.fill();
+
+    // Vermilion torii gate on left shore
+    const tx = W * 0.12;
+    const ts = Math.max(0.6, Math.min(1, W / 640));
+    sg.save();
+    sg.translate(tx, fy); sg.scale(ts, ts);
+    sg.fillStyle = '#c8233c';
+    sg.fillRect(-16, -34, 4.5, 34); sg.fillRect(11.5, -34, 4.5, 34); sg.fillRect(-20, -25, 40, 3.5);
+    sg.beginPath(); sg.moveTo(-25, -35); sg.quadraticCurveTo(0, -30, 25, -35);
+    sg.lineTo(24, -39); sg.quadraticCurveTo(0, -34, -24, -39); sg.closePath(); sg.fill();
+    sg.fillStyle = '#201028'; sg.fillRect(-24, -40, 48, 2.5);
+    sg.restore();
+  }
 
   function resize() {
     const r = arena.getBoundingClientRect();
-    W = Math.max(1, r.width);
-    H = Math.max(1, r.height);
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
+    const newW = Math.max(1, r.width);
+    const newH = Math.max(1, r.height);
+    const rawDpr = window.devicePixelRatio || 1;
+    const dprCap = liteMode ? 1.0 : 1.5;
+    const newDpr = Math.min(rawDpr, dprCap);
+    const newCw = Math.round(newW * newDpr);
+    const newCh = Math.round(newH * newDpr);
+    if (newCw === lastCanvasW && newCh === lastCanvasH && newDpr === lastCanvasDpr && sceneryCache) {
+      return;
+    }
+    W = newW; H = newH; DPR = newDpr;
+    lastCanvasW = newCw; lastCanvasH = newCh; lastCanvasDpr = newDpr;
+    canvas.width = newCw;
+    canvas.height = newCh;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     horizonY = H * 0.69;
     groundY = H * 0.85;
@@ -1169,6 +1437,7 @@ body{
       player.targetX = clamp(player.targetX, 42, W - 42);
     }
     initStars();
+    rebuildSceneryCache();
   }
 
   function clamp(v, min, max) {
@@ -1178,7 +1447,8 @@ body{
   // Stars & ambient clouds
   let stars = [];
   function initStars() {
-    stars = Array.from({ length: 70 }, () => ({
+    const count = liteMode ? 30 : 60;
+    stars = Array.from({ length: count }, () => ({
       x: Math.random() * W,
       y: Math.random() * (horizonY * 0.85),
       r: 0.7 + Math.random() * 1.7,
@@ -1196,9 +1466,9 @@ body{
   // Game state
   let mode = 'title'; // 'title' | 'playing' | 'result'
   let elapsed = 0;
-  let timeLeft = GAME_DURATION;
+  let timeLeft = MODES.normal.duration;
   let score = 0;
-  let life = MAX_LIFE;
+  let life = MODES.normal.maxLife;
   let combo = 0;
   let maxCombo = 0;
   let feverCharge = 0;
@@ -1269,7 +1539,8 @@ body{
   let petals = [];
 
   function initPetals() {
-    petals = Array.from({ length: 18 }, () => ({
+    const count = liteMode ? 8 : 16;
+    petals = Array.from({ length: count }, () => ({
       x: Math.random() * 800,
       y: Math.random() * 600,
       vx: -12 + Math.random() * 24,
@@ -1315,6 +1586,10 @@ body{
       closeChangelog();
       return;
     }
+    if (e.key === 'Escape' && ui.imgOverlay && !ui.imgOverlay.hidden) {
+      closeImgPreview();
+      return;
+    }
     const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
     if (typing) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -1344,50 +1619,126 @@ body{
   });
 
   function bindHoldButton(btn, keyName) {
+    let activePointerId = null;
     const down = e => {
       e.preventDefault();
+      if (activePointerId !== null) {
+        if (btn.hasPointerCapture && !btn.hasPointerCapture(activePointerId)) {
+          activePointerId = null;
+        } else {
+          return;
+        }
+      }
+      activePointerId = e.pointerId;
       keys[keyName] = true;
       player.usingPointer = false;
       btn.classList.add('pressed');
+      try { btn.setPointerCapture?.(e.pointerId); } catch (_) {}
       if (mode === 'playing') ensureAudio();
     };
-    const up = () => {
+    const up = e => {
+      if (activePointerId !== null && e && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      const pid = activePointerId;
+      activePointerId = null;
       keys[keyName] = false;
       btn.classList.remove('pressed');
+      if (pid !== null) {
+        try { if (btn.hasPointerCapture?.(pid)) btn.releasePointerCapture(pid); } catch (_) {}
+      }
     };
     btn.addEventListener('pointerdown', down);
     btn.addEventListener('pointerup', up);
     btn.addEventListener('pointercancel', up);
-    btn.addEventListener('pointerleave', up);
+    btn.addEventListener('lostpointercapture', up);
   }
   bindHoldButton(ui.leftBtn, 'left');
   bindHoldButton(ui.rightBtn, 'right');
 
   // UI update
+  const hudCache = {
+    score: '', time: '', urgent: null, combo: '', life: '', best: '',
+    shield: null, magnet: null, magnetTxt: '', slow: null, slowTxt: '',
+    fever: null, feverLabel: '', feverWidth: '',
+  };
   function updateHud() {
     const cfg = getModeCfg();
-    ui.score.textContent = score.toLocaleString();
+    const scoreTxt = score.toLocaleString();
+    if (hudCache.score !== scoreTxt) {
+      hudCache.score = scoreTxt;
+      ui.score.textContent = scoreTxt;
+    }
     const t = Math.max(0, Math.ceil(timeLeft));
-    ui.time.textContent = String(t);
-    ui.time.classList.toggle('urgent', mode === 'playing' && t <= 10);
-    ui.combo.textContent = combo > 0 ? `${combo}` : '0';
-    ui.life.textContent = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, cfg.maxLife - life));
-    ui.bestMini.textContent = `${cfg.label} ${getBestScore().toLocaleString()}`;
+    const timeTxt = String(t);
+    if (hudCache.time !== timeTxt) {
+      hudCache.time = timeTxt;
+      ui.time.textContent = timeTxt;
+    }
+    const urgent = mode === 'playing' && t <= 10;
+    if (hudCache.urgent !== urgent) {
+      hudCache.urgent = urgent;
+      ui.time.classList.toggle('urgent', urgent);
+    }
+    const comboTxt = combo > 0 ? `${combo}` : '0';
+    if (hudCache.combo !== comboTxt) {
+      hudCache.combo = comboTxt;
+      ui.combo.textContent = comboTxt;
+    }
+    const lifeTxt = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, cfg.maxLife - life));
+    if (hudCache.life !== lifeTxt) {
+      hudCache.life = lifeTxt;
+      ui.life.textContent = lifeTxt;
+    }
+    const bestTxt = `${cfg.label} ${getBestScore().toLocaleString()}`;
+    if (hudCache.best !== bestTxt) {
+      hudCache.best = bestTxt;
+      ui.bestMini.textContent = bestTxt;
+    }
 
-    ui.chipShield.hidden = !(mode === 'playing' && shieldCount > 0);
-    ui.chipMagnet.hidden = !(mode === 'playing' && magnetTimer > 0);
-    if (!ui.chipMagnet.hidden) ui.chipMagnet.textContent = `招${Math.ceil(magnetTimer)}s`;
-    ui.chipSlow.hidden = !(mode === 'playing' && slowTimer > 0);
-    if (!ui.chipSlow.hidden) ui.chipSlow.textContent = `遅${Math.ceil(slowTimer)}s`;
+    const hideShield = !(mode === 'playing' && shieldCount > 0);
+    if (hudCache.shield !== hideShield) {
+      hudCache.shield = hideShield;
+      ui.chipShield.hidden = hideShield;
+    }
+    const hideMagnet = !(mode === 'playing' && magnetTimer > 0);
+    if (hudCache.magnet !== hideMagnet) {
+      hudCache.magnet = hideMagnet;
+      ui.chipMagnet.hidden = hideMagnet;
+    }
+    if (!hideMagnet) {
+      const mt = `招${Math.ceil(magnetTimer)}s`;
+      if (hudCache.magnetTxt !== mt) {
+        hudCache.magnetTxt = mt;
+        ui.chipMagnet.textContent = mt;
+      }
+    }
+    const hideSlow = !(mode === 'playing' && slowTimer > 0);
+    if (hudCache.slow !== hideSlow) {
+      hudCache.slow = hideSlow;
+      ui.chipSlow.hidden = hideSlow;
+    }
+    if (!hideSlow) {
+      const st = `遅${Math.ceil(slowTimer)}s`;
+      if (hudCache.slowTxt !== st) {
+        hudCache.slowTxt = st;
+        ui.chipSlow.textContent = st;
+      }
+    }
 
     const isFever = feverTimer > 0;
-    ui.feverStrip.classList.toggle('active', isFever);
-    if (isFever) {
-      ui.feverLabel.textContent = '★ フィーバー！ 2倍';
-      ui.feverFill.style.width = `${clamp((feverTimer / FEVER_DURATION) * 100, 0, 100)}%`;
-    } else {
-      ui.feverLabel.textContent = '開運ゲージ';
-      ui.feverFill.style.width = `${clamp((feverCharge / FEVER_GOAL) * 100, 0, 100)}%`;
+    if (hudCache.fever !== isFever) {
+      hudCache.fever = isFever;
+      ui.feverStrip.classList.toggle('active', isFever);
+    }
+    const fLabel = isFever ? '★ フィーバー！ 2倍' : '開運ゲージ';
+    if (hudCache.feverLabel !== fLabel) {
+      hudCache.feverLabel = fLabel;
+      ui.feverLabel.textContent = fLabel;
+    }
+    const pct = isFever ? (feverTimer / FEVER_DURATION) * 100 : (feverCharge / FEVER_GOAL) * 100;
+    const fWidth = `${Math.round(clamp(pct, 0, 100) * 10) / 10}%`;
+    if (hudCache.feverWidth !== fWidth) {
+      hudCache.feverWidth = fWidth;
+      ui.feverFill.style.width = fWidth;
     }
   }
 
@@ -1452,10 +1803,15 @@ body{
 
   function launchFirework(x, y, power = 1, silent = false) {
     const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
-    const count = Math.round(30 * power);
+    const maxP = getMaxParticles();
+    const maxF = getMaxFireworks();
+    const budget = maxP - particles.length;
+    const baseCount = liteMode ? 12 : 24;
+    const count = Math.max(0, Math.min(Math.round(baseCount * power), budget));
     const ring = {
       x, y, r: 2, maxR: 38 * power, alpha: 0.7, color: palette[0],
     };
+    if (fireworks.length >= maxF) fireworks.shift();
     fireworks.push(ring);
     for (let i = 0; i < count; i++) {
       const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
@@ -1477,7 +1833,11 @@ body{
   }
 
   function spawnBurst(x, y, color, count = 14, speed = 130) {
-    for (let i = 0; i < count; i++) {
+    const maxP = getMaxParticles();
+    const targetCount = liteMode ? Math.max(4, Math.round(count * 0.5)) : count;
+    const room = maxP - particles.length;
+    if (room < targetCount) particles.splice(0, Math.min(particles.length, targetCount - room));
+    for (let i = 0; i < targetCount && particles.length < maxP; i++) {
       const a = Math.random() * Math.PI * 2;
       const s = (0.35 + Math.random() * 0.85) * speed;
       particles.push({
@@ -1496,7 +1856,19 @@ body{
   }
 
   function addText(x, y, text, color = '#ffe27a', size = 20) {
+    const maxT = getMaxTexts();
+    if (floatingTexts.length >= maxT) floatingTexts.shift();
     floatingTexts.push({ x, y, text, color, size, life: 0.85, maxLife: 0.85, vy: -58 });
+  }
+
+  function addFeverCharge(amount) {
+    if (feverTimer > 0 || amount <= 0) return false;
+    feverCharge = Math.min(FEVER_GOAL, feverCharge + amount);
+    if (feverCharge >= FEVER_GOAL) {
+      activateFever();
+      return true;
+    }
+    return false;
   }
 
   // Item spawning
@@ -1570,14 +1942,14 @@ body{
     }
   }
 
-  function activateFever() {
+  function activateFever(yRatio = 0.34) {
     const already = feverTimer > 0;
     feverTimer = already ? Math.min(FEVER_DURATION, feverTimer + 3.0) : FEVER_DURATION;
     feverCharge = 0;
     runStats.feverCount++;
     convertYakuToGold();
     sfx.fever();
-    addText(W / 2, H * 0.34, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
+    addText(W / 2, H * yRatio, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
     launchFirework(W * 0.28, H * 0.26, 1.2, true);
     launchFirework(W * 0.72, H * 0.24, 1.2, true);
     ui.bottomStatus.innerHTML = '<b>★ フィーバー中！</b> スコア2倍＆厄玉ゼロ！';
@@ -1629,25 +2001,29 @@ body{
   }
 
   function evaluateTitles(reason) {
+    const cfg = getModeCfg();
     const summary = {
       score,
+      scoreMul: cfg.scoreMul,
       maxCombo,
       modeId: currentModeId,
       reason,
       ...runStats,
     };
     const matched = TITLE_DEFS.filter(d => d.test(summary));
-    let added = false;
+    const newlyUnlocked = [];
     for (const m of matched) {
       if (!unlockedTitles.includes(m.id)) {
         unlockedTitles.push(m.id);
-        added = true;
+        newlyUnlocked.push(m);
       }
     }
-    if (added) {
+    if (newlyUnlocked.length > 0) {
       try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
     }
-    return matched[0] ? matched[0].name : '2027チャレンジャー';
+    // Prioritize newly unlocked titles so players see fresh achievements first
+    const pick = newlyUnlocked[0] || matched[0];
+    return pick ? pick.name : '2027チャレンジャー';
   }
 
   function finishGame(reason) {
@@ -1723,6 +2099,7 @@ body{
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -1742,40 +2119,101 @@ body{
   ui.shareBtn.addEventListener('click', copyShareText);
   ui.saveImgBtn.addEventListener('click', saveResultImage);
 
+  let savingImage = false;
+  let previewObjectUrl = '';
+  function closeImgPreview() {
+    if (ui.imgOverlay) ui.imgOverlay.hidden = true;
+    if (ui.imgPreview) ui.imgPreview.removeAttribute('src');
+    if (previewObjectUrl) {
+      try { URL.revokeObjectURL(previewObjectUrl); } catch (_) {}
+      previewObjectUrl = '';
+    }
+  }
+  if (ui.closeImgBtn) ui.closeImgBtn.addEventListener('click', closeImgPreview);
+  if (ui.imgOverlay) ui.imgOverlay.addEventListener('click', e => {
+    if (e.target === ui.imgOverlay) closeImgPreview();
+  });
+
   function saveResultImage() {
+    if (savingImage) return;
+    savingImage = true;
+    let c = null;
     try {
+      const wrapLines = (text, maxW, maxLines) => {
+        const out = [];
+        let line = '';
+        let truncated = false;
+        for (const ch of String(text || '')) {
+          const test = line + ch;
+          if (g.measureText(test).width > maxW && line) {
+            if (out.length === maxLines - 1) { truncated = true; break; }
+            out.push(line);
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) out.push(line);
+        if (truncated && out.length) {
+          let last = out[out.length - 1];
+          while (last.length > 1 && g.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+          out[out.length - 1] = last + '…';
+        }
+        return out;
+      };
       const cfg = getModeCfg();
       const nick = sanitizeNick(ui.nickInput.value) || 'ななし';
       const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
       const msg = lastOmikuji ? lastOmikuji.msg : '';
       const lucky = lastOmikuji ? lastOmikuji.lucky : '';
       const cw = 720, ch = 960;
-      const c = document.createElement('canvas');
-      c.width = cw; c.height = ch;
+      const scale = liteMode ? 0.75 : 1;
+      c = document.createElement('canvas');
+      c.width = Math.round(cw * scale); c.height = Math.round(ch * scale);
       const g = c.getContext('2d');
+      if (scale !== 1) g.scale(scale, scale);
 
       const bg = g.createLinearGradient(0, 0, 0, ch);
-      bg.addColorStop(0, '#181038'); bg.addColorStop(0.42, '#5a1e52');
-      bg.addColorStop(0.68, '#d9534f'); bg.addColorStop(1, '#261036');
+      bg.addColorStop(0, '#181038'); bg.addColorStop(0.30, '#5a1e52');
+      bg.addColorStop(0.48, '#e36b55'); bg.addColorStop(0.56, '#ffd182');
+      bg.addColorStop(0.62, '#2d1847'); bg.addColorStop(1, '#120a28');
       g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
 
-      const sun = g.createRadialGradient(cw / 2, 410, 40, cw / 2, 410, 290);
+      // Stars
+      g.fillStyle = 'rgba(255,249,223,0.75)';
+      for (let i = 0; i < 28; i++) {
+        g.beginPath();
+        g.arc((i * 173 + 57) % (cw - 80) + 40, (i * 97 + 44) % 210 + 36, 1.2 + (i % 3) * 0.7, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Hatsuhinode clearly visible above the card
+      const sun = g.createRadialGradient(cw / 2, 290, 24, cw / 2, 290, 210);
       sun.addColorStop(0, 'rgba(255,244,175,0.95)');
       sun.addColorStop(0.45, 'rgba(255,165,70,0.52)');
       sun.addColorStop(1, 'rgba(255,120,60,0)');
-      g.fillStyle = sun; g.beginPath(); g.arc(cw / 2, 410, 290, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#ffcb5c'; g.beginPath(); g.arc(cw / 2, 410, 120, 0, Math.PI * 2); g.fill();
+      g.fillStyle = sun; g.beginPath(); g.arc(cw / 2, 290, 210, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffcb5c'; g.beginPath(); g.arc(cw / 2, 290, 86, 0, Math.PI * 2); g.fill();
 
+      // Mt. Fuji & snow cap visible between title and card
       g.fillStyle = '#201644';
-      g.beginPath(); g.moveTo(0, 560); g.quadraticCurveTo(220, 480, 315, 360);
-      g.lineTo(405, 360); g.quadraticCurveTo(500, 480, cw, 560);
-      g.lineTo(cw, ch); g.lineTo(0, ch); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(0, 442); g.quadraticCurveTo(210, 366, 315, 250);
+      g.lineTo(405, 250); g.quadraticCurveTo(510, 366, cw, 442);
+      g.lineTo(cw, 480); g.lineTo(0, 480); g.closePath(); g.fill();
       g.fillStyle = '#fffcf5';
-      g.beginPath(); g.moveTo(315, 360); g.lineTo(405, 360);
-      g.lineTo(445, 422); g.lineTo(395, 408); g.lineTo(360, 430); g.lineTo(325, 408); g.lineTo(275, 422);
+      g.beginPath(); g.moveTo(315, 250); g.lineTo(405, 250);
+      g.lineTo(442, 306); g.lineTo(396, 294); g.lineTo(360, 314); g.lineTo(324, 294); g.lineTo(278, 306);
       g.closePath(); g.fill();
 
-      for (const [fx, fy, col] of [[104, 178, '#ffd76b'], [612, 186, '#ff99c8'], [156, 232, '#72efdd'], [628, 108, '#ffe66d']]) {
+      // Subtle reflection bars
+      g.fillStyle = 'rgba(255,215,107,0.42)';
+      for (let i = 0; i < 4; i++) {
+        const rw = 160 - i * 24;
+        g.fillRect(cw / 2 - rw / 2, 466 + i * 10, rw, 3);
+      }
+
+      // Tiny festive fireworks
+      for (const [fx, fy, col] of [[104, 198, '#ffd76b'], [614, 206, '#ff99c8'], [148, 282, '#72efdd'], [590, 278, '#ffe66d']]) {
         for (let i = 0; i < 14; i++) {
           const a = (Math.PI * 2 * i) / 14;
           g.fillStyle = col; g.beginPath();
@@ -1783,60 +2221,116 @@ body{
         }
       }
 
+      // Outer gold frame
       g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, ch - 48);
       g.lineWidth = 2; g.strokeRect(38, 38, cw - 76, ch - 76);
 
       g.textAlign = 'center';
-      g.fillStyle = '#ffe39a'; g.font = '700 22px sans-serif';
-      g.fillText(`2027 • 令和9年 • 丁未（ひのとひつじ） • ${GAME_VERSION}`, cw / 2, 92);
-      g.fillStyle = '#ffffff'; g.font = '900 42px sans-serif';
-      g.fillText('あけおめ！', cw / 2, 146);
-      g.fillStyle = '#ffd76b'; g.font = '900 34px sans-serif';
-      g.fillText('初日の出キャッチャー', cw / 2, 192);
+      g.fillStyle = '#ffe39a'; g.font = '700 20px sans-serif';
+      g.fillText(`2027 • 令和9年 • 丁未（ひのとひつじ） • ${GAME_VERSION}`, cw / 2, 82, 600);
+      g.fillStyle = '#ffffff'; g.font = '900 40px sans-serif';
+      g.fillText('あけおめ！', cw / 2, 132, 600);
+      g.fillStyle = '#ffd76b'; g.font = '900 32px sans-serif';
+      g.fillText('初日の出キャッチャー', cw / 2, 174, 600);
 
-      g.fillStyle = 'rgba(20,11,38,0.88)'; g.strokeStyle = 'rgba(255,215,107,0.75)'; g.lineWidth = 3;
+      // Translucent result card positioned lower so Mt. Fuji & sunrise shine above
+      g.fillStyle = 'rgba(20,11,38,0.72)'; g.strokeStyle = 'rgba(255,215,107,0.78)'; g.lineWidth = 3;
       g.beginPath();
-      if (g.roundRect) g.roundRect(68, 250, cw - 136, 590, 26); else g.rect(68, 250, cw - 136, 590);
+      if (g.roundRect) g.roundRect(68, 376, cw - 136, 466, 26); else g.rect(68, 376, cw - 136, 466);
       g.fill(); g.stroke();
 
       g.fillStyle = '#f6dfaa'; g.font = '800 24px sans-serif';
-      g.fillText(`${nick} ／ ${cfg.label}モード`, cw / 2, 304);
-      g.fillStyle = '#ffd76b'; g.font = '900 26px sans-serif';
-      g.fillText(`称号：${lastTitleName}`, cw / 2, 348);
+      g.fillText(`${nick} ／ ${cfg.label}モード`, cw / 2, 422, 520);
+      g.fillStyle = '#ffd76b'; g.font = '900 24px sans-serif';
+      g.fillText(`称号：${lastTitleName}`, cw / 2, 460, 520);
 
       g.fillStyle = '#fff9ec'; g.strokeStyle = '#c92a3e'; g.lineWidth = 5;
       g.beginPath();
-      if (g.roundRect) g.roundRect(118, 382, cw - 236, 206, 20); else g.rect(118, 382, cw - 236, 206);
+      if (g.roundRect) g.roundRect(112, 482, cw - 224, 188, 20); else g.rect(112, 482, cw - 224, 188);
       g.fill(); g.stroke();
-      g.fillStyle = '#b91c34'; g.font = '900 68px sans-serif';
-      g.fillText(rank, cw / 2, 466);
-      g.fillStyle = '#3c202a'; g.font = '700 20px sans-serif';
-      const splitAt = msg.indexOf('！') >= 10 ? msg.indexOf('！') + 1 : msg.indexOf('。') >= 10 ? msg.indexOf('。') + 1 : Math.ceil(msg.length / 2);
-      g.fillText(msg.slice(0, splitAt), cw / 2, 514);
-      if (msg.length > splitAt) g.fillText(msg.slice(splitAt), cw / 2, 542);
-      g.fillStyle = '#7c3a2d'; g.font = '700 18px sans-serif';
-      g.fillText(`ラッキー：${lucky}`, cw / 2, 574);
+      g.fillStyle = '#b91c34'; g.font = '900 58px sans-serif';
+      g.fillText(rank, cw / 2, 548, 420);
+      g.fillStyle = '#3c202a'; g.font = '700 18px sans-serif';
+      const msgLines = wrapLines(msg, 444, 2);
+      msgLines.forEach((ln, idx) => g.fillText(ln, cw / 2, 586 + idx * 25, 452));
+      g.fillStyle = '#7c3a2d'; g.font = '700 17px sans-serif';
+      g.fillText(`ラッキー：${lucky}`, cw / 2, 650, 444);
 
       [['SCORE', score.toLocaleString()], ['MAX COMBO', String(maxCombo)], ['BEST', getBestScore().toLocaleString()]].forEach(([k, v], i) => {
         const cx = 185 + i * 175;
-        g.fillStyle = '#cfbfea'; g.font = '700 17px sans-serif'; g.fillText(k, cx, 650);
-        g.fillStyle = '#ffd76b'; g.font = '900 38px sans-serif'; g.fillText(v, cx, 698);
+        g.fillStyle = '#cfbfea'; g.font = '700 16px sans-serif'; g.fillText(k, cx, 718);
+        g.fillStyle = '#ffd76b'; g.font = '900 34px sans-serif'; g.fillText(v, cx, 760, 150);
       });
 
-      g.fillStyle = '#e8d8ff'; g.font = '700 20px sans-serif';
-      g.fillText(`キャッチ ${caughtCount}個 ｜ 獲得称号 ${unlockedTitles.length}/${TITLE_DEFS.length}`, cw / 2, 756);
-      g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
-      g.fillText('2027年も最高の一年にしよう！', cw / 2, 804);
-      g.fillStyle = 'rgba(255,244,214,0.88)'; g.font = '700 18px sans-serif';
-      g.fillText('あけおめ！2027 初日の出キャッチャー', cw / 2, 900);
+      g.fillStyle = '#e8d8ff'; g.font = '700 18px sans-serif';
+      g.fillText(`キャッチ ${caughtCount}個 ｜ 獲得称号 ${unlockedTitles.length}/${TITLE_DEFS.length}`, cw / 2, 806, 520);
 
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `akeome-2027-${currentModeId}-${score}.png`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      ui.shareToast.textContent = 'リザルト画像を保存しました！LINEで送ろう♪';
+      // Mini cute sheep emblem at footer beside caption
+      g.save();
+      g.translate(cw / 2 - 196, 892);
+      g.fillStyle = '#fffaf0';
+      for (const [px, py, pr] of [[-12, -2, 10], [0, -10, 12], [12, -2, 10], [0, 4, 11]]) {
+        g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+      }
+      g.fillStyle = '#f8e6cf'; g.beginPath(); g.ellipse(0, -1, 10, 8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#2d1a24';
+      g.beginPath(); g.arc(-4, -2, 1.8, 0, Math.PI * 2); g.arc(4, -2, 1.8, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#e5a52a'; g.lineWidth = 2;
+      g.beginPath(); g.arc(-9, -10, 3.5, Math.PI * 0.6, Math.PI * 1.9); g.stroke();
+      g.beginPath(); g.arc(9, -10, 3.5, Math.PI * 1.1, Math.PI * 2.4); g.stroke();
+      g.restore();
+
+      g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
+      g.fillText('2027年も最高の一年にしよう！', cw / 2 + 16, 886, 460);
+      g.fillStyle = 'rgba(255,244,214,0.88)'; g.font = '700 15px sans-serif';
+      g.fillText('あけおめ！2027 初日の出キャッチャー', cw / 2 + 16, 912, 460);
+
+      const fileName = `akeome-2027-${currentModeId}-${score}.png`;
+      const deliverUrl = (url, isBlob) => {
+        if (IS_LINE && ui.imgOverlay && ui.imgPreview) {
+          closeImgPreview();
+          if (isBlob) previewObjectUrl = url;
+          ui.imgPreview.src = url;
+          ui.imgOverlay.hidden = false;
+          ui.shareToast.textContent = '画像を長押しして保存してね♪';
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        if (isBlob) setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 10000);
+        ui.shareToast.textContent = 'リザルト画像を保存しました！LINEで送ろう♪';
+      };
+      const releaseCanvas = () => {
+        if (c) { c.width = 0; c.height = 0; c = null; }
+        savingImage = false;
+      };
+      if (c.toBlob) {
+        const refCanvas = c;
+        refCanvas.toBlob(blob => {
+          try {
+            if (blob && typeof URL !== 'undefined' && URL.createObjectURL) {
+              deliverUrl(URL.createObjectURL(blob), true);
+            } else {
+              deliverUrl(refCanvas.toDataURL('image/png'), false);
+            }
+          } catch (_) {
+            ui.shareToast.textContent = '画像保存に失敗しました。コピー機能をお試しください。';
+          } finally {
+            refCanvas.width = 0; refCanvas.height = 0;
+            c = null;
+            savingImage = false;
+          }
+        }, 'image/png');
+      } else {
+        deliverUrl(c.toDataURL('image/png'), false);
+        releaseCanvas();
+      }
     } catch (_) {
       ui.shareToast.textContent = '画像保存に失敗しました。コピー機能をお試しください。';
+      if (c) { c.width = 0; c.height = 0; c = null; }
+      savingImage = false;
     }
   }
 
@@ -1851,8 +2345,9 @@ body{
       const inTitle = mode !== 'playing';
       const x = W * (0.14 + Math.random() * 0.72);
       const y = H * (0.14 + Math.random() * 0.30);
-      launchFirework(x, y, inFever ? 1.25 : 0.9, inTitle);
-      fireworkTimer = inFever ? 0.52 + Math.random() * 0.4 : inTitle ? 1.35 + Math.random() * 1.1 : 1.7 + Math.random() * 1.4;
+      launchFirework(x, y, inFever ? (liteMode ? 1.0 : 1.25) : 0.9, inTitle);
+      const baseInt = inFever ? 0.52 : inTitle ? 1.35 : 1.7;
+      fireworkTimer = (baseInt + Math.random() * (inFever ? 0.4 : 1.1)) * (liteMode ? 1.9 : 1);
     }
 
     // Petals
@@ -1881,7 +2376,10 @@ body{
       p.vy *= dragPow;
       p.vy += p.grav * dt;
       p.life -= dt;
-      if (p.life <= 0) particles.splice(i, 1);
+      if (p.life <= 0) {
+        const last = particles.pop();
+        if (i < particles.length) particles[i] = last;
+      }
     }
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
       const t = floatingTexts[i];
@@ -1952,7 +2450,7 @@ body{
     // Tray catch zone (generous & forgiving so everyone has fun)
     const trayX = player.x;
     const trayY = groundY - 46;
-    const catchHalfW = 48;
+    const catchHalfW = clamp(W * 0.082, 42, 54);
     const catchHalfH = 28;
 
     for (let i = items.length - 1; i >= 0; i--) {
@@ -1990,7 +2488,9 @@ body{
         if (it.type === 'otoshidama' || it.type === 'goldBag') runStats.moneyCaught++;
         const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
         const feverMult = feverTimer > 0 ? 2 : 1;
-        const earned = Math.round((it.pts * comboMult * feverMult * cfg.scoreMul) / 10) * 10;
+        const isDupShield = it.type === 'omamori' && shieldCount > 0;
+        const ptsBase = it.pts + (isDupShield ? 200 : 0);
+        const earned = Math.round((ptsBase * comboMult * feverMult * cfg.scoreMul) / 10) * 10;
         score += earned;
 
         if (combo === 10 || combo === 20 || combo === 30 || combo === 40 || (combo > 40 && combo % 10 === 0)) {
@@ -2005,6 +2505,12 @@ body{
           sfx.heal();
           spawnBurst(it.x, it.y, '#9ef5c0', 18, 160);
           addText(it.x, it.y - 16, '厄払い ♥+1', '#9ef5c0', 22);
+          addFeverCharge(it.fever * cfg.feverGainMul);
+        } else if (it.type === 'scroll') {
+          sfx.powerup();
+          spawnBurst(it.x, it.y, '#9ef5c0', 16, 150);
+          addText(it.x, it.y - 16, `満タン福 +${earned}`, '#9ef5c0', 20);
+          addFeverCharge((it.fever + 8) * cfg.feverGainMul);
         } else if (it.type === 'omamori') {
           sfx.powerup();
           if (shieldCount === 0) {
@@ -2012,28 +2518,30 @@ body{
             spawnBurst(it.x, it.y, '#7bd8ff', 20, 165);
             addText(it.x, it.y - 16, 'お守りバリア！', '#b7ecff', 22);
           } else {
-            score += 200;
             spawnBurst(it.x, it.y, '#7bd8ff', 14, 140);
-            addText(it.x, it.y - 14, '守護 +200', '#b7ecff', 20);
+            addText(it.x, it.y - 14, `守護 +${earned}`, '#b7ecff', 20);
           }
+          addFeverCharge(it.fever * cfg.feverGainMul);
         } else if (it.type === 'magnet') {
           sfx.powerup();
           magnetTimer = MAGNET_DURATION;
           runStats.magnetUsed++;
           spawnBurst(it.x, it.y, '#d89eff', 20, 170);
           addText(it.x, it.y - 16, '招福マグネット！', '#f0cfff', 22);
+          addFeverCharge(it.fever * cfg.feverGainMul);
         } else if (it.type === 'maneki') {
           sfx.powerup();
           slowTimer = SLOW_DURATION;
           runStats.slowUsed++;
           spawnBurst(it.x, it.y, '#ffe082', 20, 170);
           addText(it.x, it.y - 16, '招き猫スロー！', '#fff3a1', 22);
+          addFeverCharge(it.fever * cfg.feverGainMul);
         } else if (it.type === 'sheep') {
           runStats.sheepCaught++;
           sfx.rare();
           spawnBurst(it.x, it.y, '#ffe066', 28, 210);
-          addText(it.x, it.y - 18, `黄金未 +${earned}!`, '#fff3a1', 26);
-          activateFever();
+          addText(it.x, Math.max(H * 0.44, it.y - 18), `黄金未 +${earned}!`, '#fff3a1', 26);
+          activateFever(0.24);
         } else {
           sfx.catch(combo - 1);
           const col = it.type === 'goldBag' ? '#ffd76b' : it.type === 'daruma' ? '#ff6b6b' : '#ffe6a3';
@@ -2042,10 +2550,7 @@ body{
           if (it.type === 'goldBag') {
             launchFirework(it.x, Math.max(H * 0.18, it.y - 120), 0.75, true);
           }
-          if (feverTimer <= 0) {
-            feverCharge = Math.min(FEVER_GOAL, feverCharge + it.fever * cfg.feverGainMul);
-            if (feverCharge >= FEVER_GOAL) activateFever();
-          }
+          addFeverCharge(it.fever * cfg.feverGainMul);
         }
         items.splice(i, 1);
         continue;
@@ -2078,6 +2583,8 @@ body{
             return;
           }
         } else {
+          spawnBurst(it.x, it.y, '#ffe599', 8, 95);
+          addText(it.x, it.y - 14, 'セーフ！', '#ffeaa7', 18);
           items.splice(i, 1);
         }
         continue;
@@ -2153,7 +2660,7 @@ body{
       ctx.translate(sunX, sunY);
       ctx.rotate(bgClock * 0.08);
       const beamAlpha = isFever ? 0.2 : clamp((rawProg - 0.12) * 0.26, 0, 0.22);
-      const rayCount = 12;
+      const rayCount = liteMode ? 6 : 12;
       ctx.fillStyle = `rgba(255,226,122,${beamAlpha})`;
       for (let i = 0; i < rayCount; i++) {
         ctx.rotate((Math.PI * 2) / rayCount);
@@ -2168,14 +2675,13 @@ body{
     }
 
     // Sun glow halo
-    const sunGlow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 2.5);
-    sunGlow.addColorStop(0, 'rgba(255,244,175,0.95)');
-    sunGlow.addColorStop(0.32, 'rgba(255,148,74,0.55)');
-    sunGlow.addColorStop(1, 'rgba(255,120,60,0)');
-    ctx.fillStyle = sunGlow;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, sunR * 2.5, 0, Math.PI * 2);
-    ctx.fill();
+    const sunHalo = getGlowSprite('sunHalo', 120, [
+      [12, 0, 'rgba(255,244,175,0.95)'],
+      [0, 0.32, 'rgba(255,148,74,0.55)'],
+      [0, 1, 'rgba(255,120,60,0)'],
+    ]);
+    const haloD = sunR * 5;
+    ctx.drawImage(sunHalo, sunX - haloD / 2, sunY - haloD / 2, haloD, haloD);
 
     // Sun disc
     const sunDisc = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
@@ -2215,76 +2721,7 @@ body{
     }
 
     // Mt. Fuji silhouette with snow cap
-    const fujiW = Math.min(W * 0.88, 660);
-    const fujiH = Math.min(horizonY * 0.54, 175);
-    const fx = W * 0.5;
-    const fy = horizonY + 1;
-
-    const fujiGrad = ctx.createLinearGradient(fx, fy - fujiH, fx, fy);
-    fujiGrad.addColorStop(0, '#363b78');
-    fujiGrad.addColorStop(0.55, '#251d4c');
-    fujiGrad.addColorStop(1, '#171033');
-    ctx.fillStyle = fujiGrad;
-    ctx.beginPath();
-    ctx.moveTo(fx - fujiW * 0.5, fy);
-    ctx.quadraticCurveTo(fx - fujiW * 0.18, fy - fujiH * 0.25, fx - fujiW * 0.085, fy - fujiH);
-    ctx.lineTo(fx + fujiW * 0.085, fy - fujiH);
-    ctx.quadraticCurveTo(fx + fujiW * 0.18, fy - fujiH * 0.25, fx + fujiW * 0.5, fy);
-    ctx.closePath();
-    ctx.fill();
-
-    // Snow cap
-    const snowH = fujiH * 0.36;
-    const snowGrad = ctx.createLinearGradient(fx, fy - fujiH, fx, fy - fujiH + snowH);
-    snowGrad.addColorStop(0, '#fffdf8');
-    snowGrad.addColorStop(1, '#e8d9f3');
-    ctx.fillStyle = snowGrad;
-    ctx.beginPath();
-    ctx.moveTo(fx - fujiW * 0.085, fy - fujiH);
-    ctx.lineTo(fx + fujiW * 0.085, fy - fujiH);
-    ctx.lineTo(fx + fujiW * 0.165, fy - fujiH + snowH);
-    ctx.lineTo(fx + fujiW * 0.09, fy - fujiH + snowH * 0.78);
-    ctx.lineTo(fx + fujiW * 0.025, fy - fujiH + snowH * 1.05);
-    ctx.lineTo(fx - fujiW * 0.04, fy - fujiH + snowH * 0.8);
-    ctx.lineTo(fx - fujiW * 0.10, fy - fujiH + snowH * 1.02);
-    ctx.lineTo(fx - fujiW * 0.165, fy - fujiH + snowH);
-    ctx.closePath();
-    ctx.fill();
-
-    // Side pine-covered hills
-    ctx.fillStyle = '#120a29';
-    ctx.beginPath();
-    ctx.moveTo(0, fy);
-    ctx.quadraticCurveTo(W * 0.12, fy - 38, W * 0.28, fy);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(W, fy);
-    ctx.quadraticCurveTo(W * 0.88, fy - 42, W * 0.72, fy);
-    ctx.closePath();
-    ctx.fill();
-
-    // Decorative vermilion torii gate on left shore (subtle, nostalgic New Year touch)
-    const tx = W * 0.12;
-    const ty = fy;
-    const ts = Math.max(0.6, Math.min(1, W / 640));
-    ctx.save();
-    ctx.translate(tx, ty);
-    ctx.scale(ts, ts);
-    ctx.fillStyle = '#c8233c';
-    ctx.fillRect(-16, -34, 4.5, 34);
-    ctx.fillRect(11.5, -34, 4.5, 34);
-    ctx.fillRect(-20, -25, 40, 3.5);
-    ctx.beginPath();
-    ctx.moveTo(-25, -35);
-    ctx.quadraticCurveTo(0, -30, 25, -35);
-    ctx.lineTo(24, -39);
-    ctx.quadraticCurveTo(0, -34, -24, -39);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#201028';
-    ctx.fillRect(-24, -40, 48, 2.5);
-    ctx.restore();
+    if (sceneryCache) ctx.drawImage(sceneryCache, 0, 0, W, H);
 
     // Lake / ground reflection
     const water = ctx.createLinearGradient(0, horizonY, 0, H);
@@ -2297,8 +2734,9 @@ body{
     // Shimmering sunrise reflection on water
     const reflAlpha = 0.25 + rawProg * 0.35;
     ctx.fillStyle = `rgba(255,215,107,${reflAlpha})`;
-    for (let i = 0; i < 8; i++) {
-      const ry = horizonY + 8 + i * ((H - horizonY) * 0.085);
+    const reflCount = liteMode ? 4 : 8;
+    for (let i = 0; i < reflCount; i++) {
+      const ry = horizonY + 8 + i * ((H - horizonY) * (0.68 / reflCount));
       const rw = (sunR * 1.65 - i * 6) + Math.sin(bgClock * 3 + i * 1.1) * 14;
       if (rw > 8) {
         roundRect(W * 0.5 - rw / 2, ry, rw, 3, 2);
@@ -2328,13 +2766,11 @@ body{
     ctx.lineTo(0, 0);
     ctx.stroke();
 
-    const g = ctx.createRadialGradient(0, 18, 2, 0, 18, 30);
-    g.addColorStop(0, 'rgba(255,140,80,0.45)');
-    g.addColorStop(1, 'rgba(255,100,60,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(0, 18, 30, 0, Math.PI * 2);
-    ctx.fill();
+    const lg = getGlowSprite('lantern', 30, [
+      [2, 0, 'rgba(255,140,80,0.45)'],
+      [0, 1, 'rgba(255,100,60,0)'],
+    ]);
+    ctx.drawImage(lg, -30, -12, 60, 60);
 
     ctx.fillStyle = '#e63946';
     ctx.beginPath();
@@ -2514,13 +2950,11 @@ body{
 
     // Lacquered vermilion tray (held above the sheep head to catch blessings!)
     if (feverTimer > 0) {
-      const aura = ctx.createRadialGradient(0, -48, 8, 0, -48, 60);
-      aura.addColorStop(0, 'rgba(255,230,110,0.6)');
-      aura.addColorStop(1, 'rgba(255,180,50,0)');
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, -48, 60, 0, Math.PI * 2);
-      ctx.fill();
+      const fa = getGlowSprite('feverAura', 60, [
+        [8, 0, 'rgba(255,230,110,0.6)'],
+        [0, 1, 'rgba(255,180,50,0)'],
+      ]);
+      ctx.drawImage(fa, -60, -108, 120, 120);
     }
 
     // Tray arms
@@ -2555,14 +2989,15 @@ body{
 
     // Omamori shield bubble
     if (mode === 'playing' && shieldCount > 0) {
-      const sGrad = ctx.createRadialGradient(0, -24, 18, 0, -24, 58);
-      sGrad.addColorStop(0, 'rgba(123,216,255,0.06)');
-      sGrad.addColorStop(0.85, 'rgba(123,216,255,0.22)');
-      sGrad.addColorStop(1, 'rgba(255,230,130,0.48)');
-      ctx.fillStyle = sGrad;
+      const sg = getGlowSprite('shield', 58, [
+        [18, 0, 'rgba(123,216,255,0.06)'],
+        [0, 0.85, 'rgba(123,216,255,0.22)'],
+        [0, 1, 'rgba(255,230,130,0.48)'],
+      ]);
+      ctx.drawImage(sg, -58, -82, 116, 116);
       ctx.strokeStyle = '#9be4ff';
       ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(0, -24, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -24, 56, 0, Math.PI * 2); ctx.stroke();
     }
 
     ctx.restore();
@@ -2577,11 +3012,11 @@ body{
     if (it.type === 'otoshidama' || it.type === 'goldBag') {
       const isGold = it.type === 'goldBag';
       if (isGold) {
-        const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 32);
-        glow.addColorStop(0, 'rgba(255,235,130,0.75)');
-        glow.addColorStop(1, 'rgba(255,190,40,0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+        const gl = getGlowSprite('goldBag', 32, [
+          [6, 0, 'rgba(255,235,130,0.75)'],
+          [0, 1, 'rgba(255,190,40,0)'],
+        ]);
+        ctx.drawImage(gl, -32, -32, 64, 64);
       }
       ctx.fillStyle = isGold ? '#ffd75e' : '#e63946';
       ctx.strokeStyle = isGold ? '#fff5be' : '#ffd76b';
@@ -2645,11 +3080,11 @@ body{
       ctx.beginPath(); ctx.arc(0, 11, 6.5, 0.2, Math.PI - 0.2); ctx.stroke();
     } else if (it.type === 'sheep') {
       // Rare Golden 2027 Sheep!
-      const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 38);
-      glow.addColorStop(0, 'rgba(255,240,120,0.9)');
-      glow.addColorStop(1, 'rgba(255,180,30,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('sheep', 38, [
+        [6, 0, 'rgba(255,240,120,0.9)'],
+        [0, 1, 'rgba(255,180,30,0)'],
+      ]);
+      ctx.drawImage(gl, -38, -38, 76, 76);
 
       ctx.fillStyle = '#ffe066';
       const puffs = [[-13, -6, 10], [0, -13, 12], [13, -6, 10], [-10, 7, 10], [10, 7, 10], [0, 2, 13]];
@@ -2669,11 +3104,11 @@ body{
       ctx.fillText('未', 0, 18);
     } else if (it.type === 'scroll') {
       // Healing charm scroll (Daikichi)
-      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 30);
-      glow.addColorStop(0, 'rgba(130,245,190,0.65)');
-      glow.addColorStop(1, 'rgba(60,210,140,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('scroll', 30, [
+        [4, 0, 'rgba(130,245,190,0.65)'],
+        [0, 1, 'rgba(60,210,140,0)'],
+      ]);
+      ctx.drawImage(gl, -30, -30, 60, 60);
 
       ctx.fillStyle = '#f8fff8';
       ctx.strokeStyle = '#2f9e6b';
@@ -2689,11 +3124,11 @@ body{
       ctx.fillText('福', 0, 5);
     } else if (it.type === 'omamori') {
       // Protective blue-gold Omamori charm
-      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 31);
-      glow.addColorStop(0, 'rgba(123,216,255,0.82)');
-      glow.addColorStop(1, 'rgba(56,189,248,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, 0, 31, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('omamori', 31, [
+        [5, 0, 'rgba(123,216,255,0.82)'],
+        [0, 1, 'rgba(56,189,248,0)'],
+      ]);
+      ctx.drawImage(gl, -31, -31, 62, 62);
       ctx.fillStyle = '#2563eb';
       ctx.strokeStyle = '#ffd76b';
       ctx.lineWidth = 2;
@@ -2709,11 +3144,11 @@ body{
       ctx.fillText('守', 0, 7);
     } else if (it.type === 'magnet') {
       // Purple-gold lucky magnet orb
-      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 32);
-      glow.addColorStop(0, 'rgba(216,158,255,0.82)');
-      glow.addColorStop(1, 'rgba(168,85,247,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('magnet', 32, [
+        [5, 0, 'rgba(216,158,255,0.82)'],
+        [0, 1, 'rgba(168,85,247,0)'],
+      ]);
+      ctx.drawImage(gl, -32, -32, 64, 64);
       ctx.strokeStyle = '#d946ef';
       ctx.lineWidth = 7;
       ctx.lineCap = 'butt';
@@ -2730,11 +3165,11 @@ body{
       ctx.fillText('招', 0, 4);
     } else if (it.type === 'maneki') {
       // Maneki-neko slow charm
-      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 32);
-      glow.addColorStop(0, 'rgba(255,224,130,0.82)');
-      glow.addColorStop(1, 'rgba(255,193,7,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('maneki', 32, [
+        [5, 0, 'rgba(255,224,130,0.82)'],
+        [0, 1, 'rgba(255,193,7,0)'],
+      ]);
+      ctx.drawImage(gl, -32, -32, 64, 64);
       ctx.fillStyle = '#fff9ec'; ctx.strokeStyle = '#e5a52a'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.ellipse(0, 2, 16, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-14, -20); ctx.lineTo(-3, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -2747,11 +3182,11 @@ body{
       ctx.fillText('遅', 0, 7);
     } else if (it.type === 'yaku') {
       // Dark spiky misfortune orb
-      const aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 29);
-      aura.addColorStop(0, 'rgba(255,60,95,0.55)');
-      aura.addColorStop(1, 'rgba(90,10,50,0)');
-      ctx.fillStyle = aura;
-      ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.fill();
+      const gl = getGlowSprite('yaku', 29, [
+        [8, 0, 'rgba(255,60,95,0.55)'],
+        [0, 1, 'rgba(90,10,50,0)'],
+      ]);
+      ctx.drawImage(gl, -29, -29, 58, 58);
 
       // Spikes
       ctx.fillStyle = '#ff4d6d';
@@ -2842,9 +3277,11 @@ body{
       ctx.textAlign = 'center';
       ctx.lineWidth = 4;
       ctx.strokeStyle = 'rgba(24,10,36,0.85)';
-      ctx.strokeText(t.text, t.x, t.y);
+      const halfW = Math.min(W * 0.45, (ctx.measureText(t.text).width || 0) * 0.5 + 10);
+      const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
+      ctx.strokeText(t.text, tx, t.y);
       ctx.fillStyle = t.color;
-      ctx.fillText(t.text, t.x, t.y);
+      ctx.fillText(t.text, tx, t.y);
       ctx.restore();
     }
 
@@ -2866,19 +3303,79 @@ body{
 
   // Main animation loop
   let lastTime = performance.now();
+  let rafId = 0;
+  let loopActive = false;
+  let resizeDebounceTimer = 0;
+  function stopLoop() {
+    loopActive = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+  function startLoop() {
+    if (loopActive || document.hidden) return;
+    loopActive = true;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
   function frame(now) {
+    rafId = 0;
+    if (!loopActive || document.hidden) {
+      loopActive = false;
+      return;
+    }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
     update(dt);
     render();
-    requestAnimationFrame(frame);
+    if (loopActive && !document.hidden) {
+      rafId = requestAnimationFrame(frame);
+    }
   }
 
+  function clearHeldInputs() {
+    keys.left = false;
+    keys.right = false;
+    dragging = false;
+    ui.leftBtn.classList.remove('pressed');
+    ui.rightBtn.classList.remove('pressed');
+  }
   document.addEventListener('visibilitychange', () => {
-    lastTime = performance.now();
+    if (document.hidden) {
+      stopLoop();
+      clearHeldInputs();
+      if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
+    } else {
+      startLoop();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    stopLoop();
+    clearHeldInputs();
+    persistNick();
+    closeImgPreview();
+    if (audioCtx && audioCtx.state !== 'closed') {
+      audioCtx.close().catch(() => {});
+      audioCtx = null;
+      activeVoices = 0;
+    }
+    clearCaches();
+  });
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) {
+      resize();
+      startLoop();
+    }
   });
 
-  new ResizeObserver(resize).observe(arena);
+  const scheduleResize = () => {
+    clearTimeout(resizeDebounceTimer);
+    resizeDebounceTimer = setTimeout(resize, 80);
+  };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scheduleResize).observe(arena);
+  else window.addEventListener('resize', scheduleResize);
+  syncLiteBtn();
   resize();
   timeLeft = getModeCfg().duration;
   life = getModeCfg().maxLife;
@@ -2886,7 +3383,7 @@ body{
   updateHud();
   launchFirework(W * 0.28, H * 0.26, 1.05, true);
   launchFirework(W * 0.72, H * 0.24, 1.0, true);
-  requestAnimationFrame(frame);
+  startLoop();
 })();
 </script>
 </body>
