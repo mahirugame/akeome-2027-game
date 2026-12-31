@@ -984,7 +984,7 @@ html.lite-mode .card h1{text-shadow:0 2px 0 #8d1a38}
 
   const TITLE_DEFS = [
     { id: 'hatsuhinode_master', name: '初日の出マスター', test: s => (s.score / (s.scoreMul || 1)) >= 7500 },
-    { id: 'hot_champion',       name: '激アツの覇者',     test: s => s.modeId === 'hot' && s.score >= 6500 },
+    { id: 'hot_champion',       name: '激アツの覇者',     test: s => s.modeId === 'hot' && (s.score / (s.scoreMul || 1)) >= 6500 },
     { id: 'combo_god',          name: '連鎖の達人',       test: s => s.maxCombo >= 35 },
     { id: 'sheep_friend',       name: '黄金羊の親友',     test: s => s.sheepCaught >= 2 },
     { id: 'no_damage',          name: '無傷の福神',       test: s => s.reason === 'time' && s.damageTaken === 0 },
