@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09051c">
+<title>あけおめ！2027 NEW YEAR CHAOS</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd76b;--pink:#ff4fa3;--cyan:#55e7ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#51216f 0,#160c35 42%,#070515 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;display:grid;place-items:center;padding:16px}
+.game{width:min(760px,100%);border:1px solid #ffffff2c;border-radius:24px;overflow:hidden;background:#100b25;box-shadow:0 20px 80px #0009}
+header{text-align:center;padding:20px 16px 12px;background:linear-gradient(120deg,#35124d,#151039 55%,#092a43)}
+.kicker{font-size:12px;letter-spacing:.3em;color:#ffdb83;font-weight:800}
+h1{margin:5px 0 0;font-size:clamp(28px,7vw,48px);line-height:1.05;font-weight:1000;letter-spacing:-.04em;text-shadow:0 3px 0 #a12c72,0 0 24px #ff4fa399}
+h1 span{color:var(--gold)}
+.sub{margin:8px 0 0;color:#ddd2f8;font-size:13px}
+.hud{display:flex;justify-content:space-around;gap:8px;padding:12px;background:#0b081c;border-bottom:1px solid #ffffff18}
+.stat{min-width:0;text-align:center}.stat small{display:block;color:#a99cce;font-size:10px;letter-spacing:.12em}.stat b{font-size:clamp(16px,4vw,22px);font-variant-numeric:tabular-nums}
+#arena{position:relative;height:clamp(300px,65vw,450px);overflow:hidden;background:linear-gradient(#100d32,#25114a 58%,#47134b);touch-action:manipulation}
+#arena:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,#ffffff12 33%,transparent 33.2%,transparent 66.1%,#ffffff12 66.4%,transparent 66.7%);pointer-events:none}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.center-message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:22px;background:#08051a88;backdrop-filter:blur(3px)}
+.center-message h2{font-size:clamp(25px,6vw,42px);margin:0 0 8px;color:var(--gold);text-shadow:0 0 18px #ffb52b88}
+.center-message p{margin:0 auto 18px;max-width:440px;color:#eee5ff;line-height:1.6}
+button{border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,#ffcf58,#ff8b4d);color:#27102b;font-weight:950;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #a94a43,0 10px 25px #ff8a4d33}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #a94a43}
+.controls{padding:14px;background:#0d0920}
+.hint{text-align:center;color:#c9bfdf;font-size:12px;margin:0 0 10px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.lanes button{padding:13px 5px;background:linear-gradient(150deg,#35235e,#1d1644);color:#fff;border:1px solid #ffffff26;box-shadow:0 4px 0 #0a0719}
+.lanes button strong{display:block;font-size:24px}.lanes button span{font-size:11px;color:#d9c9ff}
+.feedback{height:25px;text-align:center;color:var(--gold);font-weight:800;padding-top:7px;font-size:13px}
+footer{padding:10px 14px;text-align:center;color:#82789f;font-size:10px;background:#090617}
+@media(min-width:600px){.controls{padding:16px 24px}.lanes{gap:14px}}
+</style>
+</head>
+<body>
+<main class="game">
+<header><div class="kicker">HAPPY NEW YEAR • 令和9年</div><h1>あけおめ！<span>2027</span></h1><p class="sub">NEW YEAR CHAOS — お年玉ラッシュ！</p></header>
+<section class="hud">
+ <div class="stat"><small>SCORE</small><b id="score">000000</b></div>
+ <div class="stat"><small>STAGE</small><b id="stage">1 / 10</b></div>
+ <div class="stat"><small>LIFE</small><b id="life">❤️❤️❤️</b></div>
+ <div class="stat"><small>COMBO</small><b id="combo">0</b></div>
+</section>
+<section id="arena" aria-label="ゲーム画面">
+ <canvas id="sky"></canvas>
+ <div class="center-message" id="overlay">
+  <h2>🎆 2027 開幕！</h2>
+  <p>光っているレーンを見極めて、お年玉をゲット！<br>全10ステージを突破して新年の覇者になろう。</p>
+  <button id="start">ゲームスタート！</button>
+ </div>
+</section>
+<section class="controls">
+ <p class="hint" id="hint">合図を見て、正しいレーンをタップ！ キーボードの ← ↑ → でも操作できるよ。</p>
+ <div class="lanes">
+  <button data-lane="0"><strong>⬅️</strong><span>左レーン</span></button>
+  <button data-lane="1"><strong>⬆️</strong><span>中央レーン</span></button>
+  <button data-lane="2"><strong>➡️</strong><span>右レーン</span></button>
+ </div>
+ <div class="feedback" id="feedback">あけましておめでとう！</div>
+</section>
+<footer>ひとり用ミニゲーム • 音は鳴らないので場所を選ばず遊べます</footer>
+</main>
+<script>
+(()=>{
+const canvas=document.querySelector('#sky'),ctx=canvas.getContext('2d');
+const arena=document.querySelector('#arena');
+const $=id=>document.getElementById(id);
+let W=0,H=0,raf=0,playing=false,stage=0,score=0,life=3,combo=0,particles=[],stars=[],flash=0;
+const prompts=[
+ ['右側から鈴の音！',2],['左側が金色に光った！',0],['中央に福の神の気配！',1],
+ ['右に小判が降ってきた！',2],['中央から歓声が聞こえる！',1],
+ ['左に巨大な袋を発見！',0],['右に金色の光柱！',2],['左にキラキラした気配！',0],
+ ['中央に七福神が集合！',1],['中央に超特大のお年玉！！',1]
+];
+function resize(){const r=arena.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.7+.3,a:Math.random()}));}
+new ResizeObserver(resize).observe(arena);resize();
+function burst(x,y,power=1){for(let i=0;i<42*power;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*4*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:45+Math.random()*30,max:75,h:Math.random()<.5?45:Math.random()*80+285,size:1+Math.random()*3});}}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#100c35');g.addColorStop(.65,'#2c1550');g.addColorStop(1,'#551448');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ stars.forEach(s=>{ctx.globalAlpha=.3+.7*Math.abs(Math.sin(Date.now()/900+s.a*8));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ // distant skyline
+ for(let i=0;i<13;i++){let x=i*W/12;let bh=30+(i*37%60);ctx.fillStyle='#100b2b';ctx.fillRect(x,H-bh,W/15,bh);ctx.fillStyle='#f8c96a';for(let j=0;j<3;j++)ctx.fillRect(x+5+j*8,H-bh+9,3,4)}
+ particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/p.max;ctx.fillStyle=`hsl(${p.h} 100% 65%)`;ctx.fillRect(p.x,p.y,p.size,p.size)});ctx.globalAlpha=1;
+ if(flash>0){ctx.fillStyle=`rgba(255,220,120,${flash/18})`;ctx.fillRect(0,0,W,H);flash--}
+ raf=requestAnimationFrame(draw);
+}
+draw();
+function update(){ $('score').textContent=String(score).padStart(6,'0');$('stage').textContent=Math.min(stage+1,10)+' / 10';$('life').textContent='❤️'.repeat(life)+'🖤'.repeat(3-life);$('combo').textContent=combo+'🔥';}
+function showPrompt(){if(stage>=10){finish(true);return}$('feedback').textContent=prompts[stage][0];$('hint').textContent='合図を見て、正しいレーンをタップ！';}
+function start(){stage=0;score=0;life=3;combo=0;playing=true;particles=[];update();$('overlay').hidden=true;$('hint').textContent='合図を見て、正しいレーンをタップ！';showPrompt();burst(W/2,H/2,1.5)}
+function finish(clear){playing=false;$('overlay').hidden=false;$('overlay').innerHTML=clear?`<h2>🎆 新年の覇者！！</h2><p>全ステージ突破！<br>最終スコア <b>${score.toLocaleString()} POINT</b><br>2027年、最高のスタートだ！</p><button id="again">もう一度遊ぶ</button>`:`<h2>💥 GAME OVER</h2><p>スコア <b>${score.toLocaleString()} POINT</b><br>惜しい！もう一度チャレンジ！</p><button id="again">リトライ</button>`;document.querySelector('#again').addEventListener('click',start);burst(W/2,H/2,3)}
+function choose(n){if(!playing)return;let correct=prompts[stage][1];if(n===correct){let pts=100*(combo+1)*(stage===9?5:1);score+=pts;combo++;$('feedback').textContent=`🎊 大当たり！ +${pts}点`;burst(W*(n+.5)/3,H*.48,1.6);flash=12}else{life--;combo=0;$('feedback').textContent='💥 はずれ！ ライフ -1';burst(W*(n+.5)/3,H*.48,.7)}stage++;update();if(life<=0){setTimeout(()=>finish(false),450)}else if(stage>=10){setTimeout(()=>finish(true),500)}else{setTimeout(showPrompt,350)}}
+document.querySelectorAll('[data-lane]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.lane))));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='1')choose(0);if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='2')choose(1);if(e.key==='ArrowRight'||e.key==='3')choose(2);if(e.key==='Enter'&&!playing)start()});
+$('start').addEventListener('click',start);
+})();
+</script>
+</body></html>
