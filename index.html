@@ -292,7 +292,7 @@ body{
 }
 .lead{
   margin:6px auto 12px;
-  font-size:13px;
+  font-size:12px;
   line-height:1.55;
   color:#f0e7ff;
   max-width:360px;
@@ -375,6 +375,158 @@ body{
   margin:9px 0 0;
   font-size:11px;
   color:#d3c3ea;
+}
+.ver-btn{
+  padding:4px 8px;
+  font-size:10.5px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:0.04em;
+}
+.mode-picker{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:0 0 10px;
+}
+.mode-btn{
+  border:1.5px solid rgba(255,215,107,0.28);
+  border-radius:12px;
+  padding:7px 4px 6px;
+  background:rgba(255,255,255,0.06);
+  color:#efe6ff;
+  cursor:pointer;
+  transition:transform 0.08s ease,border-color 0.15s ease,background 0.15s ease;
+}
+.mode-btn strong{
+  display:block;
+  font-size:12.5px;
+  font-weight:900;
+  line-height:1.2;
+}
+.mode-btn small{
+  display:block;
+  font-size:9px;
+  color:#d6c5ea;
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.mode-btn.active{
+  border-color:var(--gold);
+  background:linear-gradient(155deg,rgba(255,195,70,0.28),rgba(230,57,70,0.22));
+  box-shadow:0 0 14px rgba(255,215,107,0.24);
+}
+.mode-btn.active strong{color:var(--gold)}
+.mode-btn:active{transform:scale(0.96)}
+.buff-row{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:0 0 auto;
+}
+.buff-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  border:1px solid rgba(255,255,255,0.25);
+}
+.buff-chip.shield{background:rgba(72,187,255,0.25);color:#b7ecff;border-color:#7bd8ff}
+.buff-chip.magnet{background:rgba(196,115,255,0.28);color:#f0cfff;border-color:#d89eff}
+.buff-chip.slow{background:rgba(255,220,115,0.24);color:#fff1b8;border-color:#ffd76b}
+.mode-pill{
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:900;
+  background:rgba(255,215,107,0.18);
+  border:1px solid rgba(255,215,107,0.4);
+  color:#ffe39a;
+  margin-left:4px;
+  vertical-align:middle;
+}
+.title-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:4px auto 0;
+  padding:3px 10px;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(147,51,234,0.42),rgba(230,57,70,0.42));
+  border:1px solid rgba(255,215,107,0.52);
+  color:#fff6d1;
+  font-size:11.5px;
+  font-weight:900;
+}
+.nick-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 9px;
+}
+.nick-row label{
+  flex:0 0 auto;
+  font-size:11px;
+  font-weight:800;
+  color:#e8d8ff;
+}
+.nick-input{
+  flex:1;
+  min-width:0;
+  border-radius:10px;
+  border:1px solid rgba(255,215,107,0.42);
+  background:rgba(10,6,26,0.78);
+  color:var(--ivory);
+  padding:7px 10px;
+  font-size:12.5px;
+  font-weight:700;
+  outline:none;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.nick-input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,215,107,0.22)}
+.btn-row-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:6px;
+  margin-top:8px;
+}
+.btn-row-3 .btn-secondary{padding:9px 6px;font-size:11.5px}
+.legend.legend-4{grid-template-columns:repeat(4,1fr)}
+.log-list{
+  text-align:left;
+  margin:8px 0 12px;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.log-item{
+  border-radius:12px;
+  padding:9px 11px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,215,107,0.22);
+  font-size:11.5px;
+  line-height:1.5;
+  color:#f0e7ff;
+}
+.log-item strong{
+  display:block;
+  color:var(--gold);
+  font-size:12px;
+  margin-bottom:2px;
+}
+.title-dex{
+  margin-top:8px;
+  font-size:10.5px;
+  color:#dfd0f4;
 }
 
 /* Result Omikuji card */
@@ -492,10 +644,26 @@ body{
 @media(max-width:420px){
   .card{padding:14px 14px 13px}
   .legend{gap:4px}
+  .legend.legend-4{grid-template-columns:repeat(2,1fr)}
   .legend-item{padding:6px 2px 5px;font-size:10px}
   .hud{padding:6px 8px 5px;gap:4px}
   .topbar{padding:7px 10px}
   .pad-btn{flex:0 0 54px;height:38px}
+  .btn-row-3 .btn-secondary{font-size:11px;padding:8px 4px}
+}
+@media(max-width:350px) and (max-height:600px){
+  .overlay{padding:8px}
+  .card{padding:10px 10px 9px}
+  .card h1{font-size:20px;margin:5px 0 2px}
+  .lead{font-size:11px;margin:3px auto 6px;line-height:1.35}
+  .mode-picker{margin-bottom:6px;gap:4px}
+  .mode-btn{padding:4px 2px}
+  .mode-btn strong{font-size:11px}
+  .legend{margin-bottom:7px}
+  .legend-item{padding:4px 2px;font-size:9.5px}
+  .legend-icon{width:22px;height:22px}
+  .btn-primary{padding:10px 12px;font-size:14px}
+  .tiny-hint{margin-top:5px;font-size:9.5px}
 }
 @media(max-height:600px){
   .card{padding:12px 14px}
@@ -518,15 +686,35 @@ body{
   .overlay{padding:5px}
   .card{padding:6px 12px;border-radius:14px}
   .card-kicker{padding:1px 8px;font-size:9px}
-  .card h1{font-size:18px;margin:2px 0}
+  .card h1{font-size:16px;margin:1px 0}
   .card h1 br{display:none}
-  .lead{margin:2px auto 4px;font-size:10px;line-height:1.3}
+  .lead{margin:1px auto 3px;font-size:9.5px;line-height:1.25}
   .legend{margin-bottom:4px;gap:4px}
+  .legend.legend-4{grid-template-columns:repeat(4,1fr)}
+  .mode-picker{margin-bottom:4px;gap:4px}
+  .mode-btn{padding:2px 2px}
+  .mode-btn strong{font-size:10.5px}
+  .mode-btn small{font-size:8px;margin-top:1px}
+  .nick-row{margin-bottom:5px}
+  .nick-input{padding:4px 8px;font-size:11px}
+  .title-chip{font-size:10px;padding:1px 8px}
+  .btn-row-3{margin-top:5px}
+  .btn-row-3 .btn-secondary{padding:5px 4px;font-size:10.5px}
   .legend-item{padding:2px;font-size:9px}
   .legend-item strong{font-size:10px;margin:0}
   .legend-icon{display:none}
-  .btn-primary{padding:7px 12px;font-size:13px}
-  .tiny-hint{margin:4px 0 0;font-size:9px}
+  .btn-primary{padding:6px 12px;font-size:12.5px}
+  .tiny-hint{margin:3px 0 0;font-size:8.5px}
+}
+@media(max-width:600px) and (max-height:340px){
+  .card{padding:4px 10px}
+  .card-kicker{font-size:8.5px;padding:1px 6px}
+  .card h1{font-size:14.5px;margin:1px 0}
+  .lead{display:none}
+  .mode-picker{margin-bottom:3px}
+  .legend{margin-bottom:3px}
+  .btn-primary{padding:5px 10px;font-size:12px}
+  .tiny-hint{font-size:8px;margin-top:2px}
 }
 </style>
 </head>
@@ -541,6 +729,7 @@ body{
       </div>
     </div>
     <div class="top-actions">
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.1</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText">音ON</span>
       </button>
@@ -557,6 +746,11 @@ body{
   <div class="fever-strip" id="feverStrip">
     <span class="fever-label" id="feverLabel">開運ゲージ</span>
     <div class="fever-track"><div class="fever-fill" id="feverFill"></div></div>
+    <div class="buff-row" id="buffRow">
+      <span class="buff-chip shield" id="chipShield" hidden>🛡守</span>
+      <span class="buff-chip magnet" id="chipMagnet" hidden>招</span>
+      <span class="buff-chip slow" id="chipSlow" hidden>遅</span>
+    </div>
     <span class="best-mini" id="bestMini">BEST 0</span>
   </div>
 
@@ -566,33 +760,54 @@ body{
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未</div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.1</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊とお年玉や縁起物をキャッチ！<br>45秒で福を集めて、最後に<strong>新春おみくじ</strong>を引こう。</p>
+        <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>おみくじ＆称号</strong>を集めよう。</p>
 
-        <div class="legend" aria-label="アイテム説明">
+        <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
+          <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
+            <strong>のんびり</strong>
+            <small id="bestRelaxed">BEST 0</small>
+          </button>
+          <button type="button" class="mode-btn active" data-mode="normal" role="radio" aria-checked="true">
+            <strong>ふつう</strong>
+            <small id="bestNormal">BEST 0</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="hot" role="radio" aria-checked="false">
+            <strong>激アツ 1.5x</strong>
+            <small id="bestHot">BEST 0</small>
+          </button>
+        </div>
+
+        <div class="legend legend-4" aria-label="アイテム説明">
           <div class="legend-item">
             <span class="legend-icon" aria-hidden="true">
               <svg width="24" height="28" viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="3" fill="#e63946" stroke="#ffd76b" stroke-width="1.5"/><path d="M3 12 Q12 16 21 12" fill="none" stroke="#ffd76b" stroke-width="1.6"/><circle cx="12" cy="13.5" r="3" fill="#ffd76b"/></svg>
             </span>
-            お年玉・縁起物<strong>+100〜+300</strong>
+            お年玉・縁起物<strong>+100〜300</strong>
           </div>
           <div class="legend-item">
             <span class="legend-icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="#ffe066" opacity="0.35"/><circle cx="14" cy="15" r="8" fill="#fff8e1" stroke="#f59e0b" stroke-width="1.5"/><circle cx="11.5" cy="15" r="1.1" fill="#3a2020"/><circle cx="16.5" cy="15" r="1.1" fill="#3a2020"/><path d="M9 9 Q7 5 11 7" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><path d="M19 9 Q21 5 17 7" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/></svg>
             </span>
-            黄金の羊<strong>+500 &amp; フィーバー</strong>
+            黄金の羊<strong>+500 &amp; 2倍</strong>
+          </div>
+          <div class="legend-item">
+            <span class="legend-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="8,4 20,4 23,12 20,25 8,25 5,12" fill="#2563eb" stroke="#ffd76b" stroke-width="1.5"/><text x="14" y="18" font-size="10" font-weight="900" text-anchor="middle" fill="#fff6cf">守</text></svg>
+            </span>
+            お守り・招き猫<strong>守・引・遅</strong>
           </div>
           <div class="legend-item danger">
             <span class="legend-icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5" fill="#2d193d" stroke="#ff5e78" stroke-width="1.8"/><text x="14" y="18" font-size="11" font-weight="900" text-anchor="middle" fill="#ffd6e0">厄</text></svg>
             </span>
-            厄玉（よけよう）<strong>ライフ -1</strong>
+            厄玉<strong>ライフ -1</strong>
           </div>
         </div>
 
         <button type="button" class="btn-primary" id="startBtn">スタート！</button>
-        <p class="tiny-hint">スマホ：左右ドラッグ ／ PC：マウス移動 or ← → キー</p>
+        <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー ｜ 称号 0/12</p>
       </div>
     </div>
 
@@ -602,6 +817,7 @@ body{
         <div class="card-kicker" id="resultKicker">2027 新春結果</div>
         <h1 id="resultHeading">お疲れさま！</h1>
         <div id="newRecordBadge" class="new-record" hidden>NEW RECORD!</div>
+        <div><span class="title-chip" id="resultTitleChip">称号：2027チャレンジャー</span></div>
 
         <div class="omikuji-slip" aria-label="新春おみくじ">
           <div class="omikuji-rank" id="omikujiRank">大吉</div>
@@ -615,12 +831,38 @@ body{
           <div class="rstat"><small>BEST</small><b id="resBest">0</b></div>
         </div>
 
+        <div class="nick-row">
+          <label for="nickInput">名前</label>
+          <input id="nickInput" class="nick-input" type="text" maxlength="12" placeholder="ニックネーム（任意・端末保存のみ）" autocomplete="nickname">
+        </div>
+
         <button type="button" class="btn-primary" id="retryBtn">もう一度遊ぶ</button>
-        <div class="btn-row">
+        <div class="btn-row-3">
           <button type="button" class="btn-secondary" id="shareBtn">結果をコピー</button>
+          <button type="button" class="btn-secondary" id="saveImgBtn">画像を保存</button>
           <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
         </div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Changelog Overlay -->
+    <div class="overlay" id="changelogOverlay" hidden>
+      <div class="card">
+        <div class="card-kicker">UPDATE LOG • v1.1</div>
+        <h1>更新履歴</h1>
+        <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.1（第1弾アップデート）</strong>
+            難易度3モード（のんびり／ふつう／激アツ）＆モード別ハイスコア追加、新アイテム3種（お守りバリア・招福マグネット・招き猫スロー）、コンボ花火演出強化、称号システム（全12種）、ニックネーム入りリザルト画像保存＆LINE共有コピー強化！
+          </li>
+          <li class="log-item">
+            <strong>v1.0（新春リニューアル）</strong>
+            2027年（令和9年・丁未）の初日の出＆富士山・花火演出、もこもこ羊プレイヤー、開運フィーバー、新春おみくじ、Web Audio和風効果音を搭載。
+          </li>
+        </ul>
+        <p class="title-dex" id="logTitleDex">獲得済み称号：0 / 12</p>
+        <button type="button" class="btn-primary" id="closeLogBtn">閉じる</button>
       </div>
     </div>
   </main>
@@ -639,8 +881,51 @@ body{
   const GAME_DURATION = 45;
   const MAX_LIFE = 3;
   const BEST_KEY = 'akeome2027_best_score_v2';
+  const BEST_MODES_KEY = 'akeome2027_best_modes_v11';
+  const LAST_MODE_KEY = 'akeome2027_last_mode_v11';
+  const NICK_KEY = 'akeome2027_nickname_v11';
+  const TITLES_KEY = 'akeome2027_titles_v11';
+  const GAME_VERSION = 'v1.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
+  const MAGNET_DURATION = 6.0;
+  const SLOW_DURATION = 5.0;
+
+  const MODES = {
+    relaxed: {
+      id: 'relaxed', label: 'のんびり', duration: 45, maxLife: 4,
+      speedMul: 0.82, badBase: 0.09, badGrow: 0.08, scoreMul: 1.0,
+      spawnMin: 0.44, spawnBase: 0.78, feverGainMul: 1.05,
+      goldBonus: 0, sheepBonus: 0,
+    },
+    normal: {
+      id: 'normal', label: 'ふつう', duration: 45, maxLife: 3,
+      speedMul: 1.0, badBase: 0.14, badGrow: 0.11, scoreMul: 1.0,
+      spawnMin: 0.32, spawnBase: 0.68, feverGainMul: 1.0,
+      goldBonus: 0, sheepBonus: 0,
+    },
+    hot: {
+      id: 'hot', label: '激アツ', duration: 40, maxLife: 2,
+      speedMul: 1.24, badBase: 0.20, badGrow: 0.13, scoreMul: 1.5,
+      spawnMin: 0.26, spawnBase: 0.56, feverGainMul: 1.25,
+      goldBonus: 0.05, sheepBonus: 0.02,
+    },
+  };
+
+  const TITLE_DEFS = [
+    { id: 'hatsuhinode_master', name: '初日の出マスター', test: s => s.score >= 8000 },
+    { id: 'hot_champion',       name: '激アツの覇者',     test: s => s.modeId === 'hot' && s.score >= 5000 },
+    { id: 'combo_god',          name: '連鎖の達人',       test: s => s.maxCombo >= 35 },
+    { id: 'sheep_friend',       name: '黄金羊の親友',     test: s => s.sheepCaught >= 2 },
+    { id: 'no_damage',          name: '無傷の福神',       test: s => s.reason === 'time' && s.damageTaken === 0 },
+    { id: 'fever_star',         name: 'フィーバースター', test: s => s.feverCount >= 2 },
+    { id: 'combo_artisan',      name: 'コンボ職人',       test: s => s.maxCombo >= 20 },
+    { id: 'otoshidama_rich',    name: 'お年玉富豪',       test: s => s.moneyCaught >= 12 },
+    { id: 'barrier_guard',      name: 'お守り守護神',     test: s => s.shieldBlocked >= 1 },
+    { id: 'magnet_master',      name: '招福の磁石',       test: s => s.magnetUsed >= 2 },
+    { id: 'slow_sage',          name: '時の招き猫',       test: s => s.slowUsed >= 2 },
+    { id: 'first_step',         name: '2027チャレンジャー', test: () => true },
+  ];
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
@@ -655,13 +940,26 @@ body{
     feverStrip: $('feverStrip'),
     feverLabel: $('feverLabel'),
     feverFill: $('feverFill'),
+    chipShield: $('chipShield'),
+    chipMagnet: $('chipMagnet'),
+    chipSlow: $('chipSlow'),
     bestMini: $('bestMini'),
     titleOverlay: $('titleOverlay'),
     resultOverlay: $('resultOverlay'),
+    changelogOverlay: $('changelogOverlay'),
+    changelogBtn: $('changelogBtn'),
+    closeLogBtn: $('closeLogBtn'),
+    logTitleDex: $('logTitleDex'),
+    titleDexHint: $('titleDexHint'),
+    bestRelaxed: $('bestRelaxed'),
+    bestNormal: $('bestNormal'),
+    bestHot: $('bestHot'),
     startBtn: $('startBtn'),
     retryBtn: $('retryBtn'),
     shareBtn: $('shareBtn'),
+    saveImgBtn: $('saveImgBtn'),
     homeBtn: $('homeBtn'),
+    nickInput: $('nickInput'),
     soundBtn: $('soundBtn'),
     soundIcon: $('soundIcon'),
     soundText: $('soundText'),
@@ -671,6 +969,7 @@ body{
     resultKicker: $('resultKicker'),
     resultHeading: $('resultHeading'),
     newRecordBadge: $('newRecordBadge'),
+    resultTitleChip: $('resultTitleChip'),
     omikujiRank: $('omikujiRank'),
     omikujiMsg: $('omikujiMsg'),
     omikujiLucky: $('omikujiLucky'),
@@ -679,13 +978,83 @@ body{
     resBest: $('resBest'),
     shareToast: $('shareToast'),
   };
+  const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
 
-  // Load best score safely (local only, never transmitted)
-  let bestScore = 0;
+  // Local-only persistence (migrate legacy v2 best score into normal mode)
+  let bestByMode = { relaxed: 0, normal: 0, hot: 0 };
+  let currentModeId = 'normal';
+  let unlockedTitles = [];
+  let savedNick = '';
   try {
-    const saved = Number(localStorage.getItem(BEST_KEY));
-    if (Number.isFinite(saved) && saved > 0) bestScore = Math.floor(saved);
+    const legacy = Number(localStorage.getItem(BEST_KEY));
+    if (Number.isFinite(legacy) && legacy > 0) bestByMode.normal = Math.floor(legacy);
+    const rawModes = JSON.parse(localStorage.getItem(BEST_MODES_KEY) || '{}');
+    for (const k of ['relaxed', 'normal', 'hot']) {
+      const v = Number(rawModes && rawModes[k]);
+      if (Number.isFinite(v) && v > bestByMode[k]) bestByMode[k] = Math.floor(v);
+    }
+    const lm = localStorage.getItem(LAST_MODE_KEY);
+    if (lm && MODES[lm]) currentModeId = lm;
+    const rawTitles = JSON.parse(localStorage.getItem(TITLES_KEY) || '[]');
+    if (Array.isArray(rawTitles)) {
+      const valid = new Set(TITLE_DEFS.map(d => d.id));
+      unlockedTitles = Array.from(new Set(rawTitles.filter(id => valid.has(id))));
+    }
+    const nk = localStorage.getItem(NICK_KEY);
+    if (typeof nk === 'string') savedNick = nk.slice(0, 12);
   } catch (_) {}
+  ui.nickInput.value = savedNick;
+  const getModeCfg = () => MODES[currentModeId] || MODES.normal;
+  const getBestScore = () => bestByMode[currentModeId] || 0;
+  function syncModeButtons() {
+    for (const btn of modeButtons) {
+      const active = btn.dataset.mode === currentModeId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-checked', String(active));
+    }
+    ui.bestRelaxed.textContent = `BEST ${bestByMode.relaxed.toLocaleString()}`;
+    ui.bestNormal.textContent = `BEST ${bestByMode.normal.toLocaleString()}`;
+    ui.bestHot.textContent = `BEST ${bestByMode.hot.toLocaleString()}`;
+    const dexText = `称号 ${unlockedTitles.length}/${TITLE_DEFS.length}`;
+    ui.titleDexHint.textContent = `スマホ：左右ドラッグ ／ PC：マウス or ← → キー ｜ ${dexText}`;
+    ui.logTitleDex.textContent = `獲得済み称号：${unlockedTitles.length} / ${TITLE_DEFS.length}`;
+  }
+  for (const btn of modeButtons) {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.mode;
+      if (!MODES[id]) return;
+      currentModeId = id;
+      try { localStorage.setItem(LAST_MODE_KEY, id); } catch (_) {}
+      syncModeButtons();
+      if (mode === 'title') {
+        timeLeft = getModeCfg().duration;
+        life = getModeCfg().maxLife;
+      }
+      updateHud();
+    });
+  }
+  function sanitizeNick(raw) {
+    return String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim().slice(0, 12);
+  }
+  ui.nickInput.addEventListener('input', () => {
+    savedNick = sanitizeNick(ui.nickInput.value);
+    try { localStorage.setItem(NICK_KEY, savedNick); } catch (_) {}
+  });
+  function openChangelog() {
+    syncModeButtons();
+    ui.changelogOverlay.hidden = false;
+  }
+  function closeChangelog() {
+    ui.changelogOverlay.hidden = true;
+  }
+  ui.changelogBtn.addEventListener('click', () => {
+    if (ui.changelogOverlay.hidden) openChangelog();
+    else closeChangelog();
+  });
+  ui.closeLogBtn.addEventListener('click', closeChangelog);
+  ui.changelogOverlay.addEventListener('click', e => {
+    if (e.target === ui.changelogOverlay) closeChangelog();
+  });
 
   // Sound engine (procedural Web Audio, zero external files)
   const PENTATONIC = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
@@ -755,6 +1124,15 @@ body{
     },
     firework() {
       playTone(150 + Math.random() * 60, 0.2, 'sine', 0.025, 45);
+    },
+    powerup() {
+      [659.25, 880, 1318.51].forEach((f, i) => playTone(f, 0.2, 'sine', 0.075, null, i * 0.04));
+    },
+    block() {
+      [523.25, 1046.5].forEach((f, i) => playTone(f, 0.16, 'triangle', 0.085, 780, i * 0.03));
+    },
+    comboBurst() {
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.065, null, i * 0.035));
     },
   };
 
@@ -834,6 +1212,44 @@ body{
   let caughtCount = 0;
   let lastOmikuji = null;
   let isNewRecord = false;
+  let shieldCount = 0;
+  let magnetTimer = 0;
+  let slowTimer = 0;
+  let badgeTapCount = 0;
+  let badgeTapTimer = 0;
+  let crownUnlocked = false;
+  const brandBadgeEl = document.querySelector('.brand-badge');
+  if (brandBadgeEl) {
+    brandBadgeEl.style.cursor = 'pointer';
+    brandBadgeEl.title = '2027 丁未';
+    brandBadgeEl.addEventListener('click', () => {
+      const now = performance.now();
+      if (now - badgeTapTimer > 1600) badgeTapCount = 0;
+      badgeTapTimer = now;
+      badgeTapCount++;
+      if (badgeTapCount === 7) {
+        crownUnlocked = true;
+        badgeTapCount = 0;
+        ensureAudio();
+        sfx.rare();
+        for (let i = 0; i < 4; i++) {
+          launchFirework(W * (0.2 + i * 0.2), H * (0.18 + (i % 2) * 0.08), 1.3, true);
+        }
+        addText(W / 2, H * 0.22, '隠し要素発見！黄金王冠♪', '#fff3a1', 22);
+        ui.bottomStatus.textContent = '★ 隠し「黄金王冠」ON！見た目が豪華に♪';
+      }
+    });
+  }
+  let lastTitleName = '2027チャレンジャー';
+  let runStats = {
+    moneyCaught: 0,
+    sheepCaught: 0,
+    feverCount: 0,
+    damageTaken: 0,
+    shieldBlocked: 0,
+    magnetUsed: 0,
+    slowUsed: 0,
+  };
 
   const player = {
     x: 0,
@@ -895,6 +1311,12 @@ body{
   arena.addEventListener('pointercancel', endDrag);
 
   window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !ui.changelogOverlay.hidden) {
+      closeChangelog();
+      return;
+    }
+    const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
+    if (typing) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
       keys.left = true;
       player.usingPointer = false;
@@ -903,8 +1325,8 @@ body{
       keys.right = true;
       player.usingPointer = false;
       if (mode === 'playing') e.preventDefault();
-    } else if ((e.key === 'Enter' || e.key === ' ') && mode !== 'playing' &&
-               !(e.target instanceof Element && e.target.closest('button, a, input, textarea, select'))) {
+    } else if ((e.key === 'Enter' || e.key === ' ') && mode !== 'playing' && ui.changelogOverlay.hidden &&
+               !(e.target instanceof Element && e.target.closest('button, a'))) {
       e.preventDefault();
       startGame();
     }
@@ -943,13 +1365,20 @@ body{
 
   // UI update
   function updateHud() {
+    const cfg = getModeCfg();
     ui.score.textContent = score.toLocaleString();
     const t = Math.max(0, Math.ceil(timeLeft));
     ui.time.textContent = String(t);
     ui.time.classList.toggle('urgent', mode === 'playing' && t <= 10);
     ui.combo.textContent = combo > 0 ? `${combo}` : '0';
-    ui.life.textContent = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, MAX_LIFE - life));
-    ui.bestMini.textContent = `BEST ${bestScore.toLocaleString()}`;
+    ui.life.textContent = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, cfg.maxLife - life));
+    ui.bestMini.textContent = `${cfg.label} ${getBestScore().toLocaleString()}`;
+
+    ui.chipShield.hidden = !(mode === 'playing' && shieldCount > 0);
+    ui.chipMagnet.hidden = !(mode === 'playing' && magnetTimer > 0);
+    if (!ui.chipMagnet.hidden) ui.chipMagnet.textContent = `招${Math.ceil(magnetTimer)}s`;
+    ui.chipSlow.hidden = !(mode === 'playing' && slowTimer > 0);
+    if (!ui.chipSlow.hidden) ui.chipSlow.textContent = `遅${Math.ceil(slowTimer)}s`;
 
     const isFever = feverTimer > 0;
     ui.feverStrip.classList.toggle('active', isFever);
@@ -965,7 +1394,7 @@ body{
   // Omikuji generator (positive, crowd-pleasing 2027 Year of the Sheep fortunes)
   const OMIKUJI_TABLE = [
     {
-      min: 7000, rank: '超大吉',
+      min: 8500, rank: '超大吉',
       msgs: [
         '2027年の主役はあなた！初日の出のごとく運気が最高潮に輝きます。',
         '丁未の追い風を独り占め！やりたいことに思い切って挑戦する大チャンス。',
@@ -973,7 +1402,7 @@ body{
       lucky: '黄金の羊グッズ・温かいお茶',
     },
     {
-      min: 4500, rank: '大吉',
+      min: 5200, rank: '大吉',
       msgs: [
         '笑顔と良いご縁がふんわり広がる一年。小さな親切が大きな福に育ちます。',
         '努力がしっかり実を結ぶ年！焦らず自分のペースで進めば万事順調です。',
@@ -981,7 +1410,7 @@ body{
       lucky: '赤いお年玉袋・みかん',
     },
     {
-      min: 2800, rank: '中吉',
+      min: 3000, rank: '中吉',
       msgs: [
         'うれしい発見が次々と舞い込む予感。新しい趣味や場所に出かけてみよう。',
         '人とのつながりが幸運のカギ。ひと言「ありがとう」を大切にすると◎。',
@@ -1007,7 +1436,8 @@ body{
   ];
 
   function drawOmikuji(sc) {
-    const tier = OMIKUJI_TABLE.find(t => sc >= t.min) || OMIKUJI_TABLE[OMIKUJI_TABLE.length - 1];
+    const normSc = sc / (getModeCfg().scoreMul || 1);
+    const tier = OMIKUJI_TABLE.find(t => normSc >= t.min) || OMIKUJI_TABLE[OMIKUJI_TABLE.length - 1];
     const msg = tier.msgs[Math.floor(Math.random() * tier.msgs.length)];
     return { rank: tier.rank, msg, lucky: tier.lucky };
   }
@@ -1071,7 +1501,8 @@ body{
 
   // Item spawning
   function spawnItem() {
-    const progress = clamp(elapsed / GAME_DURATION, 0, 1);
+    const cfg = getModeCfg();
+    const progress = clamp(elapsed / cfg.duration, 0, 1);
     const isFever = feverTimer > 0;
     const pad = Math.max(30, W * 0.08);
     const x = pad + Math.random() * (W - pad * 2);
@@ -1080,22 +1511,26 @@ body{
     const r = Math.random();
 
     if (isFever) {
-      if (r < 0.14) type = 'sheep';
-      else if (r < 0.45) type = 'goldBag';
-      else if (r < 0.70) type = 'daruma';
+      if (r < 0.035 + cfg.sheepBonus * 0.5) type = 'sheep';
+      else if (r < 0.34 + cfg.goldBonus) type = 'goldBag';
+      else if (r < 0.66) type = 'daruma';
       else type = 'kagami';
     } else {
-      const badChance = 0.15 + progress * 0.12;
+      const badChance = cfg.badBase + progress * cfg.badGrow;
+      let cur = badChance;
       if (r < badChance) type = 'yaku';
-      else if (life < MAX_LIFE && r < badChance + 0.055) type = 'scroll';
-      else if (r < badChance + 0.09) type = 'sheep';
-      else if (r < badChance + 0.22) type = 'goldBag';
-      else if (r < badChance + 0.38) type = 'daruma';
-      else if (r < badChance + 0.57) type = 'kagami';
+      else if (life < cfg.maxLife && r < (cur += 0.055)) type = 'scroll';
+      else if (shieldCount === 0 && r < (cur += 0.048)) type = 'omamori';
+      else if (magnetTimer <= 0 && r < (cur += 0.042)) type = 'magnet';
+      else if (slowTimer <= 0 && r < (cur += 0.038)) type = 'maneki';
+      else if (r < (cur += 0.035 + cfg.sheepBonus)) type = 'sheep';
+      else if (r < (cur += 0.12 + cfg.goldBonus)) type = 'goldBag';
+      else if (r < (cur += 0.15)) type = 'daruma';
+      else if (r < (cur += 0.18)) type = 'kagami';
       else type = 'otoshidama';
     }
 
-    const baseSpeed = (145 + progress * 105) * (isFever ? 1.18 : 1) * (H / 520);
+    const baseSpeed = (145 + progress * 105) * cfg.speedMul * (isFever ? 1.18 : 1) * (H / 520);
     const specs = {
       otoshidama: { r: 22, speed: baseSpeed * 0.96, pts: 100, fever: 10 },
       kagami:     { r: 23, speed: baseSpeed * 0.88, pts: 150, fever: 12 },
@@ -1103,6 +1538,9 @@ body{
       goldBag:    { r: 23, speed: baseSpeed * 1.16, pts: 300, fever: 20 },
       sheep:      { r: 26, speed: baseSpeed * 1.24, pts: 500, fever: 100 },
       scroll:     { r: 22, speed: baseSpeed * 0.94, pts: 100, fever: 15 },
+      omamori:    { r: 22, speed: baseSpeed * 0.95, pts: 120, fever: 12 },
+      magnet:     { r: 22, speed: baseSpeed * 1.00, pts: 120, fever: 14 },
+      maneki:     { r: 23, speed: baseSpeed * 0.92, pts: 120, fever: 14 },
       yaku:       { r: 22, speed: baseSpeed * 1.06, pts: 0, fever: 0 },
     };
     const sp = specs[type];
@@ -1134,8 +1572,9 @@ body{
 
   function activateFever() {
     const already = feverTimer > 0;
-    feverTimer = FEVER_DURATION;
+    feverTimer = already ? Math.min(FEVER_DURATION, feverTimer + 3.0) : FEVER_DURATION;
     feverCharge = 0;
+    runStats.feverCount++;
     convertYakuToGold();
     sfx.fever();
     addText(W / 2, H * 0.34, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
@@ -1146,22 +1585,31 @@ body{
 
   // Lifecycle
   function startGame() {
+    closeChangelog();
+    const cfg = getModeCfg();
     ensureAudio();
     sfx.start();
     mode = 'playing';
     elapsed = 0;
-    timeLeft = GAME_DURATION;
+    timeLeft = cfg.duration;
     score = 0;
-    life = MAX_LIFE;
+    life = cfg.maxLife;
     combo = 0;
     maxCombo = 0;
     caughtCount = 0;
     feverCharge = 0;
     feverTimer = 0;
+    shieldCount = 0;
+    magnetTimer = 0;
+    slowTimer = 0;
     invulnTimer = 0;
     shakeTimer = 0;
     spawnTimer = 0.25;
     isNewRecord = false;
+    runStats = {
+      moneyCaught: 0, sheepCaught: 0, feverCount: 0,
+      damageTaken: 0, shieldBlocked: 0, magnetUsed: 0, slowUsed: 0,
+    };
     items = [];
     floatingTexts = [];
     player.x = W / 2;
@@ -1174,33 +1622,63 @@ body{
     ui.shareToast.textContent = '';
     ui.titleOverlay.hidden = true;
     ui.resultOverlay.hidden = true;
-    ui.bottomStatus.innerHTML = 'お年玉をキャッチ！<b>厄玉</b>だけよけよう！';
+    ui.bottomStatus.textContent = `【${cfg.label}】縁起物をキャッチ！厄玉だけよけよう！`;
     updateHud();
     launchFirework(W * 0.3, H * 0.25, 1.0, true);
     launchFirework(W * 0.7, H * 0.28, 1.0, true);
   }
 
+  function evaluateTitles(reason) {
+    const summary = {
+      score,
+      maxCombo,
+      modeId: currentModeId,
+      reason,
+      ...runStats,
+    };
+    const matched = TITLE_DEFS.filter(d => d.test(summary));
+    let added = false;
+    for (const m of matched) {
+      if (!unlockedTitles.includes(m.id)) {
+        unlockedTitles.push(m.id);
+        added = true;
+      }
+    }
+    if (added) {
+      try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
+    }
+    return matched[0] ? matched[0].name : '2027チャレンジャー';
+  }
+
   function finishGame(reason) {
     mode = 'result';
+    const cfg = getModeCfg();
     sfx.finish();
-    isNewRecord = score > bestScore && score > 0;
+    const prevBest = getBestScore();
+    isNewRecord = score > prevBest && score > 0;
     if (isNewRecord) {
-      bestScore = score;
-      try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+      bestByMode[currentModeId] = score;
+      try {
+        localStorage.setItem(BEST_MODES_KEY, JSON.stringify(bestByMode));
+        if (currentModeId === 'normal') localStorage.setItem(BEST_KEY, String(score));
+      } catch (_) {}
     }
+    lastTitleName = evaluateTitles(reason);
     lastOmikuji = drawOmikuji(score);
-    ui.resultKicker.textContent = reason === 'time' ? '2027 新春結果 • タイムアップ！' : '2027 新春結果 • 厄に当たった！';
+    ui.resultKicker.textContent = `2027 新春結果 • ${cfg.label} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
     ui.resultHeading.textContent = score >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
     ui.newRecordBadge.hidden = !isNewRecord;
+    ui.resultTitleChip.textContent = `称号：${lastTitleName}（${unlockedTitles.length}/${TITLE_DEFS.length}）`;
     ui.omikujiRank.textContent = lastOmikuji.rank;
     ui.omikujiMsg.textContent = lastOmikuji.msg;
     ui.omikujiLucky.textContent = `ラッキーアイテム：${lastOmikuji.lucky}`;
     ui.resScore.textContent = score.toLocaleString();
     ui.resCombo.textContent = String(maxCombo);
-    ui.resBest.textContent = bestScore.toLocaleString();
+    ui.resBest.textContent = getBestScore().toLocaleString();
     ui.shareToast.textContent = '';
     ui.resultOverlay.hidden = false;
     ui.bottomStatus.innerHTML = '結果をシェアしてみんなと<b>2027年の運勢</b>を比べよう！';
+    syncModeButtons();
     updateHud();
     launchFirework(W * 0.25, H * 0.22, 1.35, true);
     launchFirework(W * 0.5, H * 0.18, 1.45, true);
@@ -1211,19 +1689,28 @@ body{
     mode = 'title';
     items = [];
     feverTimer = 0;
+    shieldCount = 0;
+    magnetTimer = 0;
+    slowTimer = 0;
+    timeLeft = getModeCfg().duration;
+    life = getModeCfg().maxLife;
     ui.resultOverlay.hidden = true;
     ui.titleOverlay.hidden = false;
     ui.bottomStatus.innerHTML = 'ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！';
+    syncModeButtons();
     updateHud();
   }
 
   function copyShareText() {
+    const cfg = getModeCfg();
     const url = location.href.split('#')[0];
     const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
-    const text = `【あけおめ！2027 初日の出キャッチャー】\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n2027年の運勢：${rank}！\nあなたは何点いく？👇\n${url}`;
+    const nick = sanitizeNick(ui.nickInput.value);
+    const head = nick ? `【${nick}の2027新春結果】` : '【あけおめ！2027 初日の出キャッチャー】';
+    const text = `${head}\nモード：${cfg.label}（${GAME_VERSION}）\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n称号：${lastTitleName}\nおみくじ：${rank}！\nみんなも挑戦しよう👇\n${url}`;
 
     const done = () => {
-      ui.shareToast.textContent = 'コピーしました！LINEやSNSに貼り付けてシェア♪';
+      ui.shareToast.textContent = 'コピー完了！LINEにそのまま貼り付けてね♪';
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -1253,6 +1740,105 @@ body{
   ui.retryBtn.addEventListener('click', startGame);
   ui.homeBtn.addEventListener('click', backToTitle);
   ui.shareBtn.addEventListener('click', copyShareText);
+  ui.saveImgBtn.addEventListener('click', saveResultImage);
+
+  function saveResultImage() {
+    try {
+      const cfg = getModeCfg();
+      const nick = sanitizeNick(ui.nickInput.value) || 'ななし';
+      const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
+      const msg = lastOmikuji ? lastOmikuji.msg : '';
+      const lucky = lastOmikuji ? lastOmikuji.lucky : '';
+      const cw = 720, ch = 960;
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      const g = c.getContext('2d');
+
+      const bg = g.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, '#181038'); bg.addColorStop(0.42, '#5a1e52');
+      bg.addColorStop(0.68, '#d9534f'); bg.addColorStop(1, '#261036');
+      g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
+
+      const sun = g.createRadialGradient(cw / 2, 410, 40, cw / 2, 410, 290);
+      sun.addColorStop(0, 'rgba(255,244,175,0.95)');
+      sun.addColorStop(0.45, 'rgba(255,165,70,0.52)');
+      sun.addColorStop(1, 'rgba(255,120,60,0)');
+      g.fillStyle = sun; g.beginPath(); g.arc(cw / 2, 410, 290, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffcb5c'; g.beginPath(); g.arc(cw / 2, 410, 120, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#201644';
+      g.beginPath(); g.moveTo(0, 560); g.quadraticCurveTo(220, 480, 315, 360);
+      g.lineTo(405, 360); g.quadraticCurveTo(500, 480, cw, 560);
+      g.lineTo(cw, ch); g.lineTo(0, ch); g.closePath(); g.fill();
+      g.fillStyle = '#fffcf5';
+      g.beginPath(); g.moveTo(315, 360); g.lineTo(405, 360);
+      g.lineTo(445, 422); g.lineTo(395, 408); g.lineTo(360, 430); g.lineTo(325, 408); g.lineTo(275, 422);
+      g.closePath(); g.fill();
+
+      for (const [fx, fy, col] of [[104, 178, '#ffd76b'], [612, 186, '#ff99c8'], [156, 232, '#72efdd'], [628, 108, '#ffe66d']]) {
+        for (let i = 0; i < 14; i++) {
+          const a = (Math.PI * 2 * i) / 14;
+          g.fillStyle = col; g.beginPath();
+          g.arc(fx + Math.cos(a) * 28, fy + Math.sin(a) * 28, 3.0, 0, Math.PI * 2); g.fill();
+        }
+      }
+
+      g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, ch - 48);
+      g.lineWidth = 2; g.strokeRect(38, 38, cw - 76, ch - 76);
+
+      g.textAlign = 'center';
+      g.fillStyle = '#ffe39a'; g.font = '700 22px sans-serif';
+      g.fillText(`2027 • 令和9年 • 丁未（ひのとひつじ） • ${GAME_VERSION}`, cw / 2, 92);
+      g.fillStyle = '#ffffff'; g.font = '900 42px sans-serif';
+      g.fillText('あけおめ！', cw / 2, 146);
+      g.fillStyle = '#ffd76b'; g.font = '900 34px sans-serif';
+      g.fillText('初日の出キャッチャー', cw / 2, 192);
+
+      g.fillStyle = 'rgba(20,11,38,0.88)'; g.strokeStyle = 'rgba(255,215,107,0.75)'; g.lineWidth = 3;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(68, 250, cw - 136, 590, 26); else g.rect(68, 250, cw - 136, 590);
+      g.fill(); g.stroke();
+
+      g.fillStyle = '#f6dfaa'; g.font = '800 24px sans-serif';
+      g.fillText(`${nick} ／ ${cfg.label}モード`, cw / 2, 304);
+      g.fillStyle = '#ffd76b'; g.font = '900 26px sans-serif';
+      g.fillText(`称号：${lastTitleName}`, cw / 2, 348);
+
+      g.fillStyle = '#fff9ec'; g.strokeStyle = '#c92a3e'; g.lineWidth = 5;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(118, 382, cw - 236, 206, 20); else g.rect(118, 382, cw - 236, 206);
+      g.fill(); g.stroke();
+      g.fillStyle = '#b91c34'; g.font = '900 68px sans-serif';
+      g.fillText(rank, cw / 2, 466);
+      g.fillStyle = '#3c202a'; g.font = '700 20px sans-serif';
+      const splitAt = msg.indexOf('！') >= 10 ? msg.indexOf('！') + 1 : msg.indexOf('。') >= 10 ? msg.indexOf('。') + 1 : Math.ceil(msg.length / 2);
+      g.fillText(msg.slice(0, splitAt), cw / 2, 514);
+      if (msg.length > splitAt) g.fillText(msg.slice(splitAt), cw / 2, 542);
+      g.fillStyle = '#7c3a2d'; g.font = '700 18px sans-serif';
+      g.fillText(`ラッキー：${lucky}`, cw / 2, 574);
+
+      [['SCORE', score.toLocaleString()], ['MAX COMBO', String(maxCombo)], ['BEST', getBestScore().toLocaleString()]].forEach(([k, v], i) => {
+        const cx = 185 + i * 175;
+        g.fillStyle = '#cfbfea'; g.font = '700 17px sans-serif'; g.fillText(k, cx, 650);
+        g.fillStyle = '#ffd76b'; g.font = '900 38px sans-serif'; g.fillText(v, cx, 698);
+      });
+
+      g.fillStyle = '#e8d8ff'; g.font = '700 20px sans-serif';
+      g.fillText(`キャッチ ${caughtCount}個 ｜ 獲得称号 ${unlockedTitles.length}/${TITLE_DEFS.length}`, cw / 2, 756);
+      g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
+      g.fillText('2027年も最高の一年にしよう！', cw / 2, 804);
+      g.fillStyle = 'rgba(255,244,214,0.88)'; g.font = '700 18px sans-serif';
+      g.fillText('あけおめ！2027 初日の出キャッチャー', cw / 2, 900);
+
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `akeome-2027-${currentModeId}-${score}.png`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      ui.shareToast.textContent = 'リザルト画像を保存しました！LINEで送ろう♪';
+    } catch (_) {
+      ui.shareToast.textContent = '画像保存に失敗しました。コピー機能をお試しください。';
+    }
+  }
 
   // Update simulation
   function update(dt) {
@@ -1323,11 +1909,13 @@ body{
     elapsed += dt;
     timeLeft -= dt;
     if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
+    if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
+    if (slowTimer > 0) slowTimer = Math.max(0, slowTimer - dt);
 
     if (feverTimer > 0) {
       feverTimer = Math.max(0, feverTimer - dt);
       if (feverTimer === 0) {
-        ui.bottomStatus.innerHTML = 'お年玉をキャッチ！<b>厄玉</b>だけよけよう！';
+        ui.bottomStatus.textContent = `【${getModeCfg().label}】縁起物をキャッチ！厄玉だけよけよう！`;
       }
     }
 
@@ -1352,12 +1940,13 @@ body{
     // Spawn items
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
-      const progress = clamp(elapsed / GAME_DURATION, 0, 1);
+      const cfg = getModeCfg();
+      const progress = clamp(elapsed / cfg.duration, 0, 1);
       spawnItem();
       if (feverTimer > 0 && Math.random() < 0.35) spawnItem();
       spawnTimer = feverTimer > 0
         ? 0.26 + Math.random() * 0.16
-        : Math.max(0.32, 0.68 - progress * 0.28) + Math.random() * 0.16;
+        : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + Math.random() * 0.16;
     }
 
     // Tray catch zone (generous & forgiving so everyone has fun)
@@ -1368,13 +1957,21 @@ body{
 
     for (let i = items.length - 1; i >= 0; i--) {
       const it = items[i];
-      it.y += it.vy * dt;
+      const slowFactor = slowTimer > 0 ? (it.type === 'yaku' ? 0.48 : 0.56) : 1;
+      it.y += it.vy * slowFactor * dt;
       it.x += Math.sin(bgClock * 2.6 + it.swayPhase) * it.swayAmp * dt + it.vx * dt * 0.2;
       it.x = clamp(it.x, 22, W - 22);
       it.rot = Math.sin(bgClock * 3 + it.swayPhase) * 0.16;
 
-      // Slight friendly magnet for good items close to the tray
-      if (it.type !== 'yaku' && Math.abs(it.y - trayY) < 70 && Math.abs(it.x - trayX) < 82) {
+      // Magnet buff or slight friendly tray assist for good items
+      if (it.type !== 'yaku' && magnetTimer > 0 && it.y > 0 && it.y < groundY + 10) {
+        const mx = trayX - it.x;
+        const my = trayY - it.y;
+        const dist = Math.hypot(mx, my) || 1;
+        const pull = 390 * dt;
+        it.x += (mx / dist) * Math.min(Math.abs(mx), pull);
+        it.y += (my / dist) * Math.min(Math.abs(my), pull * 0.6);
+      } else if (it.type !== 'yaku' && Math.abs(it.y - trayY) < 70 && Math.abs(it.x - trayX) < 82) {
         it.x += (trayX - it.x) * Math.min(1, dt * 3.8);
       }
 
@@ -1384,22 +1981,55 @@ body{
       const hitBad = it.type === 'yaku' && dx < catchHalfW * 0.66 + it.r * 0.32 && dy < catchHalfH * 0.68 + it.r * 0.32;
 
       if (hitGood) {
+        const cfg = getModeCfg();
         caughtCount++;
         player.bounce = 1;
         player.happyTimer = 0.55;
         combo++;
         if (combo > maxCombo) maxCombo = combo;
+        if (it.type === 'otoshidama' || it.type === 'goldBag') runStats.moneyCaught++;
         const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
         const feverMult = feverTimer > 0 ? 2 : 1;
-        const earned = Math.round((it.pts * comboMult * feverMult) / 10) * 10;
+        const earned = Math.round((it.pts * comboMult * feverMult * cfg.scoreMul) / 10) * 10;
         score += earned;
 
-        if (it.type === 'scroll' && life < MAX_LIFE) {
+        if (combo === 10 || combo === 20 || combo === 30 || combo === 40 || (combo > 40 && combo % 10 === 0)) {
+          sfx.comboBurst();
+          launchFirework(W * 0.22, H * 0.24, 1.15, true);
+          launchFirework(W * 0.78, H * 0.22, 1.15, true);
+          addText(W / 2, H * 0.28, `${combo} COMBO!!`, '#fff3a1', 26);
+        }
+
+        if (it.type === 'scroll' && life < cfg.maxLife) {
           life++;
           sfx.heal();
           spawnBurst(it.x, it.y, '#9ef5c0', 18, 160);
           addText(it.x, it.y - 16, '厄払い ♥+1', '#9ef5c0', 22);
+        } else if (it.type === 'omamori') {
+          sfx.powerup();
+          if (shieldCount === 0) {
+            shieldCount = 1;
+            spawnBurst(it.x, it.y, '#7bd8ff', 20, 165);
+            addText(it.x, it.y - 16, 'お守りバリア！', '#b7ecff', 22);
+          } else {
+            score += 200;
+            spawnBurst(it.x, it.y, '#7bd8ff', 14, 140);
+            addText(it.x, it.y - 14, '守護 +200', '#b7ecff', 20);
+          }
+        } else if (it.type === 'magnet') {
+          sfx.powerup();
+          magnetTimer = MAGNET_DURATION;
+          runStats.magnetUsed++;
+          spawnBurst(it.x, it.y, '#d89eff', 20, 170);
+          addText(it.x, it.y - 16, '招福マグネット！', '#f0cfff', 22);
+        } else if (it.type === 'maneki') {
+          sfx.powerup();
+          slowTimer = SLOW_DURATION;
+          runStats.slowUsed++;
+          spawnBurst(it.x, it.y, '#ffe082', 20, 170);
+          addText(it.x, it.y - 16, '招き猫スロー！', '#fff3a1', 22);
         } else if (it.type === 'sheep') {
+          runStats.sheepCaught++;
           sfx.rare();
           spawnBurst(it.x, it.y, '#ffe066', 28, 210);
           addText(it.x, it.y - 18, `黄金未 +${earned}!`, '#fff3a1', 26);
@@ -1413,7 +2043,7 @@ body{
             launchFirework(it.x, Math.max(H * 0.18, it.y - 120), 0.75, true);
           }
           if (feverTimer <= 0) {
-            feverCharge = Math.min(FEVER_GOAL, feverCharge + it.fever);
+            feverCharge = Math.min(FEVER_GOAL, feverCharge + it.fever * cfg.feverGainMul);
             if (feverCharge >= FEVER_GOAL) activateFever();
           }
         }
@@ -1422,7 +2052,16 @@ body{
       }
 
       if (hitBad) {
-        if (invulnTimer <= 0) {
+        if (shieldCount > 0) {
+          shieldCount = 0;
+          runStats.shieldBlocked++;
+          invulnTimer = 0.65;
+          sfx.block();
+          spawnBurst(it.x, it.y, '#7bd8ff', 22, 185);
+          addText(it.x, it.y - 16, 'バリア防御！', '#b7ecff', 23);
+          items.splice(i, 1);
+        } else if (invulnTimer <= 0) {
+          runStats.damageTaken++;
           life--;
           combo = 0;
           invulnTimer = 1.25;
@@ -1470,7 +2109,7 @@ body{
 
   function drawSkyAndScenery() {
     // Dawn progress: 0 = midnight New Year, 1 = glorious Hatsuhinode sunrise
-    const rawProg = mode === 'playing' ? clamp(elapsed / GAME_DURATION, 0, 1) : mode === 'result' ? 0.92 : 0.35 + Math.sin(bgClock * 0.25) * 0.12;
+    const rawProg = mode === 'playing' ? clamp(elapsed / getModeCfg().duration, 0, 1) : mode === 'result' ? 0.92 : 0.35 + Math.sin(bgClock * 0.25) * 0.12;
     const isFever = mode === 'playing' && feverTimer > 0;
 
     // Sky gradient colors
@@ -1816,6 +2455,19 @@ body{
     ctx.arc(13, -37, 5, Math.PI * 1.1, Math.PI * 2.4);
     ctx.stroke();
 
+    // Secret Golden Crown (unlocked by tapping the top-left 未 badge 7 times)
+    if (crownUnlocked) {
+      ctx.fillStyle = '#ffd76b';
+      ctx.strokeStyle = '#b46a10';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(-10, -42); ctx.lineTo(-12, -54); ctx.lineTo(-4, -47);
+      ctx.lineTo(0, -57); ctx.lineTo(4, -47); ctx.lineTo(12, -54); ctx.lineTo(10, -42);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e63946';
+      ctx.beginPath(); ctx.arc(0, -46, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+
     // Rosy cheeks
     ctx.fillStyle = 'rgba(255,120,130,0.5)';
     ctx.beginPath();
@@ -1890,6 +2542,28 @@ body{
     ctx.fillStyle = '#ffd76b';
     roundRect(-39, -50, 78, 3, 2);
     ctx.fill();
+
+    // Magnet pull ring aura
+    if (mode === 'playing' && magnetTimer > 0) {
+      const pulse = 54 + Math.sin(bgClock * 9) * 6;
+      ctx.strokeStyle = 'rgba(216,158,255,0.68)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath(); ctx.arc(0, -44, pulse, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Omamori shield bubble
+    if (mode === 'playing' && shieldCount > 0) {
+      const sGrad = ctx.createRadialGradient(0, -24, 18, 0, -24, 58);
+      sGrad.addColorStop(0, 'rgba(123,216,255,0.06)');
+      sGrad.addColorStop(0.85, 'rgba(123,216,255,0.22)');
+      sGrad.addColorStop(1, 'rgba(255,230,130,0.48)');
+      ctx.fillStyle = sGrad;
+      ctx.strokeStyle = '#9be4ff';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(0, -24, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
 
     ctx.restore();
   }
@@ -2013,6 +2687,64 @@ body{
       ctx.font = '900 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('福', 0, 5);
+    } else if (it.type === 'omamori') {
+      // Protective blue-gold Omamori charm
+      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 31);
+      glow.addColorStop(0, 'rgba(123,216,255,0.82)');
+      glow.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, 31, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2563eb';
+      ctx.strokeStyle = '#ffd76b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-10, -19); ctx.lineTo(10, -19); ctx.lineTo(15, -6);
+      ctx.lineTo(13, 19); ctx.lineTo(-13, 19); ctx.lineTo(-15, -6);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#ffd76b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, -19, 5, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = '#fff6cf';
+      ctx.font = '900 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('守', 0, 7);
+    } else if (it.type === 'magnet') {
+      // Purple-gold lucky magnet orb
+      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 32);
+      glow.addColorStop(0, 'rgba(216,158,255,0.82)');
+      glow.addColorStop(1, 'rgba(168,85,247,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#d946ef';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI, true); ctx.stroke();
+      ctx.fillStyle = '#d946ef';
+      ctx.fillRect(-15.5, 0, 7, 13);
+      ctx.fillRect(8.5, 0, 7, 13);
+      ctx.fillStyle = '#ffe082';
+      ctx.fillRect(-15.5, 10, 7, 5);
+      ctx.fillRect(8.5, 10, 7, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 9px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('招', 0, 4);
+    } else if (it.type === 'maneki') {
+      // Maneki-neko slow charm
+      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 32);
+      glow.addColorStop(0, 'rgba(255,224,130,0.82)');
+      glow.addColorStop(1, 'rgba(255,193,7,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff9ec'; ctx.strokeStyle = '#e5a52a'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.ellipse(0, 2, 16, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-14, -20); ctx.lineTo(-3, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, -8); ctx.lineTo(14, -20); ctx.lineTo(3, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e63946'; ctx.fillRect(-11, 10, 22, 4);
+      ctx.fillStyle = '#ffd76b'; ctx.beginPath(); ctx.arc(0, 12, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2d1a24';
+      ctx.beginPath(); ctx.arc(-5, -1, 1.8, 0, Math.PI * 2); ctx.arc(5, -1, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '900 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#b91c34';
+      ctx.fillText('遅', 0, 7);
     } else if (it.type === 'yaku') {
       // Dark spiky misfortune orb
       const aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 29);
@@ -2073,6 +2805,20 @@ body{
     // Falling items
     for (const it of items) drawItem(it);
 
+    // Magnet shimmer rays while active
+    if (mode === 'playing' && magnetTimer > 0) {
+      const trayY = groundY - 46;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(225,175,255,0.38)';
+      ctx.lineWidth = 2;
+      for (const it of items) {
+        if (it.type !== 'yaku' && it.y > 0 && it.y < groundY) {
+          ctx.beginPath(); ctx.moveTo(player.x, trayY); ctx.lineTo(it.x, it.y); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
     // Player sheep
     drawPlayer();
 
@@ -2107,6 +2853,12 @@ body{
       ctx.strokeStyle = `rgba(255,222,115,${0.35 + Math.sin(bgClock * 12) * 0.2})`;
       ctx.lineWidth = 8;
       ctx.strokeRect(4, 4, W - 8, H - 8);
+    } else if (mode === 'playing' && slowTimer > 0) {
+      ctx.fillStyle = 'rgba(130,195,255,0.10)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = `rgba(170,220,255,${0.32 + Math.sin(bgClock * 7) * 0.14})`;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, W - 6, H - 6);
     }
 
     ctx.restore();
@@ -2128,6 +2880,9 @@ body{
 
   new ResizeObserver(resize).observe(arena);
   resize();
+  timeLeft = getModeCfg().duration;
+  life = getModeCfg().maxLife;
+  syncModeButtons();
   updateHud();
   launchFirework(W * 0.28, H * 0.26, 1.05, true);
   launchFirework(W * 0.72, H * 0.24, 1.0, true);
