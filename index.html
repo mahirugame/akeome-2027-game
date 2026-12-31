@@ -1300,7 +1300,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.4</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.4.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1342,7 +1342,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.4</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.4.1</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
@@ -1458,7 +1458,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.4</div>
+        <div class="card-kicker">COLLECTION DEX • v1.4.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績 0/18</button>
@@ -1521,9 +1521,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.4</div>
+        <div class="card-kicker">UPDATE LOG • v1.4.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.4.1（軽量化＆安定化パッチ）</strong>
+            非表示・ページ離脱時の不要なlocalStorage同期書き込み（ニックネーム・抱負未変更時）をゼロ化し、絵文字等のサロゲートペア切り詰め保護を追加。さらに毎フレームのきせかえ解決・配列確保をキャッシュ/定数化してパーティクル同色再指定とプレビュー背景グラデ再生成を抑制し、タイマー演出クラス残留とボタンDOM冗長書換を解消。
+          </li>
           <li class="log-item">
             <strong>v1.4（第4弾・羊のきせかえ図鑑＆書き初め抱負）</strong>
             羊のきせかえ（毛色6種・帽子7種＝計13種）を図鑑第3タブに追加！リアルタイムプレビュー付きで、累計プレイ/キャッチ/実績/おみくじ発見数に応じて自動解放され、本編とリザルトPNGに反映されます。あわせて「今年のひとこと抱負」書き初め印字、三が日セット成立ボーナス（+300）、プレイスタイル1行バッジ、こたつ小休憩メモを追加。さらにR26-R34（非表示時トースト退避、超レア羊神大吉の引き直し誤タップ防止、大凶引き直し厄落とし保証＆0時またぎ更新、共有文に吉方角/カラー追加＆長押しコピー救済、カウントダウン鐘D4化＆優先枠強化＆数字バウンス、高負荷時パーティクル軽量化、PNG四隅十字星、次目標ヒントの達成率順ソート）を反映。
@@ -1600,7 +1604,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const WARDROBE_KEY = 'akeome2027_wardrobe_v14';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.4';
+  const GAME_VERSION = 'v1.4.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1829,20 +1833,33 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function getOverallBestScore() {
     return Math.max(bestByMode.relaxed || 0, bestByMode.normal || 0, bestByMode.hot || 0);
   }
+  const SHEEP_PUFFS = [
+    [-18, -14, 15], [0, -24, 19], [18, -14, 15],
+    [-11, -3, 14], [11, -3, 14], [0, -11, 18],
+  ];
+  let resolvedSkinCache = SKIN_DEFS[0];
+  let resolvedHatCache = HAT_DEFS[0];
+  let unlockedWardrobeCountCache = 3;
+  let foundOmikujiCountCache = 0;
+  let cachedPreviewSunGrad = null;
+  let lastPersistedMotto = '';
+  let lastPersistedNick = '';
+  let mottoDirty = false;
+  let nickDirty = false;
   function sanitizeMotto(raw) {
-    return String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim().slice(0, 14);
+    return Array.from(String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim()).slice(0, 14).join('');
   }
-  function getActiveSkinDef() {
-    const found = SKIN_DEFS.find(s => s.id === wardrobe.skin);
-    return found && found.unlocked() ? found : SKIN_DEFS[0];
+  function syncWardrobeCache() {
+    foundOmikujiCountCache = OMIKUJI_TABLE.filter(t => (omikujiDex.counts[t.id] || 0) > 0).length;
+    const sf = SKIN_DEFS.find(s => s.id === wardrobe.skin);
+    resolvedSkinCache = sf && sf.unlocked() ? sf : SKIN_DEFS[0];
+    const hf = HAT_DEFS.find(h => h.id === wardrobe.hat);
+    resolvedHatCache = hf && hf.unlocked() ? hf : HAT_DEFS[0];
+    unlockedWardrobeCountCache = SKIN_DEFS.filter(s => s.unlocked()).length + HAT_DEFS.filter(h => h.unlocked()).length;
   }
-  function getActiveHatDef() {
-    const found = HAT_DEFS.find(h => h.id === wardrobe.hat);
-    return found && found.unlocked() ? found : HAT_DEFS[0];
-  }
-  function getUnlockedWardrobeCount() {
-    return SKIN_DEFS.filter(s => s.unlocked()).length + HAT_DEFS.filter(h => h.unlocked()).length;
-  }
+  function getActiveSkinDef() { return resolvedSkinCache; }
+  function getActiveHatDef() { return resolvedHatCache; }
+  function getUnlockedWardrobeCount() { return unlockedWardrobeCountCache; }
   function saveWardrobe() {
     try { localStorage.setItem(WARDROBE_KEY, JSON.stringify(wardrobe)); } catch (_) {}
   }
@@ -1973,15 +1990,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
       if (typeof rawW.motto === 'string') wardrobe.motto = sanitizeMotto(rawW.motto);
     }
   } catch (_) {}
-  if (!getActiveSkinDef()) wardrobe.skin = 'white';
-  if (!getActiveHatDef()) wardrobe.hat = 'none';
+  syncWardrobeCache();
+  lastPersistedMotto = wardrobe.motto;
+  lastPersistedNick = savedNick;
   if (ui.mottoInput) ui.mottoInput.value = wardrobe.motto;
   function saveOmikujiDex() {
     try { localStorage.setItem(OMIKUJI_KEY, JSON.stringify(omikujiDex)); } catch (_) {}
   }
-  function getFoundOmikujiCount() {
-    return OMIKUJI_TABLE.filter(t => (omikujiDex.counts[t.id] || 0) > 0).length;
-  }
+  function getFoundOmikujiCount() { return foundOmikujiCountCache; }
   function canRedrawToday() {
     return omikujiDex.redrawDate !== getTodayStampKey();
   }
@@ -2003,23 +2019,27 @@ html.lite-mode .achieve-toast{box-shadow:none}
   }
   ui.nickInput.value = savedNick;
   let mottoSaveTimer = 0;
-  function persistMotto() {
+  function persistMotto(force = false) {
     clearTimeout(mottoSaveTimer);
     mottoSaveTimer = 0;
-    if (!ui.mottoInput) return;
+    if (!ui.mottoInput || (!force && !mottoDirty)) return;
+    mottoDirty = false;
     const next = sanitizeMotto(ui.mottoInput.value);
     if (next !== ui.mottoInput.value) ui.mottoInput.value = next;
+    if (next === lastPersistedMotto && next === wardrobe.motto) return;
     wardrobe.motto = next;
+    lastPersistedMotto = next;
     saveWardrobe();
     if (activeDexTab === 'wardrobe' && ui.trophyOverlay && !ui.trophyOverlay.hidden) renderWardrobePreview();
   }
   if (ui.mottoInput) {
     ui.mottoInput.addEventListener('input', () => {
+      mottoDirty = true;
       clearTimeout(mottoSaveTimer);
-      mottoSaveTimer = setTimeout(persistMotto, 350);
+      mottoSaveTimer = setTimeout(() => persistMotto(false), 350);
     });
-    ui.mottoInput.addEventListener('change', persistMotto);
-    ui.mottoInput.addEventListener('blur', persistMotto);
+    ui.mottoInput.addEventListener('change', () => persistMotto(false));
+    ui.mottoInput.addEventListener('blur', () => persistMotto(false));
   }
   const getModeCfg = () => MODES[currentModeId] || MODES.normal;
   const getBestScore = () => bestByMode[currentModeId] || 0;
@@ -2047,20 +2067,21 @@ html.lite-mode .achieve-toast{box-shadow:none}
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-checked', String(active));
     }
-    ui.bestRelaxed.textContent = `BEST ${bestByMode.relaxed.toLocaleString()}`;
-    ui.bestNormal.textContent = `BEST ${bestByMode.normal.toLocaleString()}`;
-    ui.bestHot.textContent = `BEST ${bestByMode.hot.toLocaleString()}`;
+    const setTxt = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
+    setTxt(ui.bestRelaxed, `BEST ${bestByMode.relaxed.toLocaleString()}`);
+    setTxt(ui.bestNormal, `BEST ${bestByMode.normal.toLocaleString()}`);
+    setTxt(ui.bestHot, `BEST ${bestByMode.hot.toLocaleString()}`);
     const dexText = `${unlockedTitles.length}/${TITLE_DEFS.length}`;
-    const omText = `${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`;
-    if (ui.openTrophyBtn) ui.openTrophyBtn.textContent = `🏆 実績 ${dexText}`;
-    if (ui.openOmikujiBtn) ui.openOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
-    if (ui.openWardrobeBtn) ui.openWardrobeBtn.textContent = `🐑 装い ${getUnlockedWardrobeCount()}/${SKIN_DEFS.length + HAT_DEFS.length}`;
-    if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.textContent = `図鑑 ${omText}`;
-    if (ui.tabTrophyBtn) ui.tabTrophyBtn.textContent = `🏆 実績 ${dexText}`;
-    if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.textContent = `⛩ おみくじ ${omText}`;
-    if (ui.tabWardrobeBtn) ui.tabWardrobeBtn.textContent = `🐑 きせかえ`;
-    ui.titleDexHint.textContent = 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー';
-    ui.logTitleDex.textContent = `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`;
+    const omText = `${foundOmikujiCountCache}/${OMIKUJI_TABLE.length}`;
+    setTxt(ui.openTrophyBtn, `🏆 実績 ${dexText}`);
+    setTxt(ui.openOmikujiBtn, `⛩ おみくじ ${omText}`);
+    setTxt(ui.openWardrobeBtn, `🐑 装い ${unlockedWardrobeCountCache}/${SKIN_DEFS.length + HAT_DEFS.length}`);
+    setTxt(ui.resOpenOmikujiBtn, `図鑑 ${omText}`);
+    setTxt(ui.tabTrophyBtn, `🏆 実績 ${dexText}`);
+    setTxt(ui.tabOmikujiBtn, `⛩ おみくじ ${omText}`);
+    setTxt(ui.tabWardrobeBtn, '🐑 きせかえ');
+    setTxt(ui.titleDexHint, 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー');
+    setTxt(ui.logTitleDex, `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`);
   }
 
   // Achievement toast queue (non-blocking, zero backdrop-filter)
@@ -2176,11 +2197,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const hat = getActiveHatDef();
     const hatId = crownUnlocked && hat.id === 'none' ? 'crown' : hat.id;
     pc.clearRect(0, 0, cv.width, cv.height);
-    const sunG = pc.createRadialGradient(80, 96, 8, 80, 96, 56);
-    sunG.addColorStop(0, 'rgba(255,244,175,0.92)');
-    sunG.addColorStop(0.55, 'rgba(255,170,70,0.45)');
-    sunG.addColorStop(1, 'rgba(255,120,60,0)');
-    pc.fillStyle = sunG;
+    if (!cachedPreviewSunGrad) {
+      cachedPreviewSunGrad = pc.createRadialGradient(80, 96, 8, 80, 96, 56);
+      cachedPreviewSunGrad.addColorStop(0, 'rgba(255,244,175,0.92)');
+      cachedPreviewSunGrad.addColorStop(0.55, 'rgba(255,170,70,0.45)');
+      cachedPreviewSunGrad.addColorStop(1, 'rgba(255,120,60,0)');
+    }
+    pc.fillStyle = cachedPreviewSunGrad;
     pc.beginPath(); pc.arc(80, 96, 56, 0, Math.PI * 2); pc.fill();
 
     pc.save();
@@ -2304,7 +2327,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
           btn.appendChild(sw); btn.appendChild(meta);
           if (unl) {
             btn.addEventListener('click', () => {
+              if (wardrobe.skin === s.id) return;
               wardrobe.skin = s.id;
+              syncWardrobeCache();
               saveWardrobe();
               ensureAudio();
               sfx.catch(4);
@@ -2340,7 +2365,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
           btn.appendChild(sw); btn.appendChild(meta);
           if (unl) {
             btn.addEventListener('click', () => {
+              if (wardrobe.hat === h.id) return;
               wardrobe.hat = h.id;
+              syncWardrobeCache();
               saveWardrobe();
               ensureAudio();
               sfx.catch(5);
@@ -2494,6 +2521,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     const def = TITLE_DEFS.find(d => d.id === id);
     if (!def) return false;
     unlockedTitles.push(id);
+    syncWardrobeCache();
     try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
     queueToast(`${def.icon} 実績解除！ ${def.name}`);
     sfx.achievement();
@@ -2514,22 +2542,28 @@ html.lite-mode .achieve-toast{box-shadow:none}
     });
   }
   function sanitizeNick(raw) {
-    return String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim().slice(0, 12);
+    return Array.from(String(raw || '').replace(/[\r\n\t\x00-\x1f\x7f]/g, '').trim()).slice(0, 12).join('');
   }
   ui.nickInput.addEventListener('input', () => {
     savedNick = sanitizeNick(ui.nickInput.value);
+    nickDirty = true;
     clearTimeout(nickSaveTimer);
-    nickSaveTimer = setTimeout(persistNick, 350);
+    nickSaveTimer = setTimeout(() => persistNick(false), 350);
   });
   let nickSaveTimer = 0;
-  function persistNick() {
+  function persistNick(force = false) {
     clearTimeout(nickSaveTimer);
     nickSaveTimer = 0;
-    savedNick = sanitizeNick(ui.nickInput.value);
-    try { localStorage.setItem(NICK_KEY, savedNick); } catch (_) {}
+    if (!force && !nickDirty) return;
+    nickDirty = false;
+    const next = sanitizeNick(ui.nickInput.value);
+    savedNick = next;
+    if (next === lastPersistedNick) return;
+    lastPersistedNick = next;
+    try { localStorage.setItem(NICK_KEY, next); } catch (_) {}
   }
-  ui.nickInput.addEventListener('change', persistNick);
-  ui.nickInput.addEventListener('blur', persistNick);
+  ui.nickInput.addEventListener('change', () => persistNick(false));
+  ui.nickInput.addEventListener('blur', () => persistNick(false));
   function openChangelog() {
     closeTrophyDex();
     syncModeButtons();
@@ -2806,6 +2840,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (sunDiscCache) { sunDiscCache.width = 0; sunDiscCache.height = 0; sunDiscCache = null; }
     cachedSkyGrad = null; cachedSkyKey = '';
     cachedWaterGrad = null; cachedWaterKey = '';
+    cachedPreviewSunGrad = null;
   }
   function getSunDiscSprite() {
     if (sunDiscCache) return sunDiscCache;
@@ -3332,6 +3367,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (!fortune || !validOmikujiIds.has(fortune.id)) return false;
     const isNew = !(omikujiDex.counts[fortune.id] > 0);
     omikujiDex.counts[fortune.id] = (omikujiDex.counts[fortune.id] || 0) + 1;
+    syncWardrobeCache();
     saveOmikujiDex();
     if (fortune.rare) queueToast(`🌟 超レア的中！${fortune.rank}!!`);
     else if (isNew) queueToast(`⛩ 図鑑NEW！${fortune.rank}`);
@@ -3636,6 +3672,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     player.happyTimer = 0;
     player.hurtTimer = 0;
     player.usingPointer = false;
+    ui.time.classList.remove('urgent-pop');
     ui.shareToast.textContent = '';
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = true;
@@ -3783,6 +3820,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     lastTitleName = evaluateTitles(reason, goalCleared);
     lastOmikuji = drawOmikuji(score, false);
     recordOmikuji(lastOmikuji);
+    syncWardrobeCache();
+    ui.time.classList.remove('urgent-pop');
     const normScore = score / (cfg.scoreMul || 1);
     ui.resultKicker.textContent = `2027 新春結果 • ${cfg.label} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
     ui.resultHeading.textContent = normScore >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
@@ -3833,6 +3872,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     zoomPunch = 0;
     countdownFlash = 0;
     lastCountdownBell = 4;
+    ui.time.classList.remove('urgent-pop');
     items = [];
     feverTimer = 0;
     shieldCount = 0;
@@ -4746,8 +4786,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     // Little legs
     const runSwing = Math.min(1, Math.abs(player.vx) / 260) * Math.sin(bgClock * 20) * 6;
-    const curSkin = getActiveSkinDef();
-    const curHat = getActiveHatDef();
+    const curSkin = resolvedSkinCache;
+    const curHat = resolvedHatCache;
     const activeHatId = crownUnlocked && curHat.id === 'none' ? 'crown' : curHat.id;
     ctx.fillStyle = curSkin.leg;
     roundRect(-14 + runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
@@ -4757,12 +4797,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : curSkin.wool;
     ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : curSkin.stroke;
     ctx.lineWidth = 1.6;
-    const puffs = [
-      [-18, -14, 15], [0, -24, 19], [18, -14, 15],
-      [-11, -3, 14], [11, -3, 14], [0, -11, 18],
-    ];
     ctx.beginPath();
-    for (const [px, py, pr] of puffs) {
+    for (const [px, py, pr] of SHEEP_PUFFS) {
       ctx.moveTo(px + pr, py);
       ctx.arc(px, py, pr, 0, Math.PI * 2);
     }
@@ -5183,10 +5219,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     // Burst & firework particles
     const fastRectParticles = liteMode || feverTimer > 0 || particles.length > 90;
+    let lastParticleColor = '';
     for (const p of particles) {
       const a = clamp(p.life / p.maxLife, 0, 1);
       ctx.globalAlpha = a;
-      ctx.fillStyle = p.color;
+      if (lastParticleColor !== p.color) {
+        lastParticleColor = p.color;
+        ctx.fillStyle = p.color;
+      }
       if (p.spark || fastRectParticles) {
         const sz = p.size * (0.6 + a * 0.6);
         ctx.fillRect(p.x - sz, p.y - sz, sz * 2, sz * 2);
