@@ -1027,7 +1027,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.2</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.2.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1066,7 +1066,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.2</span></div>
+        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.2.1</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊と縁起物をキャッチ！<br><strong>実績トロフィー全18種＆おみくじ</strong>を集めよう。</p>
 
@@ -1208,9 +1208,13 @@ html.lite-mode .achieve-toast{box-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.2</div>
+        <div class="card-kicker">UPDATE LOG • v1.2.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.2.1（軽量化＆安定化パッチ）</strong>
+            一時停止中の描画ループ停止で省電力・発熱対策を強化。blur/開始時の操作ロック（pointerId残留）修正、pagehide時の実績トースト残存解消、軽量モード切替時の星数即時反映、厄玉ギリ回避の範囲補正、PNG保存の空Blob保険、花びら・厄玉トゲ・テキスト幅計測の描画軽量化を実施。
+          </li>
           <li class="log-item">
             <strong>v1.2（第2弾・実績図鑑＆快適化アップデート）</strong>
             実績（トロフィー/バッジ）図鑑（全18種・達成率バー）とプレイ中リアルタイム解除トースト通知、松の内スタンプ帳（1/1-1/7）、ひと勝負宣言（目標達成ハンコ）、厄玉ギリ回避ボーナス＆プチヒットストップ、リザルト次ランクヒント、自動ポーズ＆右上⏸ボタンを追加。あわせてWeb Audio堅牢化・黄金羊ジングル統合・非表示時保存＆再開無敵・ポインタID管理・PNG保存タイムアウト保険＆余白調整・激アツ45秒化・背景グラデーションキャッシュ強化・狭いスマホのヘッダー整理を実施。
@@ -1269,7 +1273,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   const GOAL_KEY = 'akeome2027_goal_v12';
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.2';
+  const GAME_VERSION = 'v1.2.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1523,6 +1527,12 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (toastQueue.length >= 4) return;
     toastQueue.push(msg);
     showNextToast();
+  }
+  function clearToast(dropQueue = false) {
+    clearTimeout(toastTimer);
+    toastTimer = 0;
+    if (ui.achieveToast) ui.achieveToast.classList.remove('show');
+    if (dropQueue) toastQueue = [];
   }
 
   // Trophy Dex renderer (safe DOM creation, no innerHTML)
@@ -1845,7 +1855,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
       syncLiteBtn();
       trimPools();
       initPetals();
+      initStars();
       resize();
+      if (!loopActive && !document.hidden) render();
     });
   }
 
@@ -2007,6 +2019,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     cachedSkyGrad = null; cachedSkyKey = '';
     cachedWaterGrad = null; cachedWaterKey = '';
     rebuildSceneryCache();
+    if (!loopActive && !document.hidden && sceneryCache) render();
   }
 
   function clamp(v, min, max) {
@@ -2210,11 +2223,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
   });
   window.addEventListener('blur', () => {
-    keys.left = false;
-    keys.right = false;
-    dragging = false;
-    ui.leftBtn.classList.remove('pressed');
-    ui.rightBtn.classList.remove('pressed');
+    clearHeldInputs();
   });
 
   function bindHoldButton(btn, keyName) {
@@ -2457,7 +2466,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function addText(x, y, text, color = '#ffe27a', size = 20) {
     const maxT = getMaxTexts();
     if (floatingTexts.length >= maxT) floatingTexts.shift();
-    floatingTexts.push({ x, y, text, color, size, life: 0.85, maxLife: 0.85, vy: -58 });
+    floatingTexts.push({ x, y, text, color, size, life: 0.85, maxLife: 0.85, vy: -58, textHalf: -1 });
   }
 
   function addFeverCharge(amount) {
@@ -2563,6 +2572,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ui.pauseOverlay.hidden = false;
     ui.pauseBtn.hidden = true;
     ui.bottomStatus.textContent = '一時停止中：「ゲームを再開」で安全に戻れます。';
+    stopLoop();
+    render();
   }
   function resumeGame() {
     if (mode !== 'playing' || !paused) return;
@@ -2594,6 +2605,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   function startGame() {
     closeChangelog();
     closeTrophyDex();
+    clearHeldInputs();
     const cfg = getModeCfg();
     ensureAudio();
     sfx.start();
@@ -2640,6 +2652,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     if (ui.pauseBtn) ui.pauseBtn.hidden = false;
     ui.bottomStatus.textContent = `【${cfg.label}】縁起物をキャッチ！厄玉だけよけよう！`;
     updateHud();
+    startLoop();
     launchFirework(W * 0.3, H * 0.25, 1.0, true);
     launchFirework(W * 0.7, H * 0.28, 1.0, true);
   }
@@ -2759,6 +2772,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   }
 
   function backToTitle() {
+    clearHeldInputs();
     mode = 'title';
     paused = false;
     hitstopTimer = 0;
@@ -2777,6 +2791,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ui.bottomStatus.innerHTML = 'ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！';
     syncModeButtons();
     updateHud();
+    startLoop();
   }
 
   function copyShareText() {
@@ -3029,7 +3044,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
           settled = true;
           clearTimeout(blobTimeout);
           try {
-            if (blob && typeof URL !== 'undefined' && URL.createObjectURL) {
+            if (blob && blob.size > 0 && typeof URL !== 'undefined' && URL.createObjectURL) {
               deliverUrl(URL.createObjectURL(blob), true);
             } else {
               deliverUrl(refCanvas.toDataURL('image/png'), false);
@@ -3329,6 +3344,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
       }
 
       if (it.type === 'yaku' && !it.nearMissed && it.y > trayY + catchHalfH * 0.6 &&
+          it.y < trayY + catchHalfH + it.r + 36 &&
           dx < catchHalfW + it.r + 22 && invulnTimer <= 0) {
         it.nearMissed = true;
         runStats.closeCalls++;
@@ -3942,17 +3958,17 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
       // Spikes
       ctx.fillStyle = '#ff4d6d';
+      ctx.beginPath();
+      const spin = bgClock * 1.4;
       for (let i = 0; i < 8; i++) {
-        ctx.save();
-        ctx.rotate((Math.PI * 2 * i) / 8 + bgClock * 1.4);
-        ctx.beginPath();
-        ctx.moveTo(-4, -14);
-        ctx.lineTo(0, -24);
-        ctx.lineTo(4, -14);
+        const a = (Math.PI * 2 * i) / 8 + spin;
+        const c = Math.cos(a), s = Math.sin(a);
+        ctx.moveTo(-4 * c + 14 * s, -4 * s - 14 * c);
+        ctx.lineTo(24 * s, -24 * c);
+        ctx.lineTo(4 * c + 14 * s, 4 * s - 14 * c);
         ctx.closePath();
-        ctx.fill();
-        ctx.restore();
       }
+      ctx.fill();
       ctx.fillStyle = '#23112d';
       ctx.strokeStyle = '#ff5e78';
       ctx.lineWidth = 2;
@@ -3985,14 +4001,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
 
     // Ambient gold/sakura petals
     for (const p of petals) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
       ctx.fillStyle = p.gold ? 'rgba(255,220,115,0.65)' : 'rgba(255,190,210,0.58)';
       ctx.beginPath();
-      ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
+      ctx.ellipse(p.x, p.y, p.s, p.s * 0.55, p.rot, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
 
     // Falling items
@@ -4027,21 +4039,21 @@ html.lite-mode .achieve-toast{box-shadow:none}
     ctx.globalAlpha = 1;
 
     // Floating score popups
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(24,10,36,0.85)';
     for (const t of floatingTexts) {
       const a = clamp(t.life / t.maxLife, 0, 1);
-      ctx.save();
       ctx.globalAlpha = a;
       ctx.font = `900 ${t.size}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(24,10,36,0.85)';
-      const halfW = Math.min(W * 0.45, (ctx.measureText(t.text).width || 0) * 0.5 + 10);
+      if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
+      const halfW = Math.min(W * 0.45, t.textHalf);
       const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
       ctx.strokeText(t.text, tx, t.y);
       ctx.fillStyle = t.color;
       ctx.fillText(t.text, tx, t.y);
-      ctx.restore();
     }
+    ctx.globalAlpha = 1;
 
     // Subtle golden fever vignette border
     if (mode === 'playing' && feverTimer > 0) {
@@ -4072,14 +4084,14 @@ html.lite-mode .achieve-toast{box-shadow:none}
     }
   }
   function startLoop() {
-    if (loopActive || document.hidden) return;
+    if (loopActive || document.hidden || paused) return;
     loopActive = true;
     lastTime = performance.now();
     rafId = requestAnimationFrame(frame);
   }
   function frame(now) {
     rafId = 0;
-    if (!loopActive || document.hidden) {
+    if (!loopActive || document.hidden || paused) {
       loopActive = false;
       return;
     }
@@ -4110,7 +4122,9 @@ html.lite-mode .achieve-toast{box-shadow:none}
       if (mode === 'playing' && !paused) pauseGame();
       if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
     } else {
-      startLoop();
+      if (paused) render();
+      else startLoop();
+      showNextToast();
     }
   });
   window.addEventListener('pagehide', () => {
@@ -4118,8 +4132,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
     clearHeldInputs();
     persistNick();
     closeImgPreview();
-    clearTimeout(toastTimer);
-    toastTimer = 0;
+    clearToast(true);
     if (audioCtx && audioCtx.state !== 'closed') {
       audioCtx.close().catch(() => {});
       audioCtx = null;
@@ -4130,7 +4143,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
   window.addEventListener('pageshow', () => {
     if (!document.hidden) {
       resize();
-      startLoop();
+      if (paused) render();
+      else startLoop();
     }
   });
 
