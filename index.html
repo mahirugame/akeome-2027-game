@@ -2,102 +2,2104 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09051c">
-<title>あけおめ！2027 NEW YEAR CHAOS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#140c2e">
+<meta name="description" content="2027年（令和9年・丁未）のお正月ミニゲーム！初日の出と花火の下で、もこもこ羊とお年玉や縁起物をキャッチしよう。遊んだあとには新春おみくじ付き！">
+<meta property="og:title" content="あけおめ！2027 初日の出キャッチャー">
+<meta property="og:description" content="2027年（令和9年・丁未）のお正月ミニゲーム！お年玉を集めて新春おみくじを引こう！URLでみんなと一緒にスコア対決♪">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5e3a'/%3E%3Cstop offset='1' stop-color='%23c81d4e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23ffd966'/%3E%3Cpath d='M10 50 L25 27 L32 35 L39 27 L54 50 Z' fill='%231b1c48'/%3E%3Cpath d='M25 27 L29 32 L32 30 L35 32 L39 27 L32 19 Z' fill='%23ffffff'/%3E%3Ctext x='32' y='58' font-size='10' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffe699'%3E2027%3C/text%3E%3C/svg%3E">
+<title>あけおめ！2027 初日の出キャッチャー</title>
 <style>
-:root{color-scheme:dark;--gold:#ffd76b;--pink:#ff4fa3;--cyan:#55e7ff}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#51216f 0,#160c35 42%,#070515 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;display:grid;place-items:center;padding:16px}
-.game{width:min(760px,100%);border:1px solid #ffffff2c;border-radius:24px;overflow:hidden;background:#100b25;box-shadow:0 20px 80px #0009}
-header{text-align:center;padding:20px 16px 12px;background:linear-gradient(120deg,#35124d,#151039 55%,#092a43)}
-.kicker{font-size:12px;letter-spacing:.3em;color:#ffdb83;font-weight:800}
-h1{margin:5px 0 0;font-size:clamp(28px,7vw,48px);line-height:1.05;font-weight:1000;letter-spacing:-.04em;text-shadow:0 3px 0 #a12c72,0 0 24px #ff4fa399}
-h1 span{color:var(--gold)}
-.sub{margin:8px 0 0;color:#ddd2f8;font-size:13px}
-.hud{display:flex;justify-content:space-around;gap:8px;padding:12px;background:#0b081c;border-bottom:1px solid #ffffff18}
-.stat{min-width:0;text-align:center}.stat small{display:block;color:#a99cce;font-size:10px;letter-spacing:.12em}.stat b{font-size:clamp(16px,4vw,22px);font-variant-numeric:tabular-nums}
-#arena{position:relative;height:clamp(300px,65vw,450px);overflow:hidden;background:linear-gradient(#100d32,#25114a 58%,#47134b);touch-action:manipulation}
-#arena:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,#ffffff12 33%,transparent 33.2%,transparent 66.1%,#ffffff12 66.4%,transparent 66.7%);pointer-events:none}
-#sky{position:absolute;inset:0;width:100%;height:100%}
-.center-message{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:22px;background:#08051a88;backdrop-filter:blur(3px)}
-.center-message[hidden]{display:none}
-.center-message h2{font-size:clamp(25px,6vw,42px);margin:0 0 8px;color:var(--gold);text-shadow:0 0 18px #ffb52b88}
-.center-message p{margin:0 auto 18px;max-width:440px;color:#eee5ff;line-height:1.6}
-button{border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,#ffcf58,#ff8b4d);color:#27102b;font-weight:950;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #a94a43,0 10px 25px #ff8a4d33}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #a94a43}
-.controls{padding:14px;background:#0d0920}
-.hint{text-align:center;color:#c9bfdf;font-size:12px;margin:0 0 10px}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.lanes button{padding:13px 5px;background:linear-gradient(150deg,#35235e,#1d1644);color:#fff;border:1px solid #ffffff26;box-shadow:0 4px 0 #0a0719}
-.lanes button strong{display:block;font-size:24px}.lanes button span{font-size:11px;color:#d9c9ff}
-.feedback{height:25px;text-align:center;color:var(--gold);font-weight:800;padding-top:7px;font-size:13px}
-footer{padding:10px 14px;text-align:center;color:#82789f;font-size:10px;background:#090617}
-@media(min-width:600px){.controls{padding:16px 24px}.lanes{gap:14px}}
+:root{
+  color-scheme:dark;
+  --gold:#ffd76b;
+  --gold-deep:#e5a52a;
+  --vermilion:#e63946;
+  --vermilion-soft:#ff6b6b;
+  --ivory:#fff9ec;
+  --indigo:#120d2a;
+  --indigo-mid:#211442;
+  --ink:#261220;
+  --panel:rgba(16,10,36,0.72);
+  --line:rgba(255,215,107,0.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none !important}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  height:100svh;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#3a1b54 0%,#140d2d 55%,#090616 100%);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,-apple-system,sans-serif;
+  color:var(--ivory);
+}
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.shell{
+  position:relative;
+  width:min(760px,100%);
+  height:100%;
+  max-height:920px;
+  display:flex;
+  flex-direction:column;
+  background:var(--indigo);
+  box-shadow:0 24px 80px rgba(0,0,0,0.65);
+  overflow:hidden;
+}
+@media(min-width:780px) and (min-height:640px){
+  .shell{
+    height:calc(100svh - 24px);
+    border-radius:24px;
+    border:1px solid rgba(255,215,107,0.28);
+  }
+}
+
+/* Header */
+.topbar{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 14px;
+  background:
+    linear-gradient(135deg,rgba(148,26,52,0.92),rgba(42,16,66,0.95) 55%,rgba(19,22,58,0.95));
+  border-bottom:1.5px solid rgba(255,215,107,0.4);
+  z-index:5;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.brand-badge{
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(145deg,#e63946,#9e1932);
+  border:1.5px solid var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  font-weight:900;
+  color:var(--gold);
+  box-shadow:0 2px 8px rgba(0,0,0,0.35);
+}
+.brand-text{min-width:0}
+.brand-title{
+  font-size:clamp(14px,3.6vw,18px);
+  font-weight:900;
+  letter-spacing:0.02em;
+  line-height:1.1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.brand-title span{color:var(--gold)}
+.brand-sub{
+  font-size:10px;
+  color:#f6dfaa;
+  letter-spacing:0.08em;
+  margin-top:2px;
+  white-space:nowrap;
+}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+}
+.icon-btn{
+  border:1px solid rgba(255,215,107,0.4);
+  background:rgba(15,10,34,0.55);
+  color:var(--ivory);
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transition:transform 0.1s ease,background 0.15s ease;
+}
+.icon-btn:active{transform:scale(0.94)}
+.icon-btn[aria-pressed="false"]{opacity:0.65}
+
+/* HUD */
+.hud{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:1.25fr 0.9fr 0.9fr 0.95fr;
+  gap:6px;
+  padding:7px 12px 6px;
+  background:rgba(11,7,26,0.92);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  z-index:4;
+}
+.stat{
+  text-align:center;
+  min-width:0;
+}
+.stat small{
+  display:block;
+  font-size:9px;
+  letter-spacing:0.12em;
+  color:#c9b8de;
+  font-weight:700;
+}
+.stat b{
+  display:block;
+  font-size:clamp(15px,3.8vw,20px);
+  font-variant-numeric:tabular-nums;
+  font-weight:900;
+  line-height:1.2;
+}
+#scoreVal{color:var(--gold)}
+#timeVal.urgent{color:#ff7b7b;animation:pulse 0.55s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+/* Fever bar */
+.fever-strip{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 12px 5px;
+  background:rgba(11,7,26,0.9);
+  border-bottom:1px solid rgba(255,215,107,0.16);
+  z-index:4;
+}
+.fever-label{
+  flex:0 0 auto;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:0.08em;
+  color:#f8d98b;
+  white-space:nowrap;
+}
+.fever-track{
+  position:relative;
+  flex:1;
+  height:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.12);
+  overflow:hidden;
+}
+.fever-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#f59e0b,#ffd76b,#ff5e78);
+  box-shadow:0 0 12px rgba(255,215,107,0.65);
+  transition:width 0.12s ease-out;
+}
+.fever-strip.active .fever-fill{
+  background:linear-gradient(90deg,#fff3a1,#ff5e78,#ffd76b,#fff3a1);
+  background-size:200% 100%;
+  animation:shimmer 0.6s linear infinite;
+}
+.fever-strip.active .fever-label{
+  color:#fff2a8;
+  text-shadow:0 0 10px rgba(255,190,60,0.9);
+}
+@keyframes shimmer{from{background-position:0 0}to{background-position:200% 0}}
+.best-mini{
+  flex:0 0 auto;
+  font-size:10px;
+  color:#d9c8ea;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* Arena */
+.arena{
+  position:relative;
+  flex:1 1 auto;
+  min-height:260px;
+  overflow:hidden;
+  touch-action:none;
+  background:#110a28;
+  cursor:pointer;
+}
+#gameCanvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+/* Overlay */
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:radial-gradient(circle at 50% 42%,rgba(22,12,44,0.38),rgba(8,5,22,0.72));
+  z-index:10;
+}
+.card{
+  position:relative;
+  width:min(450px,100%);
+  max-height:100%;
+  overflow-y:auto;
+  border-radius:22px;
+  padding:18px 18px 16px;
+  text-align:center;
+  background:linear-gradient(165deg,rgba(32,16,58,0.88),rgba(16,10,36,0.94));
+  border:1.5px solid rgba(255,215,107,0.55);
+  box-shadow:0 18px 50px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.18);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.card-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(230,57,70,0.28);
+  border:1px solid rgba(255,215,107,0.45);
+  color:#ffe39a;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:0.12em;
+}
+.card h1{
+  margin:10px 0 4px;
+  font-size:clamp(24px,6.2vw,34px);
+  line-height:1.12;
+  font-weight:950;
+  letter-spacing:-0.01em;
+  color:#fffdf6;
+  text-shadow:0 3px 0 #8d1a38,0 0 24px rgba(255,205,90,0.45);
+}
+.card h1 em{
+  font-style:normal;
+  color:var(--gold);
+}
+.lead{
+  margin:6px auto 12px;
+  font-size:13px;
+  line-height:1.55;
+  color:#f0e7ff;
+  max-width:360px;
+}
+
+/* Compact item legend */
+.legend{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:0 0 14px;
+}
+.legend-item{
+  border-radius:12px;
+  padding:7px 4px 6px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  font-size:10.5px;
+  line-height:1.3;
+  color:#eee4ff;
+}
+.legend-item strong{
+  display:block;
+  font-size:12px;
+  margin-top:2px;
+  color:var(--gold);
+}
+.legend-item.danger{
+  background:rgba(230,57,70,0.14);
+  border-color:rgba(255,107,107,0.35);
+}
+.legend-item.danger strong{color:#ff9494}
+.legend-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+}
+
+/* Buttons */
+.btn-primary{
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:13px 18px;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:0.04em;
+  color:#2b1120;
+  background:linear-gradient(135deg,#ffe27a,#ffb347 55%,#ff8257);
+  box-shadow:0 4px 0 #a13a2a,0 10px 26px rgba(255,155,70,0.38);
+  cursor:pointer;
+  transition:transform 0.08s ease,box-shadow 0.08s ease,filter 0.15s ease;
+}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 #a13a2a}
+
+.btn-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+.btn-secondary{
+  border:1px solid rgba(255,215,107,0.48);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:13px;
+  font-weight:800;
+  color:#fff2c9;
+  background:rgba(255,255,255,0.08);
+  cursor:pointer;
+  transition:transform 0.08s ease,background 0.15s ease;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.14)}
+.btn-secondary:active{transform:scale(0.97)}
+
+.tiny-hint{
+  margin:9px 0 0;
+  font-size:11px;
+  color:#d3c3ea;
+}
+
+/* Result Omikuji card */
+.omikuji-slip{
+  margin:10px auto 12px;
+  border-radius:16px;
+  padding:12px 14px;
+  background:linear-gradient(180deg,#fffaf0,#f7ebd2);
+  color:#2b151e;
+  border:2px solid #c92a3e;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+  position:relative;
+}
+.omikuji-slip::before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border-radius:11px;
+  border:1px dashed rgba(201,42,62,0.4);
+  pointer-events:none;
+}
+.omikuji-rank{
+  font-size:clamp(28px,7vw,38px);
+  font-weight:950;
+  color:#b91c34;
+  letter-spacing:0.14em;
+  line-height:1.1;
+}
+.omikuji-msg{
+  margin:6px 0 4px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:#3c202a;
+  font-weight:700;
+}
+.omikuji-lucky{
+  font-size:11px;
+  color:#7c3a2d;
+  font-weight:700;
+}
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-bottom:10px;
+}
+.rstat{
+  border-radius:12px;
+  padding:7px 4px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,215,107,0.22);
+}
+.rstat small{display:block;font-size:9px;color:#cfbfea;letter-spacing:0.1em}
+.rstat b{display:block;font-size:17px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.new-record{
+  display:inline-block;
+  margin-top:6px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ffd76b,#ff8c42);
+  color:#2b1120;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:0.1em;
+}
+.share-toast{
+  margin-top:7px;
+  min-height:16px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#9ef5c0;
+}
+
+/* Bottom controls */
+.bottombar{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 12px 8px;
+  background:rgba(10,7,24,0.96);
+  border-top:1px solid rgba(255,215,107,0.2);
+  z-index:5;
+}
+.pad-btn{
+  flex:0 0 64px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid rgba(255,215,107,0.38);
+  background:linear-gradient(160deg,#302057,#1b1338);
+  color:var(--gold);
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  touch-action:none;
+}
+.pad-btn:active,.pad-btn.pressed{
+  background:linear-gradient(160deg,#59327c,#351d5a);
+  transform:scale(0.95);
+}
+.bottom-status{
+  flex:1;
+  text-align:center;
+  font-size:11px;
+  line-height:1.35;
+  color:#d9cae9;
+  min-width:0;
+}
+.bottom-status b{color:var(--gold)}
+
+/* Small mobile adjustments */
+@media(max-width:420px){
+  .card{padding:14px 14px 13px}
+  .legend{gap:4px}
+  .legend-item{padding:6px 2px 5px;font-size:10px}
+  .hud{padding:6px 8px 5px;gap:4px}
+  .topbar{padding:7px 10px}
+  .pad-btn{flex:0 0 54px;height:38px}
+}
+@media(max-height:600px){
+  .card{padding:12px 14px}
+  .card h1{font-size:22px;margin:6px 0 2px}
+  .lead{margin:4px auto 8px;font-size:12px}
+  .legend{margin-bottom:10px}
+  .omikuji-slip{margin:6px auto 8px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
-<main class="game">
-<header><div class="kicker">HAPPY NEW YEAR • 令和9年</div><h1>あけおめ！<span>2027</span></h1><p class="sub">NEW YEAR CHAOS — お年玉ラッシュ！</p></header>
-<section class="hud">
- <div class="stat"><small>SCORE</small><b id="score">000000</b></div>
- <div class="stat"><small>STAGE</small><b id="stage">1 / 10</b></div>
- <div class="stat"><small>LIFE</small><b id="life">❤️❤️❤️</b></div>
- <div class="stat"><small>COMBO</small><b id="combo">0</b></div>
-</section>
-<section id="arena" aria-label="ゲーム画面">
- <canvas id="sky"></canvas>
- <div class="center-message" id="overlay">
-  <h2>🎆 2027 開幕！</h2>
-  <p>光っているレーンを見極めて、お年玉をゲット！<br>全10ステージを突破して新年の覇者になろう。</p>
-  <button id="start">ゲームスタート！</button>
- </div>
-</section>
-<section class="controls">
- <p class="hint" id="hint">合図を見て、正しいレーンをタップ！ キーボードの ← ↑ → でも操作できるよ。</p>
- <div class="lanes">
-  <button data-lane="0"><strong>⬅️</strong><span>左レーン</span></button>
-  <button data-lane="1"><strong>⬆️</strong><span>中央レーン</span></button>
-  <button data-lane="2"><strong>➡️</strong><span>右レーン</span></button>
- </div>
- <div class="feedback" id="feedback">あけましておめでとう！</div>
-</section>
-<footer>ひとり用ミニゲーム • 音は鳴らないので場所を選ばず遊べます</footer>
-</main>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">未</div>
+      <div class="brand-text">
+        <div class="brand-title">あけおめ！<span>2027</span> 初日の出キャッチャー</div>
+        <div class="brand-sub">令和9年・丁未（ひのとひつじ）</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
+        <span id="soundIcon">🔊</span><span id="soundText">音ON</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="スコア情報">
+    <div class="stat"><small>SCORE</small><b id="scoreVal">0</b></div>
+    <div class="stat"><small>TIME</small><b id="timeVal">45</b></div>
+    <div class="stat"><small>COMBO</small><b id="comboVal">0</b></div>
+    <div class="stat"><small>LIFE</small><b id="lifeVal">♥♥♥</b></div>
+  </section>
+
+  <div class="fever-strip" id="feverStrip">
+    <span class="fever-label" id="feverLabel">開運ゲージ</span>
+    <div class="fever-track"><div class="fever-fill" id="feverFill"></div></div>
+    <span class="best-mini" id="bestMini">BEST 0</span>
+  </div>
+
+  <main class="arena" id="arena" aria-label="ゲーム画面">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Title Overlay -->
+    <div class="overlay" id="titleOverlay">
+      <div class="card">
+        <div class="card-kicker">2027 • 令和9年 • 丁未</div>
+        <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
+        <p class="lead">もこもこ羊とお年玉や縁起物をキャッチ！<br>45秒で福を集めて、最後に<strong>新春おみくじ</strong>を引こう。</p>
+
+        <div class="legend" aria-label="アイテム説明">
+          <div class="legend-item">
+            <span class="legend-icon" aria-hidden="true">
+              <svg width="24" height="28" viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="3" fill="#e63946" stroke="#ffd76b" stroke-width="1.5"/><path d="M3 12 Q12 16 21 12" fill="none" stroke="#ffd76b" stroke-width="1.6"/><circle cx="12" cy="13.5" r="3" fill="#ffd76b"/></svg>
+            </span>
+            お年玉・縁起物<strong>+100〜+300</strong>
+          </div>
+          <div class="legend-item">
+            <span class="legend-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="#ffe066" opacity="0.35"/><circle cx="14" cy="15" r="8" fill="#fff8e1" stroke="#f59e0b" stroke-width="1.5"/><circle cx="11.5" cy="15" r="1.1" fill="#3a2020"/><circle cx="16.5" cy="15" r="1.1" fill="#3a2020"/><path d="M9 9 Q7 5 11 7" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><path d="M19 9 Q21 5 17 7" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            黄金の羊<strong>+500 &amp; フィーバー</strong>
+          </div>
+          <div class="legend-item danger">
+            <span class="legend-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5" fill="#2d193d" stroke="#ff5e78" stroke-width="1.8"/><text x="14" y="18" font-size="11" font-weight="900" text-anchor="middle" fill="#ffd6e0">厄</text></svg>
+            </span>
+            厄玉（よけよう）<strong>ライフ -1</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="startBtn">スタート！</button>
+        <p class="tiny-hint">スマホ：左右ドラッグ ／ PC：マウス移動 or ← → キー</p>
+      </div>
+    </div>
+
+    <!-- Result Overlay -->
+    <div class="overlay" id="resultOverlay" hidden>
+      <div class="card">
+        <div class="card-kicker" id="resultKicker">2027 新春結果</div>
+        <h1 id="resultHeading">お疲れさま！</h1>
+        <div id="newRecordBadge" class="new-record" hidden>NEW RECORD!</div>
+
+        <div class="omikuji-slip" aria-label="新春おみくじ">
+          <div class="omikuji-rank" id="omikujiRank">大吉</div>
+          <div class="omikuji-msg" id="omikujiMsg">笑顔と幸運が次々舞い込む一年になりそう！</div>
+          <div class="omikuji-lucky" id="omikujiLucky">ラッキーアイテム：金色の鈴</div>
+        </div>
+
+        <div class="result-stats">
+          <div class="rstat"><small>SCORE</small><b id="resScore">0</b></div>
+          <div class="rstat"><small>MAX COMBO</small><b id="resCombo">0</b></div>
+          <div class="rstat"><small>BEST</small><b id="resBest">0</b></div>
+        </div>
+
+        <button type="button" class="btn-primary" id="retryBtn">もう一度遊ぶ</button>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="shareBtn">結果をコピー</button>
+          <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
+        </div>
+        <div class="share-toast" id="shareToast" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <button type="button" class="pad-btn" id="leftBtn" aria-label="左へ移動">◀</button>
+    <div class="bottom-status" id="bottomStatus">ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！</div>
+    <button type="button" class="pad-btn" id="rightBtn" aria-label="右へ移動">▶</button>
+  </footer>
+</div>
+
 <script>
-(()=>{
-const canvas=document.querySelector('#sky'),ctx=canvas.getContext('2d');
-const arena=document.querySelector('#arena');
-const $=id=>document.getElementById(id);
-let W=0,H=0,raf=0,playing=false,stage=0,score=0,life=3,combo=0,particles=[],stars=[],flash=0;
-const prompts=[
- ['右側から鈴の音！',2],['左側が金色に光った！',0],['中央に福の神の気配！',1],
- ['右に小判が降ってきた！',2],['中央から歓声が聞こえる！',1],
- ['左に巨大な袋を発見！',0],['右に金色の光柱！',2],['左にキラキラした気配！',0],
- ['中央に七福神が集合！',1],['中央に超特大のお年玉！！',1]
-];
-function resize(){const r=arena.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.7+.3,a:Math.random()}));}
-new ResizeObserver(resize).observe(arena);resize();
-function burst(x,y,power=1){for(let i=0;i<42*power;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*4*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:45+Math.random()*30,max:75,h:Math.random()<.5?45:Math.random()*80+285,size:1+Math.random()*3});}}
-function draw(){
- ctx.clearRect(0,0,W,H);
- let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#100c35');g.addColorStop(.65,'#2c1550');g.addColorStop(1,'#551448');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>{ctx.globalAlpha=.3+.7*Math.abs(Math.sin(Date.now()/900+s.a*8));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
- // distant skyline
- for(let i=0;i<13;i++){let x=i*W/12;let bh=30+(i*37%60);ctx.fillStyle='#100b2b';ctx.fillRect(x,H-bh,W/15,bh);ctx.fillStyle='#f8c96a';for(let j=0;j<3;j++)ctx.fillRect(x+5+j*8,H-bh+9,3,4)}
- particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/p.max;ctx.fillStyle=`hsl(${p.h} 100% 65%)`;ctx.fillRect(p.x,p.y,p.size,p.size)});ctx.globalAlpha=1;
- if(flash>0){ctx.fillStyle=`rgba(255,220,120,${flash/18})`;ctx.fillRect(0,0,W,H);flash--}
- raf=requestAnimationFrame(draw);
-}
-draw();
-function update(){ $('score').textContent=String(score).padStart(6,'0');$('stage').textContent=Math.min(stage+1,10)+' / 10';$('life').textContent='❤️'.repeat(life)+'🖤'.repeat(3-life);$('combo').textContent=combo+'🔥';}
-function showPrompt(){if(stage>=10){finish(true);return}$('feedback').textContent=prompts[stage][0];$('hint').textContent='合図を見て、正しいレーンをタップ！';}
-function start(){stage=0;score=0;life=3;combo=0;playing=true;particles=[];update();$('overlay').hidden=true;$('hint').textContent='合図を見て、正しいレーンをタップ！';showPrompt();burst(W/2,H/2,1.5)}
-function finish(clear){playing=false;$('overlay').hidden=false;$('overlay').innerHTML=clear?`<h2>🎆 新年の覇者！！</h2><p>全ステージ突破！<br>最終スコア <b>${score.toLocaleString()} POINT</b><br>2027年、最高のスタートだ！</p><button id="again">もう一度遊ぶ</button>`:`<h2>💥 GAME OVER</h2><p>スコア <b>${score.toLocaleString()} POINT</b><br>惜しい！もう一度チャレンジ！</p><button id="again">リトライ</button>`;document.querySelector('#again').addEventListener('click',start);burst(W/2,H/2,3)}
-function choose(n){if(!playing)return;let correct=prompts[stage][1];if(n===correct){let pts=100*(combo+1)*(stage===9?5:1);score+=pts;combo++;$('feedback').textContent=`🎊 大当たり！ +${pts}点`;burst(W*(n+.5)/3,H*.48,1.6);flash=12}else{life--;combo=0;$('feedback').textContent='💥 はずれ！ ライフ -1';burst(W*(n+.5)/3,H*.48,.7)}stage++;update();if(life<=0){setTimeout(()=>finish(false),450)}else if(stage>=10){setTimeout(()=>finish(true),500)}else{setTimeout(showPrompt,350)}}
-document.querySelectorAll('[data-lane]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.lane))));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='1')choose(0);if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='2')choose(1);if(e.key==='ArrowRight'||e.key==='3')choose(2);if(e.key==='Enter'&&!playing)start()});
-$('start').addEventListener('click',start);
+(() => {
+  'use strict';
+
+  const GAME_DURATION = 45;
+  const MAX_LIFE = 3;
+  const BEST_KEY = 'akeome2027_best_score_v2';
+  const FEVER_GOAL = 100;
+  const FEVER_DURATION = 7.0;
+
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const arena = document.getElementById('arena');
+
+  const $ = id => document.getElementById(id);
+  const ui = {
+    score: $('scoreVal'),
+    time: $('timeVal'),
+    combo: $('comboVal'),
+    life: $('lifeVal'),
+    feverStrip: $('feverStrip'),
+    feverLabel: $('feverLabel'),
+    feverFill: $('feverFill'),
+    bestMini: $('bestMini'),
+    titleOverlay: $('titleOverlay'),
+    resultOverlay: $('resultOverlay'),
+    startBtn: $('startBtn'),
+    retryBtn: $('retryBtn'),
+    shareBtn: $('shareBtn'),
+    homeBtn: $('homeBtn'),
+    soundBtn: $('soundBtn'),
+    soundIcon: $('soundIcon'),
+    soundText: $('soundText'),
+    leftBtn: $('leftBtn'),
+    rightBtn: $('rightBtn'),
+    bottomStatus: $('bottomStatus'),
+    resultKicker: $('resultKicker'),
+    resultHeading: $('resultHeading'),
+    newRecordBadge: $('newRecordBadge'),
+    omikujiRank: $('omikujiRank'),
+    omikujiMsg: $('omikujiMsg'),
+    omikujiLucky: $('omikujiLucky'),
+    resScore: $('resScore'),
+    resCombo: $('resCombo'),
+    resBest: $('resBest'),
+    shareToast: $('shareToast'),
+  };
+
+  // Load best score safely (local only, never transmitted)
+  let bestScore = 0;
+  try {
+    const saved = Number(localStorage.getItem(BEST_KEY));
+    if (Number.isFinite(saved) && saved > 0) bestScore = Math.floor(saved);
+  } catch (_) {}
+
+  // Sound engine (procedural Web Audio, zero external files)
+  const PENTATONIC = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
+  let audioCtx = null;
+  let soundOn = true;
+
+  function ensureAudio() {
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.03);
+  }
+
+  const sfx = {
+    catch(combo) {
+      const f = PENTATONIC[Math.min(combo, PENTATONIC.length - 1)];
+      playTone(f, 0.19, 'triangle', 0.09);
+      playTone(f * 2, 0.14, 'sine', 0.035, null, 0.01);
+    },
+    rare() {
+      [587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
+        playTone(f, 0.28, 'sine', 0.075, null, i * 0.045);
+      });
+    },
+    heal() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.07, null, i * 0.055));
+    },
+    fever() {
+      playTone(110, 0.28, 'sine', 0.16, 62, 0);
+      playTone(135, 0.34, 'sine', 0.18, 68, 0.12);
+      [587.33, 880, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.065, null, 0.18 + i * 0.05));
+    },
+    hit() {
+      playTone(180, 0.24, 'sawtooth', 0.09, 68, 0);
+      playTone(115, 0.3, 'triangle', 0.11, 52, 0.04);
+    },
+    start() {
+      [587.33, 783.99, 1174.66].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.08, null, i * 0.06));
+    },
+    finish() {
+      [587.33, 659.25, 783.99, 880.0, 1174.66].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.075, null, i * 0.07));
+    },
+    firework() {
+      playTone(150 + Math.random() * 60, 0.2, 'sine', 0.025, 45);
+    },
+  };
+
+  ui.soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    ui.soundBtn.setAttribute('aria-pressed', String(soundOn));
+    ui.soundIcon.textContent = soundOn ? '🔊' : '🔇';
+    ui.soundText.textContent = soundOn ? '音ON' : '音OFF';
+    if (soundOn) sfx.catch(2);
+  });
+
+  // Canvas & layout metrics
+  let W = 640;
+  let H = 480;
+  let DPR = 1;
+  let horizonY = 340;
+  let groundY = 420;
+
+  function resize() {
+    const r = arena.getBoundingClientRect();
+    W = Math.max(240, r.width);
+    H = Math.max(220, r.height);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    horizonY = H * 0.69;
+    groundY = H * 0.85;
+    if (player.x === 0) {
+      player.x = W / 2;
+      player.targetX = W / 2;
+    } else {
+      player.x = clamp(player.x, 42, W - 42);
+      player.targetX = clamp(player.targetX, 42, W - 42);
+    }
+    initStars();
+  }
+
+  function clamp(v, min, max) {
+    return v < min ? min : v > max ? max : v;
+  }
+
+  // Stars & ambient clouds
+  let stars = [];
+  function initStars() {
+    stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * (horizonY * 0.85),
+      r: 0.7 + Math.random() * 1.7,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.1 + Math.random() * 2.2,
+    }));
+  }
+
+  const clouds = [
+    { x: 0.14, y: 0.34, w: 0.24, s: 0.008 },
+    { x: 0.68, y: 0.28, w: 0.26, s: 0.006 },
+    { x: 0.44, y: 0.50, w: 0.28, s: 0.005 },
+  ];
+
+  // Game state
+  let mode = 'title'; // 'title' | 'playing' | 'result'
+  let elapsed = 0;
+  let timeLeft = GAME_DURATION;
+  let score = 0;
+  let life = MAX_LIFE;
+  let combo = 0;
+  let maxCombo = 0;
+  let feverCharge = 0;
+  let feverTimer = 0;
+  let invulnTimer = 0;
+  let shakeTimer = 0;
+  let shakeMag = 0;
+  let spawnTimer = 0.5;
+  let fireworkTimer = 0.4;
+  let bgClock = 0;
+  let caughtCount = 0;
+  let lastOmikuji = null;
+  let isNewRecord = false;
+
+  const player = {
+    x: 0,
+    targetX: 0,
+    vx: 0,
+    tilt: 0,
+    bounce: 0,
+    happyTimer: 0,
+    hurtTimer: 0,
+    usingPointer: false,
+  };
+
+  let items = [];
+  let particles = [];
+  let floatingTexts = [];
+  let fireworks = [];
+  let petals = [];
+
+  function initPetals() {
+    petals = Array.from({ length: 18 }, () => ({
+      x: Math.random() * 800,
+      y: Math.random() * 600,
+      vx: -12 + Math.random() * 24,
+      vy: 16 + Math.random() * 24,
+      rot: Math.random() * Math.PI * 2,
+      vr: -1.8 + Math.random() * 3.6,
+      s: 3 + Math.random() * 3.5,
+      gold: Math.random() < 0.55,
+    }));
+  }
+  initPetals();
+
+  // Input state
+  const keys = { left: false, right: false };
+  let dragging = false;
+
+  function setPointerTarget(clientX) {
+    const r = arena.getBoundingClientRect();
+    const x = clientX - r.left;
+    const pad = Math.min(46, W * 0.1);
+    player.targetX = clamp(x, pad, W - pad);
+    player.usingPointer = true;
+  }
+
+  arena.addEventListener('pointerdown', e => {
+    if (mode !== 'playing') return;
+    dragging = true;
+    setPointerTarget(e.clientX);
+    arena.setPointerCapture?.(e.pointerId);
+  });
+  arena.addEventListener('pointermove', e => {
+    if (mode !== 'playing') return;
+    if (e.pointerType === 'mouse' || dragging) {
+      setPointerTarget(e.clientX);
+    }
+  });
+  const endDrag = () => { dragging = false; };
+  arena.addEventListener('pointerup', endDrag);
+  arena.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      keys.left = true;
+      player.usingPointer = false;
+      if (mode === 'playing') e.preventDefault();
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      keys.right = true;
+      player.usingPointer = false;
+      if (mode === 'playing') e.preventDefault();
+    } else if ((e.key === 'Enter' || e.key === ' ') && mode !== 'playing') {
+      e.preventDefault();
+      startGame();
+    }
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+  });
+
+  function bindHoldButton(btn, keyName) {
+    const down = e => {
+      e.preventDefault();
+      keys[keyName] = true;
+      player.usingPointer = false;
+      btn.classList.add('pressed');
+      if (mode === 'playing') ensureAudio();
+    };
+    const up = () => {
+      keys[keyName] = false;
+      btn.classList.remove('pressed');
+    };
+    btn.addEventListener('pointerdown', down);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointercancel', up);
+    btn.addEventListener('pointerleave', up);
+  }
+  bindHoldButton(ui.leftBtn, 'left');
+  bindHoldButton(ui.rightBtn, 'right');
+
+  // UI update
+  function updateHud() {
+    ui.score.textContent = score.toLocaleString();
+    const t = Math.max(0, Math.ceil(timeLeft));
+    ui.time.textContent = String(t);
+    ui.time.classList.toggle('urgent', mode === 'playing' && t <= 10);
+    ui.combo.textContent = combo > 0 ? `${combo}` : '0';
+    ui.life.textContent = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, MAX_LIFE - life));
+    ui.bestMini.textContent = `BEST ${bestScore.toLocaleString()}`;
+
+    const isFever = feverTimer > 0;
+    ui.feverStrip.classList.toggle('active', isFever);
+    if (isFever) {
+      ui.feverLabel.textContent = '★ フィーバー！ 2倍';
+      ui.feverFill.style.width = `${clamp((feverTimer / FEVER_DURATION) * 100, 0, 100)}%`;
+    } else {
+      ui.feverLabel.textContent = '開運ゲージ';
+      ui.feverFill.style.width = `${clamp((feverCharge / FEVER_GOAL) * 100, 0, 100)}%`;
+    }
+  }
+
+  // Omikuji generator (positive, crowd-pleasing 2027 Year of the Sheep fortunes)
+  const OMIKUJI_TABLE = [
+    {
+      min: 7000, rank: '超大吉',
+      msgs: [
+        '2027年の主役はあなた！初日の出のごとく運気が最高潮に輝きます。',
+        '丁未の追い風を独り占め！やりたいことに思い切って挑戦する大チャンス。',
+      ],
+      lucky: '黄金の羊グッズ・温かいお茶',
+    },
+    {
+      min: 4500, rank: '大吉',
+      msgs: [
+        '笑顔と良いご縁がふんわり広がる一年。小さな親切が大きな福に育ちます。',
+        '努力がしっかり実を結ぶ年！焦らず自分のペースで進めば万事順調です。',
+      ],
+      lucky: '赤いお年玉袋・みかん',
+    },
+    {
+      min: 2800, rank: '中吉',
+      msgs: [
+        'うれしい発見が次々と舞い込む予感。新しい趣味や場所に出かけてみよう。',
+        '人とのつながりが幸運のカギ。ひと言「ありがとう」を大切にすると◎。',
+      ],
+      lucky: '白いもこもこ小物・だるま',
+    },
+    {
+      min: 1500, rank: '吉',
+      msgs: [
+        '穏やかで心地よい毎日が続く一年。おいしいごはんと十分な休息が吉。',
+        'コツコツ続けるほど運気上昇！春の訪れとともにうれしい便りがありそう。',
+      ],
+      lucky: '鏡餅・お雑煮',
+    },
+    {
+      min: 0, rank: '小吉',
+      msgs: [
+        '伸びしろたっぷりな2027年！まずは今日ひとつ楽しいことをしてみよう。',
+        '深呼吸してのんびり進めば大丈夫。もう一回遊ぶと大吉が出るかも？',
+      ],
+      lucky: '初日の出の写真・金平糖',
+    },
+  ];
+
+  function drawOmikuji(sc) {
+    const tier = OMIKUJI_TABLE.find(t => sc >= t.min) || OMIKUJI_TABLE[OMIKUJI_TABLE.length - 1];
+    const msg = tier.msgs[Math.floor(Math.random() * tier.msgs.length)];
+    return { rank: tier.rank, msg, lucky: tier.lucky };
+  }
+
+  // Particles & fireworks
+  const FW_PALETTES = [
+    ['#ffd76b', '#ff6b6b', '#fff6d6'],
+    ['#ff99c8', '#ffe66d', '#ffffff'],
+    ['#72efdd', '#ffd76b', '#a8dadc'],
+    ['#ff8c42', '#fff3b0', '#ff4d6d'],
+  ];
+
+  function launchFirework(x, y, power = 1, silent = false) {
+    const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+    const count = Math.round(30 * power);
+    const ring = {
+      x, y, r: 2, maxR: 38 * power, alpha: 0.7, color: palette[0],
+    };
+    fireworks.push(ring);
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+      const spd = (55 + Math.random() * 115) * power;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        drag: 0.96,
+        grav: 62,
+        life: 0.7 + Math.random() * 0.55,
+        maxLife: 1.25,
+        size: 1.8 + Math.random() * 2.4,
+        color: palette[i % palette.length],
+        spark: true,
+      });
+    }
+    if (!silent && mode === 'playing') sfx.firework();
+  }
+
+  function spawnBurst(x, y, color, count = 14, speed = 130) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (0.35 + Math.random() * 0.85) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s - 30,
+        drag: 0.94,
+        grav: 180,
+        life: 0.42 + Math.random() * 0.32,
+        maxLife: 0.74,
+        size: 2.5 + Math.random() * 3,
+        color: i % 3 === 0 ? '#fff9d6' : color,
+        spark: false,
+      });
+    }
+  }
+
+  function addText(x, y, text, color = '#ffe27a', size = 20) {
+    floatingTexts.push({ x, y, text, color, size, life: 0.85, maxLife: 0.85, vy: -58 });
+  }
+
+  // Item spawning
+  function spawnItem() {
+    const progress = clamp(elapsed / GAME_DURATION, 0, 1);
+    const isFever = feverTimer > 0;
+    const pad = Math.max(30, W * 0.08);
+    const x = pad + Math.random() * (W - pad * 2);
+
+    let type = 'otoshidama';
+    const r = Math.random();
+
+    if (isFever) {
+      if (r < 0.14) type = 'sheep';
+      else if (r < 0.45) type = 'goldBag';
+      else if (r < 0.70) type = 'daruma';
+      else type = 'kagami';
+    } else {
+      const badChance = 0.15 + progress * 0.12;
+      if (r < badChance) type = 'yaku';
+      else if (life < MAX_LIFE && r < badChance + 0.055) type = 'scroll';
+      else if (r < badChance + 0.09) type = 'sheep';
+      else if (r < badChance + 0.22) type = 'goldBag';
+      else if (r < badChance + 0.38) type = 'daruma';
+      else if (r < badChance + 0.57) type = 'kagami';
+      else type = 'otoshidama';
+    }
+
+    const baseSpeed = (145 + progress * 105) * (isFever ? 1.18 : 1) * (H / 520);
+    const specs = {
+      otoshidama: { r: 22, speed: baseSpeed * 0.96, pts: 100, fever: 10 },
+      kagami:     { r: 23, speed: baseSpeed * 0.88, pts: 150, fever: 12 },
+      daruma:     { r: 22, speed: baseSpeed * 1.04, pts: 200, fever: 18 },
+      goldBag:    { r: 23, speed: baseSpeed * 1.16, pts: 300, fever: 20 },
+      sheep:      { r: 26, speed: baseSpeed * 1.24, pts: 500, fever: 100 },
+      scroll:     { r: 22, speed: baseSpeed * 0.94, pts: 100, fever: 15 },
+      yaku:       { r: 22, speed: baseSpeed * 1.06, pts: 0, fever: 0 },
+    };
+    const sp = specs[type];
+    items.push({
+      type,
+      x,
+      y: -34,
+      r: sp.r,
+      vy: sp.speed * (0.9 + Math.random() * 0.25),
+      vx: (Math.random() - 0.5) * 28,
+      rot: (Math.random() - 0.5) * 0.35,
+      swayPhase: Math.random() * Math.PI * 2,
+      swayAmp: type === 'yaku' ? 18 : 12 + Math.random() * 14,
+      pts: sp.pts,
+      fever: sp.fever,
+    });
+  }
+
+  function convertYakuToGold() {
+    for (const it of items) {
+      if (it.type === 'yaku') {
+        it.type = 'goldBag';
+        it.pts = 300;
+        it.fever = 0;
+        spawnBurst(it.x, it.y, '#ffd76b', 10, 95);
+      }
+    }
+  }
+
+  function activateFever() {
+    const already = feverTimer > 0;
+    feverTimer = FEVER_DURATION;
+    feverCharge = 0;
+    convertYakuToGold();
+    sfx.fever();
+    addText(W / 2, H * 0.34, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
+    launchFirework(W * 0.28, H * 0.26, 1.2, true);
+    launchFirework(W * 0.72, H * 0.24, 1.2, true);
+    ui.bottomStatus.innerHTML = '<b>★ フィーバー中！</b> スコア2倍＆厄玉ゼロ！';
+  }
+
+  // Lifecycle
+  function startGame() {
+    ensureAudio();
+    sfx.start();
+    mode = 'playing';
+    elapsed = 0;
+    timeLeft = GAME_DURATION;
+    score = 0;
+    life = MAX_LIFE;
+    combo = 0;
+    maxCombo = 0;
+    caughtCount = 0;
+    feverCharge = 0;
+    feverTimer = 0;
+    invulnTimer = 0;
+    shakeTimer = 0;
+    spawnTimer = 0.25;
+    isNewRecord = false;
+    items = [];
+    floatingTexts = [];
+    player.x = W / 2;
+    player.targetX = W / 2;
+    player.vx = 0;
+    player.tilt = 0;
+    player.happyTimer = 0;
+    player.hurtTimer = 0;
+    player.usingPointer = false;
+    ui.shareToast.textContent = '';
+    ui.titleOverlay.hidden = true;
+    ui.resultOverlay.hidden = true;
+    ui.bottomStatus.innerHTML = 'お年玉をキャッチ！<b>厄玉</b>だけよけよう！';
+    updateHud();
+    launchFirework(W * 0.3, H * 0.25, 1.0, true);
+    launchFirework(W * 0.7, H * 0.28, 1.0, true);
+  }
+
+  function finishGame(reason) {
+    mode = 'result';
+    sfx.finish();
+    isNewRecord = score > bestScore && score > 0;
+    if (isNewRecord) {
+      bestScore = score;
+      try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+    }
+    lastOmikuji = drawOmikuji(score);
+    ui.resultKicker.textContent = reason === 'time' ? '2027 新春結果 • タイムアップ！' : '2027 新春結果 • 厄に当たった！';
+    ui.resultHeading.textContent = score >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
+    ui.newRecordBadge.hidden = !isNewRecord;
+    ui.omikujiRank.textContent = lastOmikuji.rank;
+    ui.omikujiMsg.textContent = lastOmikuji.msg;
+    ui.omikujiLucky.textContent = `ラッキーアイテム：${lastOmikuji.lucky}`;
+    ui.resScore.textContent = score.toLocaleString();
+    ui.resCombo.textContent = String(maxCombo);
+    ui.resBest.textContent = bestScore.toLocaleString();
+    ui.shareToast.textContent = '';
+    ui.resultOverlay.hidden = false;
+    ui.bottomStatus.innerHTML = '結果をシェアしてみんなと<b>2027年の運勢</b>を比べよう！';
+    updateHud();
+    launchFirework(W * 0.25, H * 0.22, 1.35, true);
+    launchFirework(W * 0.5, H * 0.18, 1.45, true);
+    launchFirework(W * 0.75, H * 0.22, 1.35, true);
+  }
+
+  function backToTitle() {
+    mode = 'title';
+    items = [];
+    feverTimer = 0;
+    ui.resultOverlay.hidden = true;
+    ui.titleOverlay.hidden = false;
+    ui.bottomStatus.innerHTML = 'ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！';
+    updateHud();
+  }
+
+  function copyShareText() {
+    const url = location.href.split('#')[0];
+    const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
+    const text = `【あけおめ！2027 初日の出キャッチャー】\nスコア：${score.toLocaleString()}点（最大${maxCombo}コンボ）\n2027年の運勢：${rank}！\nあなたは何点いく？👇\n${url}`;
+
+    const done = () => {
+      ui.shareToast.textContent = 'コピーしました！LINEやSNSに貼り付けてシェア♪';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    } catch (_) {
+      ui.shareToast.textContent = 'コピーできなかったためURLを直接共有してください。';
+    }
+  }
+
+  ui.startBtn.addEventListener('click', startGame);
+  ui.retryBtn.addEventListener('click', startGame);
+  ui.homeBtn.addEventListener('click', backToTitle);
+  ui.shareBtn.addEventListener('click', copyShareText);
+
+  // Update simulation
+  function update(dt) {
+    bgClock += dt;
+
+    // Ambient fireworks
+    fireworkTimer -= dt;
+    if (fireworkTimer <= 0) {
+      const inFever = mode === 'playing' && feverTimer > 0;
+      const inTitle = mode !== 'playing';
+      const x = W * (0.14 + Math.random() * 0.72);
+      const y = H * (0.14 + Math.random() * 0.30);
+      launchFirework(x, y, inFever ? 1.25 : 0.9, inTitle);
+      fireworkTimer = inFever ? 0.52 + Math.random() * 0.4 : inTitle ? 1.35 + Math.random() * 1.1 : 1.7 + Math.random() * 1.4;
+    }
+
+    // Petals
+    for (const p of petals) {
+      p.x += (p.vx + Math.sin(bgClock * 1.4 + p.rot) * 14) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+      if (p.x < -12) p.x = W + 12;
+      if (p.x > W + 12) p.x = -12;
+    }
+
+    // Fireworks rings & particles
+    for (let i = fireworks.length - 1; i >= 0; i--) {
+      const fw = fireworks[i];
+      fw.r += (fw.maxR - fw.r) * Math.min(1, dt * 6);
+      fw.alpha -= dt * 1.3;
+      if (fw.alpha <= 0) fireworks.splice(i, 1);
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      const dragPow = Math.pow(p.drag, dt * 60);
+      p.vx *= dragPow;
+      p.vy *= dragPow;
+      p.vy += p.grav * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const t = floatingTexts[i];
+      t.y += t.vy * dt;
+      t.vy *= Math.pow(0.95, dt * 60);
+      t.life -= dt;
+      if (t.life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    // Shake decay
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (player.bounce > 0) player.bounce = Math.max(0, player.bounce - dt * 5);
+    if (player.happyTimer > 0) player.happyTimer = Math.max(0, player.happyTimer - dt);
+    if (player.hurtTimer > 0) player.hurtTimer = Math.max(0, player.hurtTimer - dt);
+
+    if (mode !== 'playing') {
+      // Gentle idle sway on title/result screen
+      const target = W / 2 + Math.sin(bgClock * 0.9) * Math.min(W * 0.16, 95);
+      const prevX = player.x;
+      player.x += (target - player.x) * Math.min(1, dt * 3.5);
+      player.tilt = clamp((player.x - prevX) / Math.max(dt, 0.016) / 600, -0.18, 0.18);
+      return;
+    }
+
+    elapsed += dt;
+    timeLeft -= dt;
+    if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
+
+    if (feverTimer > 0) {
+      feverTimer = Math.max(0, feverTimer - dt);
+      if (feverTimer === 0) {
+        ui.bottomStatus.innerHTML = 'お年玉をキャッチ！<b>厄玉</b>だけよけよう！';
+      }
+    }
+
+    // Player movement
+    const pad = Math.min(44, W * 0.09);
+    const keySpeed = Math.max(360, W * 0.72);
+    const prevX = player.x;
+    if (keys.left && !keys.right) {
+      player.targetX = clamp(player.x - keySpeed * dt, pad, W - pad);
+      player.x = player.targetX;
+    } else if (keys.right && !keys.left) {
+      player.targetX = clamp(player.x + keySpeed * dt, pad, W - pad);
+      player.x = player.targetX;
+    } else {
+      const follow = player.usingPointer ? 18 : 10;
+      player.x += (player.targetX - player.x) * Math.min(1, dt * follow);
+      player.x = clamp(player.x, pad, W - pad);
+    }
+    player.vx = (player.x - prevX) / Math.max(dt, 0.008);
+    player.tilt += (clamp(player.vx / 620, -0.24, 0.24) - player.tilt) * Math.min(1, dt * 14);
+
+    // Spawn items
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      const progress = clamp(elapsed / GAME_DURATION, 0, 1);
+      spawnItem();
+      if (feverTimer > 0 && Math.random() < 0.35) spawnItem();
+      spawnTimer = feverTimer > 0
+        ? 0.26 + Math.random() * 0.16
+        : Math.max(0.32, 0.68 - progress * 0.28) + Math.random() * 0.16;
+    }
+
+    // Tray catch zone (generous & forgiving so everyone has fun)
+    const trayX = player.x;
+    const trayY = groundY - 46;
+    const catchHalfW = 48;
+    const catchHalfH = 28;
+
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.vy * dt;
+      it.x += Math.sin(bgClock * 2.6 + it.swayPhase) * it.swayAmp * dt + it.vx * dt * 0.2;
+      it.x = clamp(it.x, 22, W - 22);
+      it.rot = Math.sin(bgClock * 3 + it.swayPhase) * 0.16;
+
+      // Slight friendly magnet for good items close to the tray
+      if (it.type !== 'yaku' && Math.abs(it.y - trayY) < 70 && Math.abs(it.x - trayX) < 82) {
+        it.x += (trayX - it.x) * Math.min(1, dt * 3.8);
+      }
+
+      const dx = Math.abs(it.x - trayX);
+      const dy = Math.abs(it.y - trayY);
+      const hitGood = it.type !== 'yaku' && dx < catchHalfW + it.r * 0.45 && dy < catchHalfH + it.r * 0.45;
+      const hitBad = it.type === 'yaku' && dx < catchHalfW * 0.66 + it.r * 0.32 && dy < catchHalfH * 0.68 + it.r * 0.32;
+
+      if (hitGood) {
+        caughtCount++;
+        player.bounce = 1;
+        player.happyTimer = 0.55;
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
+        const feverMult = feverTimer > 0 ? 2 : 1;
+        const earned = Math.round((it.pts * comboMult * feverMult) / 10) * 10;
+        score += earned;
+
+        if (it.type === 'scroll' && life < MAX_LIFE) {
+          life++;
+          sfx.heal();
+          spawnBurst(it.x, it.y, '#9ef5c0', 18, 160);
+          addText(it.x, it.y - 16, '厄払い ♥+1', '#9ef5c0', 22);
+        } else if (it.type === 'sheep') {
+          sfx.rare();
+          spawnBurst(it.x, it.y, '#ffe066', 28, 210);
+          addText(it.x, it.y - 18, `黄金未 +${earned}!`, '#fff3a1', 26);
+          activateFever();
+        } else {
+          sfx.catch(combo - 1);
+          const col = it.type === 'goldBag' ? '#ffd76b' : it.type === 'daruma' ? '#ff6b6b' : '#ffe6a3';
+          spawnBurst(it.x, it.y, col, it.type === 'goldBag' ? 20 : 12, it.type === 'goldBag' ? 175 : 130);
+          addText(it.x, it.y - 12, `+${earned}`, it.type === 'goldBag' ? '#fff08a' : '#ffffff', it.type === 'goldBag' ? 22 : 18);
+          if (it.type === 'goldBag') {
+            launchFirework(it.x, Math.max(H * 0.18, it.y - 120), 0.75, true);
+          }
+          if (feverTimer <= 0) {
+            feverCharge = Math.min(FEVER_GOAL, feverCharge + it.fever);
+            if (feverCharge >= FEVER_GOAL) activateFever();
+          }
+        }
+        items.splice(i, 1);
+        continue;
+      }
+
+      if (hitBad) {
+        if (invulnTimer <= 0) {
+          life--;
+          combo = 0;
+          invulnTimer = 1.25;
+          shakeTimer = 0.32;
+          shakeMag = 9;
+          player.hurtTimer = 0.7;
+          sfx.hit();
+          spawnBurst(it.x, it.y, '#ff5e78', 20, 175);
+          addText(it.x, it.y - 14, '厄！ -♥', '#ff8aa1', 24);
+          items.splice(i, 1);
+          if (life <= 0) {
+            updateHud();
+            finishGame('life');
+            return;
+          }
+        } else {
+          items.splice(i, 1);
+        }
+        continue;
+      }
+
+      if (it.y > H + 46) {
+        items.splice(i, 1);
+      }
+    }
+
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateHud();
+      finishGame('time');
+      return;
+    }
+
+    updateHud();
+  }
+
+  // Rendering helpers
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpColor(c1, c2, t) {
+    const r = Math.round(lerp(c1[0], c2[0], t));
+    const g = Math.round(lerp(c1[1], c2[1], t));
+    const b = Math.round(lerp(c1[2], c2[2], t));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawSkyAndScenery() {
+    // Dawn progress: 0 = midnight New Year, 1 = glorious Hatsuhinode sunrise
+    const rawProg = mode === 'playing' ? clamp(elapsed / GAME_DURATION, 0, 1) : mode === 'result' ? 0.92 : 0.35 + Math.sin(bgClock * 0.25) * 0.12;
+    const isFever = mode === 'playing' && feverTimer > 0;
+
+    // Sky gradient colors
+    const topCol = isFever
+      ? lerpColor([108, 22, 62], [186, 62, 48], 0.5)
+      : lerpColor([15, 11, 45], [58, 42, 110], rawProg);
+    const midCol = isFever
+      ? lerpColor([196, 56, 70], [238, 128, 56], 0.5)
+      : lerpColor([44, 21, 78], [202, 74, 88], rawProg);
+    const botCol = isFever
+      ? '#ffd76b'
+      : lerpColor([92, 30, 82], [255, 188, 92], rawProg);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+    sky.addColorStop(0, topCol);
+    sky.addColorStop(0.62, midCol);
+    sky.addColorStop(1, botCol);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, horizonY + 4);
+
+    // Twinkling stars (fade gently as dawn arrives)
+    const starAlpha = clamp(1 - rawProg * 0.85, 0.1, 1);
+    ctx.fillStyle = '#fff9df';
+    for (const s of stars) {
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(bgClock * s.speed + s.phase));
+      ctx.globalAlpha = tw * starAlpha;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // First sunrise (Hatsuhinode) rising behind Mt. Fuji
+    const sunR = clamp(Math.min(W, H) * 0.16, 46, 92);
+    const sunX = W * 0.5;
+    const sunY = lerp(horizonY + sunR * 0.45, horizonY - sunR * 0.68, Math.pow(rawProg, 0.85));
+
+    // Rotating golden sunbeams
+    if (rawProg > 0.15 || isFever) {
+      ctx.save();
+      ctx.translate(sunX, sunY);
+      ctx.rotate(bgClock * 0.08);
+      const beamAlpha = isFever ? 0.2 : clamp((rawProg - 0.12) * 0.26, 0, 0.22);
+      const rayCount = 12;
+      ctx.fillStyle = `rgba(255,226,122,${beamAlpha})`;
+      for (let i = 0; i < rayCount; i++) {
+        ctx.rotate((Math.PI * 2) / rayCount);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-Math.max(W, H) * 0.07, -Math.max(W, H) * 0.9);
+        ctx.lineTo(Math.max(W, H) * 0.07, -Math.max(W, H) * 0.9);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Sun glow halo
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 2.5);
+    sunGlow.addColorStop(0, 'rgba(255,244,175,0.95)');
+    sunGlow.addColorStop(0.32, 'rgba(255,148,74,0.55)');
+    sunGlow.addColorStop(1, 'rgba(255,120,60,0)');
+    ctx.fillStyle = sunGlow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sun disc
+    const sunDisc = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+    sunDisc.addColorStop(0, '#fff4b8');
+    sunDisc.addColorStop(0.55, '#ffaa44');
+    sunDisc.addColorStop(1, '#ff5940');
+    ctx.fillStyle = sunDisc;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Fireworks behind clouds/Fuji
+    for (const fw of fireworks) {
+      ctx.globalAlpha = Math.max(0, fw.alpha);
+      ctx.strokeStyle = fw.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Japanese-style drifting kasumi clouds (gold-trimmed)
+    for (const c of clouds) {
+      const cx = ((c.x + bgClock * c.s) % 1.35 - 0.175) * W;
+      const cy = c.y * horizonY;
+      const cw = c.w * W;
+      const ch = 12;
+      ctx.fillStyle = isFever ? 'rgba(255,235,175,0.28)' : 'rgba(255,220,185,0.16)';
+      ctx.strokeStyle = 'rgba(255,215,107,0.34)';
+      ctx.lineWidth = 1;
+      roundRect(cx, cy, cw, ch, 8);
+      ctx.fill();
+      ctx.stroke();
+      roundRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch, 8);
+      ctx.fill();
+    }
+
+    // Mt. Fuji silhouette with snow cap
+    const fujiW = Math.min(W * 0.88, 660);
+    const fujiH = Math.min(horizonY * 0.54, 175);
+    const fx = W * 0.5;
+    const fy = horizonY + 1;
+
+    const fujiGrad = ctx.createLinearGradient(fx, fy - fujiH, fx, fy);
+    fujiGrad.addColorStop(0, '#363b78');
+    fujiGrad.addColorStop(0.55, '#251d4c');
+    fujiGrad.addColorStop(1, '#171033');
+    ctx.fillStyle = fujiGrad;
+    ctx.beginPath();
+    ctx.moveTo(fx - fujiW * 0.5, fy);
+    ctx.quadraticCurveTo(fx - fujiW * 0.18, fy - fujiH * 0.25, fx - fujiW * 0.085, fy - fujiH);
+    ctx.lineTo(fx + fujiW * 0.085, fy - fujiH);
+    ctx.quadraticCurveTo(fx + fujiW * 0.18, fy - fujiH * 0.25, fx + fujiW * 0.5, fy);
+    ctx.closePath();
+    ctx.fill();
+
+    // Snow cap
+    const snowH = fujiH * 0.36;
+    const snowGrad = ctx.createLinearGradient(fx, fy - fujiH, fx, fy - fujiH + snowH);
+    snowGrad.addColorStop(0, '#fffdf8');
+    snowGrad.addColorStop(1, '#e8d9f3');
+    ctx.fillStyle = snowGrad;
+    ctx.beginPath();
+    ctx.moveTo(fx - fujiW * 0.085, fy - fujiH);
+    ctx.lineTo(fx + fujiW * 0.085, fy - fujiH);
+    ctx.lineTo(fx + fujiW * 0.165, fy - fujiH + snowH);
+    ctx.lineTo(fx + fujiW * 0.09, fy - fujiH + snowH * 0.78);
+    ctx.lineTo(fx + fujiW * 0.025, fy - fujiH + snowH * 1.05);
+    ctx.lineTo(fx - fujiW * 0.04, fy - fujiH + snowH * 0.8);
+    ctx.lineTo(fx - fujiW * 0.10, fy - fujiH + snowH * 1.02);
+    ctx.lineTo(fx - fujiW * 0.165, fy - fujiH + snowH);
+    ctx.closePath();
+    ctx.fill();
+
+    // Side pine-covered hills
+    ctx.fillStyle = '#120a29';
+    ctx.beginPath();
+    ctx.moveTo(0, fy);
+    ctx.quadraticCurveTo(W * 0.12, fy - 38, W * 0.28, fy);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(W, fy);
+    ctx.quadraticCurveTo(W * 0.88, fy - 42, W * 0.72, fy);
+    ctx.closePath();
+    ctx.fill();
+
+    // Decorative vermilion torii gate on left shore (subtle, nostalgic New Year touch)
+    const tx = W * 0.12;
+    const ty = fy;
+    const ts = Math.max(0.6, Math.min(1, W / 640));
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.scale(ts, ts);
+    ctx.fillStyle = '#c8233c';
+    ctx.fillRect(-16, -34, 4.5, 34);
+    ctx.fillRect(11.5, -34, 4.5, 34);
+    ctx.fillRect(-20, -25, 40, 3.5);
+    ctx.beginPath();
+    ctx.moveTo(-25, -35);
+    ctx.quadraticCurveTo(0, -30, 25, -35);
+    ctx.lineTo(24, -39);
+    ctx.quadraticCurveTo(0, -34, -24, -39);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#201028';
+    ctx.fillRect(-24, -40, 48, 2.5);
+    ctx.restore();
+
+    // Lake / ground reflection
+    const water = ctx.createLinearGradient(0, horizonY, 0, H);
+    water.addColorStop(0, isFever ? '#d4624c' : lerpColor([48, 22, 68], [162, 68, 72], rawProg));
+    water.addColorStop(0.55, '#1d1239');
+    water.addColorStop(1, '#0e0820');
+    ctx.fillStyle = water;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+
+    // Shimmering sunrise reflection on water
+    const reflAlpha = 0.25 + rawProg * 0.35;
+    ctx.fillStyle = `rgba(255,215,107,${reflAlpha})`;
+    for (let i = 0; i < 8; i++) {
+      const ry = horizonY + 8 + i * ((H - horizonY) * 0.085);
+      const rw = (sunR * 1.65 - i * 6) + Math.sin(bgClock * 3 + i * 1.1) * 14;
+      if (rw > 8) {
+        roundRect(W * 0.5 - rw / 2, ry, rw, 3, 2);
+        ctx.fill();
+      }
+    }
+
+    // Wooden shrine walkway floor where the sheep runs
+    ctx.fillStyle = 'rgba(20,11,36,0.72)';
+    ctx.fillRect(0, groundY + 12, W, H - groundY);
+    ctx.fillStyle = 'rgba(255,215,107,0.35)';
+    ctx.fillRect(0, groundY + 12, W, 2);
+
+    // Subtle hanging lanterns on top corners (festive New Year frame!)
+    drawLantern(28, 20, Math.sin(bgClock * 1.8) * 0.08);
+    drawLantern(W - 28, 20, Math.sin(bgClock * 1.8 + 1.4) * 0.08);
+  }
+
+  function drawLantern(x, y, sway) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(sway);
+    ctx.strokeStyle = 'rgba(255,215,107,0.65)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -24);
+    ctx.lineTo(0, 0);
+    ctx.stroke();
+
+    const g = ctx.createRadialGradient(0, 18, 2, 0, 18, 30);
+    g.addColorStop(0, 'rgba(255,140,80,0.45)');
+    g.addColorStop(1, 'rgba(255,100,60,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 18, 30, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#e63946';
+    ctx.beginPath();
+    ctx.ellipse(0, 18, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,220,130,0.45)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-11, 13); ctx.lineTo(11, 13);
+    ctx.moveTo(-11, 23); ctx.lineTo(11, 23);
+    ctx.stroke();
+
+    ctx.fillStyle = '#241224';
+    ctx.fillRect(-7, 1, 14, 4);
+    ctx.fillRect(-7, 32, 14, 4);
+    ctx.strokeStyle = '#ffd76b';
+    ctx.beginPath();
+    ctx.moveTo(0, 36); ctx.lineTo(0, 44);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function roundRect(x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  // Cute fluffy 2027 Sheep player carrying a vermilion Sanpo tray
+  function drawPlayer() {
+    if (invulnTimer > 0 && Math.floor(invulnTimer * 14) % 2 === 0) return;
+
+    const bounceY = Math.sin(player.bounce * Math.PI) * -9;
+    const scaleX = 1 + Math.sin(player.bounce * Math.PI) * 0.1;
+    const scaleY = 1 - Math.sin(player.bounce * Math.PI) * 0.08;
+
+    ctx.save();
+    ctx.translate(player.x, groundY + bounceY);
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.34)';
+    ctx.beginPath();
+    ctx.ellipse(0, 14 - bounceY, 34, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.rotate(player.tilt);
+    ctx.scale(scaleX, scaleY);
+
+    // Little legs
+    const runSwing = Math.min(1, Math.abs(player.vx) / 260) * Math.sin(bgClock * 20) * 6;
+    ctx.fillStyle = '#4c323a';
+    roundRect(-14 + runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
+    roundRect(6 - runSwing * 0.5, -2, 8, 15, 4); ctx.fill();
+
+    // Fluffy wool body (cloud puffs)
+    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : '#fffaf0';
+    ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : '#e6d5bd';
+    ctx.lineWidth = 1.6;
+    const puffs = [
+      [-18, -14, 15], [0, -24, 19], [18, -14, 15],
+      [-11, -3, 14], [11, -3, 14], [0, -11, 18],
+    ];
+    ctx.beginPath();
+    for (const [px, py, pr] of puffs) {
+      ctx.moveTo(px + pr, py);
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+    }
+    ctx.fill();
+
+    // Red & white festive collar ribbon + gold bell
+    ctx.strokeStyle = '#e63946';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, -17, 16, 0.25, Math.PI - 0.25);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd76b';
+    ctx.beginPath();
+    ctx.arc(0, -2, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#b46a10';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Sheep ears
+    ctx.fillStyle = '#5c3c44';
+    ctx.beginPath();
+    ctx.ellipse(-20, -30, 8, 4.5, -0.45, 0, Math.PI * 2);
+    ctx.ellipse(20, -30, 8, 4.5, 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cute sheep face
+    ctx.fillStyle = '#f8e6cf';
+    ctx.beginPath();
+    ctx.ellipse(0, -24, 15.5, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Fluffy head tuft
+    ctx.fillStyle = feverTimer > 0 ? '#fff5c8' : '#fffaf0';
+    ctx.beginPath();
+    ctx.arc(-6, -36, 7.5, 0, Math.PI * 2);
+    ctx.arc(2, -38, 8.5, 0, Math.PI * 2);
+    ctx.arc(8, -35, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cute curled horns (tiny & golden)
+    ctx.strokeStyle = '#e5a52a';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-13, -37, 5, Math.PI * 0.6, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(13, -37, 5, Math.PI * 1.1, Math.PI * 2.4);
+    ctx.stroke();
+
+    // Rosy cheeks
+    ctx.fillStyle = 'rgba(255,120,130,0.5)';
+    ctx.beginPath();
+    ctx.ellipse(-8.5, -20.5, 3.8, 2.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(8.5, -20.5, 3.8, 2.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyes / expressions
+    ctx.strokeStyle = '#2d1a24';
+    ctx.fillStyle = '#2d1a24';
+    ctx.lineWidth = 2;
+    if (player.hurtTimer > 0) {
+      // > <
+      ctx.beginPath();
+      ctx.moveTo(-8, -28); ctx.lineTo(-4, -25); ctx.lineTo(-8, -22);
+      ctx.moveTo(8, -28); ctx.lineTo(4, -25); ctx.lineTo(8, -22);
+      ctx.stroke();
+    } else if (player.happyTimer > 0 || feverTimer > 0) {
+      // ^ ^
+      ctx.beginPath();
+      ctx.arc(-6, -24, 3.2, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(6, -24, 3.2, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(-6, -25, 2.4, 0, Math.PI * 2);
+      ctx.arc(6, -25, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-5.3, -25.8, 0.9, 0, Math.PI * 2);
+      ctx.arc(6.7, -25.8, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Little smile
+    ctx.strokeStyle = '#4a2932';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, -21, 3.2, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+
+    // Lacquered vermilion tray (held above the sheep head to catch blessings!)
+    if (feverTimer > 0) {
+      const aura = ctx.createRadialGradient(0, -48, 8, 0, -48, 60);
+      aura.addColorStop(0, 'rgba(255,230,110,0.6)');
+      aura.addColorStop(1, 'rgba(255,180,50,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, -48, 60, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Tray arms
+    ctx.fillStyle = '#fffaf0';
+    ctx.beginPath();
+    ctx.ellipse(-28, -36, 7, 11, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(28, -36, 7, 11, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tray body
+    ctx.fillStyle = '#b91c34';
+    ctx.strokeStyle = '#ffd76b';
+    ctx.lineWidth = 2;
+    roundRect(-45, -52, 90, 12, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Tray inner rim highlight
+    ctx.fillStyle = '#ffd76b';
+    roundRect(-39, -50, 78, 3, 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Custom high-craft vector items
+  function drawItem(it) {
+    ctx.save();
+    ctx.translate(it.x, it.y);
+    ctx.rotate(it.rot);
+
+    if (it.type === 'otoshidama' || it.type === 'goldBag') {
+      const isGold = it.type === 'goldBag';
+      if (isGold) {
+        const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 32);
+        glow.addColorStop(0, 'rgba(255,235,130,0.75)');
+        glow.addColorStop(1, 'rgba(255,190,40,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = isGold ? '#ffd75e' : '#e63946';
+      ctx.strokeStyle = isGold ? '#fff5be' : '#ffd76b';
+      ctx.lineWidth = 2;
+      roundRect(-15, -20, 30, 40, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Mizuhiki decorative cord
+      ctx.strokeStyle = isGold ? '#d92646' : '#ffe07d';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-15, -2); ctx.lineTo(15, -2);
+      ctx.stroke();
+      ctx.fillStyle = isGold ? '#d92646' : '#ffe07d';
+      ctx.beginPath();
+      ctx.arc(-5, -2, 3.6, 0, Math.PI * 2);
+      ctx.arc(5, -2, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = isGold ? '#7a192a' : '#fff8d6';
+      ctx.font = '900 10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('寿', 0, 14);
+    } else if (it.type === 'kagami') {
+      // Base tray
+      ctx.fillStyle = '#c8233c';
+      ctx.fillRect(-19, 11, 38, 6);
+      // Lower & upper mochi
+      ctx.fillStyle = '#fffcf5';
+      ctx.strokeStyle = '#e7d7bf';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(0, 5, 18, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, -5, 13, 7.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Mikan orange + leaf
+      ctx.fillStyle = '#ff8c24';
+      ctx.beginPath(); ctx.ellipse(0, -14, 7.5, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#38a169';
+      ctx.beginPath(); ctx.ellipse(4, -20, 4.5, 2.3, -0.45, 0, Math.PI * 2); ctx.fill();
+    } else if (it.type === 'daruma') {
+      ctx.fillStyle = '#d62839';
+      ctx.strokeStyle = '#ffd76b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 18, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Face opening
+      ctx.fillStyle = '#fff1d9';
+      ctx.beginPath();
+      ctx.ellipse(0, -5, 12, 8.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Eyebrows & eyes (one filled for wish!)
+      ctx.fillStyle = '#24141d';
+      ctx.fillRect(-9, -11, 6, 2);
+      ctx.fillRect(3, -11, 6, 2);
+      ctx.beginPath(); ctx.arc(-5.5, -5.5, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#24141d'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(5.5, -5.5, 2.6, 0, Math.PI * 2); ctx.stroke();
+      // Gold belly accent
+      ctx.strokeStyle = '#ffd76b'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(0, 11, 6.5, 0.2, Math.PI - 0.2); ctx.stroke();
+    } else if (it.type === 'sheep') {
+      // Rare Golden 2027 Sheep!
+      const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 38);
+      glow.addColorStop(0, 'rgba(255,240,120,0.9)');
+      glow.addColorStop(1, 'rgba(255,180,30,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#ffe066';
+      const puffs = [[-13, -6, 10], [0, -13, 12], [13, -6, 10], [-10, 7, 10], [10, 7, 10], [0, 2, 13]];
+      ctx.beginPath();
+      for (const [px, py, pr] of puffs) { ctx.moveTo(px + pr, py); ctx.arc(px, py, pr, 0, Math.PI * 2); }
+      ctx.fill();
+      ctx.fillStyle = '#fff5cc';
+      ctx.beginPath(); ctx.ellipse(0, 2, 11, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5c2d16';
+      ctx.beginPath(); ctx.arc(-4.2, 1, 1.8, 0, Math.PI * 2); ctx.arc(4.2, 1, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(-10, -9, 4.2, Math.PI * 0.5, Math.PI * 1.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(10, -9, 4.2, Math.PI * 1.1, Math.PI * 2.5); ctx.stroke();
+      ctx.fillStyle = '#78350f';
+      ctx.font = '900 9px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('未', 0, 18);
+    } else if (it.type === 'scroll') {
+      // Healing charm scroll (Daikichi)
+      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 30);
+      glow.addColorStop(0, 'rgba(130,245,190,0.65)');
+      glow.addColorStop(1, 'rgba(60,210,140,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#f8fff8';
+      ctx.strokeStyle = '#2f9e6b';
+      ctx.lineWidth = 2;
+      roundRect(-14, -18, 28, 36, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#c8233c';
+      ctx.fillRect(-16, -20, 32, 5);
+      ctx.fillRect(-16, 15, 32, 5);
+      ctx.fillStyle = '#e63946';
+      ctx.font = '900 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('福', 0, 5);
+    } else if (it.type === 'yaku') {
+      // Dark spiky misfortune orb
+      const aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 29);
+      aura.addColorStop(0, 'rgba(255,60,95,0.55)');
+      aura.addColorStop(1, 'rgba(90,10,50,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.fill();
+
+      // Spikes
+      ctx.fillStyle = '#ff4d6d';
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / 8 + bgClock * 1.4);
+        ctx.beginPath();
+        ctx.moveTo(-4, -14);
+        ctx.lineTo(0, -24);
+        ctx.lineTo(4, -14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#23112d';
+      ctx.strokeStyle = '#ff5e78';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffe2ea';
+      ctx.font = '900 15px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('厄', 0, 1);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.save();
+    if (shakeTimer > 0) {
+      const m = shakeMag * (shakeTimer / 0.32);
+      ctx.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2);
+    }
+
+    drawSkyAndScenery();
+
+    // Ambient gold/sakura petals
+    for (const p of petals) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.gold ? 'rgba(255,220,115,0.65)' : 'rgba(255,190,210,0.58)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Falling items
+    for (const it of items) drawItem(it);
+
+    // Player sheep
+    drawPlayer();
+
+    // Burst & firework particles
+    for (const p of particles) {
+      const a = clamp(p.life / p.maxLife, 0, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (p.spark ? 0.6 + a * 0.6 : 1), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Floating score popups
+    for (const t of floatingTexts) {
+      const a = clamp(t.life / t.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.font = `900 ${t.size}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(24,10,36,0.85)';
+      ctx.strokeText(t.text, t.x, t.y);
+      ctx.fillStyle = t.color;
+      ctx.fillText(t.text, t.x, t.y);
+      ctx.restore();
+    }
+
+    // Subtle golden fever vignette border
+    if (mode === 'playing' && feverTimer > 0) {
+      ctx.strokeStyle = `rgba(255,222,115,${0.35 + Math.sin(bgClock * 12) * 0.2})`;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, W - 8, H - 8);
+    }
+
+    ctx.restore();
+  }
+
+  // Main animation loop
+  let lastTime = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    lastTime = performance.now();
+  });
+
+  new ResizeObserver(resize).observe(arena);
+  resize();
+  updateHud();
+  launchFirework(W * 0.28, H * 0.26, 1.05, true);
+  launchFirework(W * 0.72, H * 0.24, 1.0, true);
+  requestAnimationFrame(frame);
 })();
 </script>
-</body></html>
+</body>
+</html>
