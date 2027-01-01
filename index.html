@@ -931,8 +931,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
 }
 .dex-tabs{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
   margin:6px 0 8px;
 }
 .dex-tab{
@@ -1351,10 +1351,77 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   color:#fff6d6;font-size:12px;font-weight:800;cursor:pointer;
 }
 .challenge-copy-btn:active{transform:scale(.98)}
+.challenge-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.challenge-actions-row .challenge-copy-btn{margin-top:0;font-size:11px;padding:7px 6px}
+.rank-code-btn{
+  width:100%;padding:7px 6px;border-radius:11px;
+  border:1px solid rgba(110,231,183,.45);
+  background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(14,116,144,.28));
+  color:#d9fff0;font-size:11px;font-weight:800;cursor:pointer;
+}
+.rank-code-btn:active{transform:scale(.98)}
+.versus-box{
+  margin:4px 0 6px;padding:7px 9px;border-radius:12px;
+  background:rgba(15,10,30,.58);border:1px solid rgba(255,215,107,.32);
+  text-align:left;
+}
+.versus-row{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:10.5px;font-weight:800;color:#fff2d6}
+.versus-name{width:68px;flex:0 0 68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.versus-track{flex:1;height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.versus-fill{height:100%;border-radius:999px}
+.versus-fill.me{background:linear-gradient(90deg,#f59e0b,#ffe066)}
+.versus-fill.opp{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.versus-score{width:52px;flex:0 0 52px;text-align:right;font-variant-numeric:tabular-nums;color:#ffe49c}
+.streak-pill{
+  display:inline-flex;align-items:center;gap:3px;
+  margin-left:5px;padding:1px 7px;border-radius:999px;
+  background:rgba(234,88,12,.28);border:1px solid rgba(251,146,60,.6);
+  color:#ffedd5;font-size:10px;font-weight:800;
+}
+.rank-import-row{display:flex;gap:5px;margin:6px 0}
+.rank-import-input{
+  flex:1;min-width:0;padding:7px 8px;border-radius:10px;
+  border:1px solid rgba(255,215,107,.35);background:rgba(12,7,26,.7);
+  color:#fff8e8;font-size:11px;
+}
+.rank-filter-row{display:flex;gap:4px;margin:5px 0 7px;flex-wrap:wrap;justify-content:center}
+.rank-filter-chip{
+  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.06);
+  color:#f4e6ff;border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:700;cursor:pointer;
+}
+.rank-filter-chip.active{background:rgba(255,215,107,.24);border-color:#ffd76b;color:#fff8d6}
+.rank-list{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto;padding-right:2px}
+.rank-row{
+  display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  text-align:left;
+}
+.rank-row.is-me{border-color:rgba(255,215,107,.55);background:rgba(255,215,107,.12)}
+.rank-pos{width:24px;flex:0 0 24px;text-align:center;font-size:12px;font-weight:900;color:#ffe28a}
+.rank-meta{flex:1;min-width:0}
+.rank-name{font-size:11.5px;font-weight:800;color:#fff8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-sub{font-size:9.5px;color:#d6c7e8}
+.rank-score{font-size:13px;font-weight:900;color:#ffd76b;font-variant-numeric:tabular-nums}
+.rank-act{
+  border:1px solid rgba(255,215,107,.45);background:rgba(230,57,70,.24);
+  color:#fff2d6;border-radius:8px;padding:3px 6px;font-size:9.5px;font-weight:800;cursor:pointer;
+}
+.rank-del{
+  border:1px solid rgba(255,255,255,.18);background:transparent;
+  color:#cbb8df;border-radius:8px;padding:3px 5px;font-size:9.5px;cursor:pointer;
+}
+.rank-foot-row{display:flex;gap:6px;margin-top:7px}
+.rank-foot-row button{flex:1;font-size:10.5px;padding:6px 6px}
+.rank-msg{min-height:14px;font-size:10px;color:#fde68a;margin:3px 0;text-align:center}
+.rank-empty{font-size:11px;color:#cbb8df;padding:14px 6px;text-align:center}
+.event-mini-note{margin:3px 0 0;font-size:10px;color:#f3dec0;opacity:.9}
 @media(max-width:420px){
   .rule-chip{font-size:10.5px;padding:4px 8px}
   .challenge-banner{font-size:10.5px;padding:4px 8px}
   .mood-chip{font-size:10px;padding:3px 7px}
+  .dex-tab{font-size:10px;padding:5px 2px}
+  .title-actions-row{gap:4px}
+  .title-actions-row .btn-secondary{padding:7px 2px;font-size:10.5px}
 }
 </style>
 </head>
@@ -1369,7 +1436,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.5.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1412,7 +1479,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.5.1</span></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
@@ -1478,10 +1545,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         <button type="button" class="btn-primary" id="startBtn">スタート！</button>
         <div class="title-actions-row">
           <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/18</button>
-          <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ おみくじ 0/7</button>
-          <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 きせかえ</button>
+          <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ 図鑑 0/7</button>
+          <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 装い</button>
+          <button type="button" class="btn-secondary" id="openRankBtn">🏅 順位</button>
         </div>
         <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー</p>
+        <p class="event-mini-note" id="eventCountdownNote"></p>
       </div>
     </div>
 
@@ -1511,6 +1580,18 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
         <div class="next-hint" id="nextGoalHint" hidden></div>
         <div class="challenge-banner beaten" id="resChallengeBanner" hidden></div>
+        <div class="versus-box" id="resVersusBox" hidden aria-label="自分と相手のスコア比較">
+          <div class="versus-row">
+            <span class="versus-name" id="versusMeName">あなた</span>
+            <div class="versus-track"><div class="versus-fill me" id="versusMeFill" style="width:0%"></div></div>
+            <span class="versus-score" id="versusMeScore">0</span>
+          </div>
+          <div class="versus-row">
+            <span class="versus-name" id="versusOppName">相手</span>
+            <div class="versus-track"><div class="versus-fill opp" id="versusOppFill" style="width:0%"></div></div>
+            <span class="versus-score" id="versusOppScore">0</span>
+          </div>
+        </div>
         <div class="hatsuyume-line" id="hatsuyumeLine" hidden></div>
         <div class="break-memo" id="breakMemo" hidden></div>
 
@@ -1537,7 +1618,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="btn-secondary" id="saveImgBtn">画像を保存</button>
           <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
         </div>
-        <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 同じ落下パターンで挑戦状URLをコピー</button>
+        <div class="challenge-actions-row">
+          <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 挑戦状URLコピー</button>
+          <button type="button" class="rank-code-btn" id="rankCodeCopyBtn">🏅 順位コードコピー</button>
+        </div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
         <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
       </div>
@@ -1546,12 +1630,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.5.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.6</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
-          <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績 0/18</button>
-          <button type="button" class="dex-tab" id="tabOmikujiBtn" role="tab" aria-selected="false">⛩ おみくじ 0/7</button>
-          <button type="button" class="dex-tab" id="tabWardrobeBtn" role="tab" aria-selected="false">🐑 きせかえ</button>
+          <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
+          <button type="button" class="dex-tab" id="tabOmikujiBtn" role="tab" aria-selected="false">⛩ おみくじ</button>
+          <button type="button" class="dex-tab" id="tabWardrobeBtn" role="tab" aria-selected="false">🐑 装い</button>
+          <button type="button" class="dex-tab" id="tabRankBtn" role="tab" aria-selected="false">🏅 順位</button>
         </div>
         <div class="trophy-summary">
           <div class="trophy-summary-row">
@@ -1588,6 +1673,24 @@ html.lite-mode .set-chip .lit{text-shadow:none}
             <input id="mottoInput" class="motto-input" type="text" maxlength="14" placeholder="任意・PNG隅に印字（例：健康第一！）">
           </div>
         </div>
+        <div id="rankTabPanel" hidden>
+          <div class="rank-import-row">
+            <input id="rankImportInput" class="rank-import-input" type="text" maxlength="220" placeholder="友達の順位コード or 挑戦状URLを貼付" autocomplete="off">
+            <button type="button" class="btn-secondary" id="rankImportBtn" style="padding:6px 10px;font-size:11px;flex:0 0 auto">取込</button>
+          </div>
+          <div class="rank-msg" id="rankMsg" aria-live="polite"></div>
+          <div class="rank-filter-row" role="group" aria-label="順位モード絞込">
+            <button type="button" class="rank-filter-chip active" data-rmode="all">すべて</button>
+            <button type="button" class="rank-filter-chip" data-rmode="relaxed">のんびり</button>
+            <button type="button" class="rank-filter-chip" data-rmode="normal">ふつう</button>
+            <button type="button" class="rank-filter-chip" data-rmode="hot">激アツ</button>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+          <div class="rank-foot-row">
+            <button type="button" class="btn-secondary" id="rankCopyTopBtn">📋 順位表をコピー</button>
+            <button type="button" class="btn-secondary" id="rankClearBtn">🗑 友達記録を消去</button>
+          </div>
+        </div>
         <p class="trophy-stats-line" id="trophyStatsLine">累計プレイ 0回 ｜ 累計キャッチ 0個</p>
         <button type="button" class="btn-primary" id="closeTrophyBtn">閉じる</button>
       </div>
@@ -1610,9 +1713,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.5.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.6</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.6（第6弾・クラス順位表＆挑戦状フェア化）</strong>
+            端末内完結の「ローカル順位表（第4タブ）」を追加！結果画面の「順位コードコピー」（または挑戦状URL貼付）で友達の記録を取り込み、難易度別の比較・上位5件コピー・ワンタップ再挑戦ができます（外部送信ゼロ・XSS完全対策）。あわせて挑戦状クリア時の紅白金紙吹雪＆PNG「勝」リボン（#59）、同条件で再挑戦（#61）、本日ベスト差HUD（#62）、連続プレイ日数（#63）、日付別あいさつ＆行事カウントダウン（#52/#64）、「自分 vs 相手」比較バー（#65）、挑戦状専用ひと言挑発チップ（#66）を追加。さらにR47-R59（挑戦状URLに難易度m付与で公平化、日替ベスト難易度別化、0時またぎ開始日基準保存、PNG離脱ガード＆拍木SE/羊輪郭/落款厄分岐/括弧2連解消/気分チップPNG反映）を全件反映。
+          </li>
           <li class="log-item">
             <strong>v1.5.1（軽量化＆安定化パッチ）</strong>
             通常シェアURLのクリーン化（不要クエリ・挑戦状パラメータ混入防止）と挑戦状URL短縮、コピー成功時の長押し用テキスト枠クリア、画面遷移後の遅延画像プレビュー被り防止を追加。さらに「おまかせコーデ」の初回タップ無音防止＆未変更時の保存/再描画スキップ、ルールUIのDOM差分更新・0時またぎ同期、磁石オーラ線バッチ描画、雲ループ色指定外出し、水面反射バーfillRect化、軽量モード時の文字シャドウ回避を実施。
@@ -1700,9 +1807,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const OMIKUJI_KEY = 'akeome2027_omikuji_v13';
   const WARDROBE_KEY = 'akeome2027_wardrobe_v14';
   const DAILY_KEY = 'akeome2027_daily_v15';
+  const RANK_KEY = 'akeome2027_rank_v16';
+  const MAX_RANK_ENTRIES = 30;
   const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
   const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.5.1';
+  const GAME_VERSION = 'v1.6';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1802,15 +1911,27 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     openTrophyBtn: $('openTrophyBtn'),
     openOmikujiBtn: $('openOmikujiBtn'),
     openWardrobeBtn: $('openWardrobeBtn'),
+    openRankBtn: $('openRankBtn'),
+    titleKicker: $('titleKicker'),
+    streakPill: $('streakPill'),
+    eventCountdownNote: $('eventCountdownNote'),
     logOpenTrophyBtn: $('logOpenTrophyBtn'),
     trophyOverlay: $('trophyOverlay'),
     dexHeading: $('dexHeading'),
     tabTrophyBtn: $('tabTrophyBtn'),
     tabOmikujiBtn: $('tabOmikujiBtn'),
     tabWardrobeBtn: $('tabWardrobeBtn'),
+    tabRankBtn: $('tabRankBtn'),
     trophyTabPanel: $('trophyTabPanel'),
     omikujiTabPanel: $('omikujiTabPanel'),
     wardrobeTabPanel: $('wardrobeTabPanel'),
+    rankTabPanel: $('rankTabPanel'),
+    rankImportInput: $('rankImportInput'),
+    rankImportBtn: $('rankImportBtn'),
+    rankMsg: $('rankMsg'),
+    rankList: $('rankList'),
+    rankCopyTopBtn: $('rankCopyTopBtn'),
+    rankClearBtn: $('rankClearBtn'),
     wardrobePreview: $('wardrobePreview'),
     wardrobeEquippedTitle: $('wardrobeEquippedTitle'),
     wardrobeEquippedSub: $('wardrobeEquippedSub'),
@@ -1871,8 +1992,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     titleChallengeText: $('titleChallengeText'),
     clearChallengeBtn: $('clearChallengeBtn'),
     resChallengeBanner: $('resChallengeBanner'),
+    resVersusBox: $('resVersusBox'),
+    versusMeName: $('versusMeName'),
+    versusMeFill: $('versusMeFill'),
+    versusMeScore: $('versusMeScore'),
+    versusOppName: $('versusOppName'),
+    versusOppFill: $('versusOppFill'),
+    versusOppScore: $('versusOppScore'),
     hatsuyumeLine: $('hatsuyumeLine'),
     challengeCopyBtn: $('challengeCopyBtn'),
+    rankCodeCopyBtn: $('rankCodeCopyBtn'),
     shareToast: $('shareToast'),
     copyFallbackBox: $('copyFallbackBox'),
   };
@@ -1880,6 +2009,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const goalChips = Array.from(document.querySelectorAll('.goal-chip'));
   const ruleChips = Array.from(document.querySelectorAll('.rule-chip'));
   const moodChips = Array.from(document.querySelectorAll('.mood-chip'));
+  const rankFilterChips = Array.from(document.querySelectorAll('.rank-filter-chip'));
 
   // Local-only persistence (migrate legacy v2 best score into normal mode)
   let bestByMode = { relaxed: 0, normal: 0, hot: 0 };
@@ -1892,6 +2022,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     totalCaught: 0,
     modesPlayed: [],
     stamps: [],
+    streakDays: 0,
+    lastPlayDate: '',
   };
   let omikujiDex = {
     counts: {},
@@ -1900,17 +2032,28 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let activeDexTab = 'trophy';
   let wardrobe = { skin: 'white', hat: 'none', motto: '' };
   let sessionPlays = 0;
-  let dailyData = { date: '', best: 0, plays: 0 };
+  let dailyData = { date: '', best: 0, bestByMode: { relaxed: 0, normal: 0, hot: 0 }, plays: 0 };
+  let rankEntries = []; // local class ranking entries (external sync zero)
+  let rankFilterMode = 'all';
+  let rankClearArmed = false;
+  let rankClearTimer = 0;
   let playRule = 'free'; // 'free' | 'daily' | 'challenge'
-  let activeChallenge = null; // { seed, targetScore, challengerName }
+  let activeChallenge = null; // { seed, targetScore, challengerName, modeId }
   let lastRunSeed = '';
+  let lastRunDate = '';
   let lastRunRule = 'free';
   let lastChallengeBeaten = false;
   let selectedMood = '';
   let spawnRng = Math.random;
 
-  // Seeded PRNG (Mulberry32) & strict XSS-safe URL parameter parsing (#16)
+  // Seeded PRNG (Mulberry32) & strict XSS-safe URL parameter parsing (#16, R47)
   const MOOD_LABELS = { god: '神引き！', close: '惜しかった…', chall: '挑戦求む！' };
+  const CHALL_MOOD_LABELS = { god: '勝てるかな？', close: '本気出した！', chall: 'リベンジ求む' };
+  function getActiveMoodLabel(key) {
+    if (!key) return '';
+    const tbl = (lastRunRule === 'challenge' || activeChallenge) ? CHALL_MOOD_LABELS : MOOD_LABELS;
+    return tbl[key] || MOOD_LABELS[key] || '';
+  }
   const HATSU_1 = ['一富士', '一初日', '一金袋', '一大吉', '一鏡餅'];
   const HATSU_2 = ['二もふ', '二ひつじ', '二だるま', '二招福', '二鈴音'];
   const HATSU_3 = ['三みかん', '三おもち', '三ココア', '三お年玉', '三笑顔'];
@@ -1960,11 +2103,117 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const d = new Date();
     return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   }
-  function getActiveDailyBest() {
-    return dailyData.date === getTodayStampKey() ? (dailyData.best || 0) : 0;
+  function getActiveDailyBest(modeId = currentModeId) {
+    if (dailyData.date !== getTodayStampKey()) return 0;
+    const bm = dailyData.bestByMode || {};
+    const v = Number(bm[modeId]);
+    if (Number.isFinite(v) && v > 0) return Math.floor(v);
+    return modeId === 'normal' ? (dailyData.best || 0) : 0;
   }
   function saveDailyData() {
     try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyData)); } catch (_) {}
+  }
+  function saveRankEntries() {
+    try { localStorage.setItem(RANK_KEY, JSON.stringify(rankEntries)); } catch (_) {}
+  }
+  function sanitizeModeId(raw) {
+    const s = String(raw || '').toLowerCase();
+    return (s === 'relaxed' || s === 'normal' || s === 'hot') ? s : '';
+  }
+  function fnv1aHex4(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return (h & 0xffff).toString(16).toUpperCase().padStart(4, '0');
+  }
+  function encodeSafeB64Url(str) {
+    try {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (_) { return ''; }
+  }
+  function decodeSafeB64Url(b64) {
+    try {
+      if (!/^[A-Za-z0-9_-]{0,80}$/.test(String(b64 || ''))) return '';
+      if (!b64) return '';
+      const norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    } catch (_) { return ''; }
+  }
+  function buildRankCode(modeId, sc, cmb, seed, rawName) {
+    const m = sanitizeModeId(modeId) || 'normal';
+    const s = Math.max(0, Math.min(999999, Math.floor(Number(sc) || 0)));
+    const c = Math.max(0, Math.min(999, Math.floor(Number(cmb) || 0)));
+    const sd = sanitizeSeedCode(seed) || '-';
+    const nm = sanitizeChallengeName(rawName) || '友達';
+    const enc = encodeSafeB64Url(nm) || 'YQ';
+    const payload = `AKE1.${m}.${s}.${c}.${sd}.${enc}`;
+    return `${payload}.${fnv1aHex4(payload)}`;
+  }
+  function parseRankOrChallengeImport(rawInput) {
+    const text = String(rawInput || '').trim();
+    if (!text || text.length > 260) return null;
+    // Try AKE1 score code anywhere in pasted message
+    const mCode = text.match(/AKE1\.(relaxed|normal|hot)\.(\d{1,6})\.(\d{1,3})\.([A-Z0-9-]{1,12})\.([A-Za-z0-9_-]{0,80})\.([0-9A-Fa-f]{4})/);
+    if (mCode) {
+      const [, modeId, scStr, cmbStr, seedRaw, encName, chk] = mCode;
+      const payload = `AKE1.${modeId}.${scStr}.${cmbStr}.${seedRaw}.${encName}`;
+      if (fnv1aHex4(payload) !== chk.toUpperCase()) return { error: 'チェックサム不一致（コードが破損/改変されています）' };
+      const scoreVal = sanitizeChallengeScore(scStr);
+      const comboVal = Math.max(0, Math.min(999, parseInt(cmbStr, 10) || 0));
+      const seed = seedRaw === '-' ? '' : sanitizeSeedCode(seedRaw);
+      const name = sanitizeChallengeName(decodeSafeB64Url(encName)) || '友達';
+      if (scoreVal <= 0) return { error: 'スコアが1点以上のコードを入力してね' };
+      return { name, modeId, score: scoreVal, combo: comboVal, seed, source: 'code' };
+    }
+    // Try challenge URL pasted from LINE
+    const mUrl = text.match(/https?:\/\/[^\s]+/);
+    const urlStr = mUrl ? mUrl[0] : (text.includes('seed=') ? `https://x.local/?${text.replace(/^\?/, '')}` : '');
+    if (urlStr) {
+      try {
+        const u = new URL(urlStr);
+        const seed = sanitizeSeedCode(u.searchParams.get('seed'));
+        const scoreVal = sanitizeChallengeScore(u.searchParams.get('cs'));
+        const name = sanitizeChallengeName(u.searchParams.get('cn')) || '友達';
+        const modeId = sanitizeModeId(u.searchParams.get('m')) || 'normal';
+        if (seed && scoreVal > 0) {
+          return { name, modeId, score: scoreVal, combo: 0, seed, source: 'url' };
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+  function getGreetingWord() {
+    const d = new Date();
+    if (d.getFullYear() === 2027 && d.getMonth() === 0) {
+      const day = d.getDate();
+      if (day === 1) return '謹賀新年';
+      if (day === 2) return '書き初め日和';
+      if (day === 3) return '三が日ラスト';
+    }
+    return '今年もよろしく';
+  }
+  function getEventCountdownText() {
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const targets = [
+      { label: '七草がゆ', y: 2027, m: 0, d: 7 },
+      { label: '鏡開き', y: 2027, m: 0, d: 11 },
+    ];
+    for (const t of targets) {
+      const diff = Math.round((new Date(t.y, t.m, t.d).getTime() - todayMid) / 86400000);
+      if (diff === 0) return `🎍 きょうは「${t.label}」！`;
+      if (diff > 0) return `🗓 ${t.label}まであと${diff}日`;
+    }
+    return '';
   }
   function parseChallengeParams() {
     try {
@@ -1973,7 +2222,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (!seed) return null;
       const targetScore = sanitizeChallengeScore(params.get('cs'));
       const challengerName = sanitizeChallengeName(params.get('cn')) || '友達';
-      return { seed, targetScore, challengerName };
+      const modeId = sanitizeModeId(params.get('m'));
+      return { seed, targetScore, challengerName, modeId };
     } catch (_) {
       return null;
     }
@@ -2165,6 +2415,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (Array.isArray(rawStats.stamps)) {
         playerStats.stamps = Array.from(new Set(rawStats.stamps.filter(d => typeof d === 'string' && /^2027-01-0[1-7]$/.test(d))));
       }
+      const sd = Number(rawStats.streakDays);
+      if (Number.isFinite(sd) && sd > 0) playerStats.streakDays = Math.floor(sd);
+      if (typeof rawStats.lastPlayDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawStats.lastPlayDate)) {
+        playerStats.lastPlayDate = rawStats.lastPlayDate;
+      }
     }
     const rawOm = JSON.parse(localStorage.getItem(OMIKUJI_KEY) || '{}');
     if (rawOm && typeof rawOm === 'object') {
@@ -2192,10 +2447,39 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const dp = Number(rawD.plays);
       if (Number.isFinite(db) && db > 0) dailyData.best = Math.floor(db);
       if (Number.isFinite(dp) && dp > 0) dailyData.plays = Math.floor(dp);
+      if (rawD.bestByMode && typeof rawD.bestByMode === 'object') {
+        for (const k of ['relaxed', 'normal', 'hot']) {
+          const mv = Number(rawD.bestByMode[k]);
+          if (Number.isFinite(mv) && mv > 0) dailyData.bestByMode[k] = Math.floor(mv);
+        }
+      } else if (dailyData.best > 0) {
+        // R48: migrate legacy single daily best into normal mode
+        dailyData.bestByMode.normal = dailyData.best;
+      }
+    }
+    const rawR = JSON.parse(localStorage.getItem(RANK_KEY) || '[]');
+    if (Array.isArray(rawR)) {
+      rankEntries = rawR
+        .filter(e => e && typeof e === 'object')
+        .map(e => ({
+          id: String(e.id || '').slice(0, 32),
+          name: sanitizeChallengeName(e.name) || '友達',
+          modeId: sanitizeModeId(e.modeId) || 'normal',
+          score: sanitizeChallengeScore(e.score),
+          combo: Math.max(0, Math.min(999, Math.floor(Number(e.combo) || 0))),
+          seed: sanitizeSeedCode(e.seed),
+          ts: Number(e.ts) || 0,
+        }))
+        .filter(e => e.id && e.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, MAX_RANK_ENTRIES);
     }
   } catch (_) {}
   activeChallenge = parseChallengeParams();
-  if (activeChallenge) playRule = 'challenge';
+  if (activeChallenge) {
+    playRule = 'challenge';
+    if (activeChallenge.modeId && MODES[activeChallenge.modeId]) currentModeId = activeChallenge.modeId;
+  }
   syncWardrobeCache();
   lastPersistedMotto = wardrobe.motto;
   lastPersistedNick = savedNick;
@@ -2221,6 +2505,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const key = getTodayStampKey();
     if (/^2027-01-0[1-7]$/.test(key) && !playerStats.stamps.includes(key)) {
       playerStats.stamps.push(key);
+    }
+    if (playerStats.lastPlayDate !== key) {
+      if (playerStats.lastPlayDate) {
+        const [py, pm, pd] = playerStats.lastPlayDate.split('-').map(Number);
+        const [cy, cm, cd] = key.split('-').map(Number);
+        const diffDays = Math.round((new Date(cy, cm - 1, cd) - new Date(py, pm - 1, pd)) / 86400000);
+        playerStats.streakDays = diffDays === 1 ? (playerStats.streakDays || 0) + 1 : 1;
+      } else {
+        playerStats.streakDays = 1;
+      }
+      playerStats.lastPlayDate = key;
     }
   }
   ui.nickInput.value = savedNick;
@@ -2276,22 +2571,37 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const val = String(active);
       if (chip.getAttribute('aria-checked') !== val) chip.setAttribute('aria-checked', val);
     }
+    const cfg = getModeCfg();
     if (ui.ruleDailyBtn) {
       const db = getActiveDailyBest();
       const dt = db > 0 ? `📅 きょう(${db.toLocaleString()})` : '📅 きょうの挑戦';
       if (ui.ruleDailyBtn.textContent !== dt) ui.ruleDailyBtn.textContent = dt;
     }
+    if (ui.streakPill) {
+      const st = playerStats.streakDays || 0;
+      const hideSt = st < 1;
+      if (ui.streakPill.hidden !== hideSt) ui.streakPill.hidden = hideSt;
+      if (!hideSt) {
+        const stTxt = `🔥 ${st}日連続`;
+        if (ui.streakPill.textContent !== stTxt) ui.streakPill.textContent = stTxt;
+      }
+    }
+    if (ui.eventCountdownNote) {
+      const evTxt = `${getGreetingWord()}！ ${getEventCountdownText()}`.trim();
+      if (ui.eventCountdownNote.textContent !== evTxt) ui.eventCountdownNote.textContent = evTxt;
+    }
     if (ui.titleChallengeBanner && ui.titleChallengeText) {
       if (playRule === 'challenge' && activeChallenge) {
+        const mLabel = activeChallenge.modeId && MODES[activeChallenge.modeId] ? `${MODES[activeChallenge.modeId].label}・` : '';
         const tgt = activeChallenge.targetScore > 0 ? ` ／ 目標 ${activeChallenge.targetScore.toLocaleString()}点` : '';
-        const ct = `⚔ ${activeChallenge.challengerName}さんの挑戦状（シード ${activeChallenge.seed}${tgt}）`;
+        const ct = `⚔ ${activeChallenge.challengerName}さんの挑戦状（${mLabel}${activeChallenge.seed}${tgt}）`;
         if (ui.titleChallengeText.textContent !== ct) ui.titleChallengeText.textContent = ct;
         if (ui.titleChallengeBanner.hidden) ui.titleChallengeBanner.hidden = false;
         if (ui.clearChallengeBtn && ui.clearChallengeBtn.hidden) ui.clearChallengeBtn.hidden = false;
       } else if (playRule === 'daily') {
         const dSeed = getDailySeedCode();
         const db = getActiveDailyBest();
-        const ct = `📅 きょう共通シード ${dSeed}（全員同じ落下順）${db > 0 ? ` ／ 本日ベスト ${db.toLocaleString()}点` : ''}`;
+        const ct = `📅 きょう共通 ${dSeed}（${cfg.label}）${db > 0 ? ` ／ 本日ベスト ${db.toLocaleString()}点` : ' ／ 全員同じ落下順'}`;
         if (ui.titleChallengeText.textContent !== ct) ui.titleChallengeText.textContent = ct;
         if (ui.titleChallengeBanner.hidden) ui.titleChallengeBanner.hidden = false;
         if (ui.clearChallengeBtn && !ui.clearChallengeBtn.hidden) ui.clearChallengeBtn.hidden = true;
@@ -2319,6 +2629,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         u.searchParams.delete('seed');
         u.searchParams.delete('cs');
         u.searchParams.delete('cn');
+        u.searchParams.delete('m');
         history.replaceState(null, '', u.toString());
       } catch (_) {}
       syncRuleUI();
@@ -2326,10 +2637,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     });
   }
   function syncMoodChips() {
+    const isChall = lastRunRule === 'challenge' || Boolean(activeChallenge);
+    const tbl = isChall ? CHALL_MOOD_LABELS : MOOD_LABELS;
     for (const chip of moodChips) {
-      const active = chip.dataset.mood === selectedMood;
-      chip.classList.toggle('active', active);
-      chip.setAttribute('aria-pressed', String(active));
+      const m = chip.dataset.mood;
+      const lbl = tbl[m] || '';
+      if (lbl && chip.textContent !== lbl) chip.textContent = lbl;
+      const active = m === selectedMood;
+      if (chip.classList.contains('active') !== active) chip.classList.toggle('active', active);
+      const val = String(active);
+      if (chip.getAttribute('aria-pressed') !== val) chip.setAttribute('aria-pressed', val);
     }
   }
   for (const chip of moodChips) {
@@ -2354,13 +2671,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     setTxt(ui.bestHot, `BEST ${bestByMode.hot.toLocaleString()}`);
     const dexText = `${unlockedTitles.length}/${TITLE_DEFS.length}`;
     const omText = `${foundOmikujiCountCache}/${OMIKUJI_TABLE.length}`;
-    setTxt(ui.openTrophyBtn, `🏆 実績 ${dexText}`);
-    setTxt(ui.openOmikujiBtn, `⛩ おみくじ ${omText}`);
-    setTxt(ui.openWardrobeBtn, `🐑 装い ${unlockedWardrobeCountCache}/${SKIN_DEFS.length + HAT_DEFS.length}`);
+    setTxt(ui.openTrophyBtn, `🏆 ${dexText}`);
+    setTxt(ui.openOmikujiBtn, `⛩ ${omText}`);
+    setTxt(ui.openWardrobeBtn, `🐑 ${unlockedWardrobeCountCache}/${SKIN_DEFS.length + HAT_DEFS.length}`);
+    setTxt(ui.openRankBtn, `🏅 ${rankEntries.length}`);
     setTxt(ui.resOpenOmikujiBtn, `図鑑 ${omText}`);
-    setTxt(ui.tabTrophyBtn, `🏆 実績 ${dexText}`);
-    setTxt(ui.tabOmikujiBtn, `⛩ おみくじ ${omText}`);
-    setTxt(ui.tabWardrobeBtn, '🐑 きせかえ');
+    setTxt(ui.tabTrophyBtn, `🏆 ${dexText}`);
+    setTxt(ui.tabOmikujiBtn, `⛩ ${omText}`);
+    setTxt(ui.tabWardrobeBtn, '🐑 装い');
+    setTxt(ui.tabRankBtn, '🏅 順位');
     setTxt(ui.titleDexHint, 'スマホ：左右ドラッグ ／ PC：マウス or ← → キー');
     setTxt(ui.logTitleDex, `獲得済み実績：${unlockedTitles.length} / ${TITLE_DEFS.length}`);
     syncRuleUI();
@@ -2496,14 +2815,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     pc.fillStyle = skin.leg;
     pc.fillRect(-13, -6, 7, 13);
     pc.fillRect(6, -6, 7, 13);
+    // R54: stroke outer silhouette first (2x width), then fill to hide internal puff seams
     pc.fillStyle = skin.wool;
     pc.strokeStyle = skin.stroke;
-    pc.lineWidth = 1.4;
+    pc.lineWidth = 2.8;
     pc.beginPath();
     for (const [px, py, pr] of PREVIEW_SHEEP_PUFFS) {
       pc.moveTo(px + pr, py); pc.arc(px, py, pr, 0, Math.PI * 2);
     }
-    pc.fill(); pc.stroke();
+    pc.stroke(); pc.fill();
     pc.strokeStyle = skin.ribbon;
     pc.lineWidth = 3.5;
     pc.beginPath(); pc.arc(0, -16, 14, 0.28, Math.PI - 0.28); pc.stroke();
@@ -2551,7 +2871,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function renderTrophyDex() {
     const isOmikuji = activeDexTab === 'omikuji';
     const isWardrobe = activeDexTab === 'wardrobe';
-    const isTrophy = !isOmikuji && !isWardrobe;
+    const isRank = activeDexTab === 'rank';
+    const isTrophy = !isOmikuji && !isWardrobe && !isRank;
     if (ui.tabTrophyBtn) {
       ui.tabTrophyBtn.classList.toggle('active', isTrophy);
       ui.tabTrophyBtn.setAttribute('aria-selected', String(isTrophy));
@@ -2564,15 +2885,102 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.tabWardrobeBtn.classList.toggle('active', isWardrobe);
       ui.tabWardrobeBtn.setAttribute('aria-selected', String(isWardrobe));
     }
+    if (ui.tabRankBtn) {
+      ui.tabRankBtn.classList.toggle('active', isRank);
+      ui.tabRankBtn.setAttribute('aria-selected', String(isRank));
+    }
     if (ui.trophyTabPanel) ui.trophyTabPanel.hidden = !isTrophy;
     if (ui.omikujiTabPanel) ui.omikujiTabPanel.hidden = !isOmikuji;
     if (ui.wardrobeTabPanel) ui.wardrobeTabPanel.hidden = !isWardrobe;
+    if (ui.rankTabPanel) ui.rankTabPanel.hidden = !isRank;
     if (ui.dexHeading) {
       ui.dexHeading.textContent = isOmikuji ? 'おみくじ図鑑（全7種）'
         : isWardrobe ? '羊のきせかえ＆抱負'
+        : isRank ? 'クラス順位表（端末内）'
         : '実績図鑑＆スタンプ帳';
     }
     syncModeButtons();
+
+    if (isRank) {
+      const merged = getMergedRankRows(rankFilterMode);
+      const friendCount = rankEntries.length;
+      const pct = Math.min(100, Math.round((friendCount / MAX_RANK_ENTRIES) * 100));
+      ui.trophyProgressText.textContent = `登録友達 ${friendCount} / ${MAX_RANK_ENTRIES}`;
+      ui.trophyPctText.textContent = `${merged.length}件表示`;
+      ui.trophyBarFill.style.width = `${pct}%`;
+      ui.trophyStatsLine.textContent = '※すべて端末保存のみ・外部送信ゼロ。順位コードか挑戦状URLを貼って比較！';
+      for (const fc of rankFilterChips) {
+        fc.classList.toggle('active', fc.dataset.rmode === rankFilterMode);
+      }
+      if (ui.rankList) {
+        ui.rankList.textContent = '';
+        if (merged.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'rank-empty';
+          empty.textContent = 'まだ記録がありません。遊んでみるか友達のコードを取り込もう！';
+          ui.rankList.appendChild(empty);
+        } else {
+          merged.forEach((row, idx) => {
+            const el = document.createElement('div');
+            el.className = 'rank-row' + (row.isMe ? ' is-me' : '');
+            const pos = document.createElement('div');
+            pos.className = 'rank-pos';
+            pos.textContent = idx === 0 ? '👑' : String(idx + 1);
+            const meta = document.createElement('div');
+            meta.className = 'rank-meta';
+            const nm = document.createElement('div');
+            nm.className = 'rank-name';
+            nm.textContent = row.isMe ? `${row.name}（自分）` : row.name;
+            const sub = document.createElement('div');
+            sub.className = 'rank-sub';
+            const mLbl = (MODES[row.modeId] && MODES[row.modeId].label) || 'ふつう';
+            const parts = [mLbl];
+            if (row.combo > 0) parts.push(`${row.combo}連鎖`);
+            if (row.seed) parts.push(row.seed);
+            sub.textContent = parts.join('・');
+            meta.appendChild(nm);
+            meta.appendChild(sub);
+            const sc = document.createElement('div');
+            sc.className = 'rank-score';
+            sc.textContent = row.score.toLocaleString();
+            el.appendChild(pos);
+            el.appendChild(meta);
+            el.appendChild(sc);
+            if (!row.isMe && row.seed) {
+              const cb = document.createElement('button');
+              cb.type = 'button';
+              cb.className = 'rank-act';
+              cb.textContent = '挑戦';
+              cb.addEventListener('click', () => {
+                activeChallenge = { seed: row.seed, targetScore: row.score, challengerName: row.name, modeId: row.modeId };
+                if (MODES[row.modeId]) currentModeId = row.modeId;
+                playRule = 'challenge';
+                syncRuleUI();
+                syncModeButtons();
+                closeTrophyDex();
+                backToTitle();
+              });
+              el.appendChild(cb);
+            }
+            if (!row.isMe) {
+              const db = document.createElement('button');
+              db.type = 'button';
+              db.className = 'rank-del';
+              db.setAttribute('aria-label', 'この記録を削除');
+              db.textContent = '✕';
+              db.addEventListener('click', () => {
+                rankEntries = rankEntries.filter(x => x.id !== row.id);
+                saveRankEntries();
+                renderTrophyDex();
+              });
+              el.appendChild(db);
+            }
+            ui.rankList.appendChild(el);
+          });
+        }
+      }
+      return;
+    }
 
     if (isWardrobe) {
       const total = SKIN_DEFS.length + HAT_DEFS.length;
@@ -2775,7 +3183,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
   }
   function openTrophyDex(tab = 'trophy') {
-    activeDexTab = tab === 'omikuji' || tab === 'wardrobe' ? tab : 'trophy';
+    activeDexTab = tab === 'omikuji' || tab === 'wardrobe' || tab === 'rank' ? tab : 'trophy';
     closeChangelog();
     renderTrophyDex();
     ui.trophyOverlay.hidden = false;
@@ -2810,14 +3218,121 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       playSfxAfterResume(() => sfx.catch(5));
     });
   }
+  function getMergedRankRows(filterMode = 'all') {
+    const myName = sanitizeChallengeName(ui.nickInput ? ui.nickInput.value : savedNick) || 'あなた';
+    const rows = [];
+    for (const m of ['relaxed', 'normal', 'hot']) {
+      if (filterMode !== 'all' && filterMode !== m) continue;
+      if ((bestByMode[m] || 0) > 0) {
+        rows.push({ id: `me_${m}`, name: myName, modeId: m, score: bestByMode[m], combo: 0, seed: '', isMe: true });
+      }
+    }
+    for (const e of rankEntries) {
+      if (filterMode !== 'all' && filterMode !== e.modeId) continue;
+      rows.push({ ...e, isMe: false });
+    }
+    rows.sort((a, b) => b.score - a.score);
+    return rows;
+  }
+  function setRankMsg(msg) {
+    if (ui.rankMsg) ui.rankMsg.textContent = msg;
+  }
+  function openRankDex() {
+    setRankMsg('');
+    rankClearArmed = false;
+    if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
+    openTrophyDex('rank');
+  }
   if (ui.openTrophyBtn) ui.openTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.openOmikujiBtn) ui.openOmikujiBtn.addEventListener('click', openOmikujiDex);
   if (ui.openWardrobeBtn) ui.openWardrobeBtn.addEventListener('click', openWardrobeDex);
+  if (ui.openRankBtn) ui.openRankBtn.addEventListener('click', openRankDex);
   if (ui.resOpenOmikujiBtn) ui.resOpenOmikujiBtn.addEventListener('click', openOmikujiDex);
   if (ui.resOpenWardrobeBtn) ui.resOpenWardrobeBtn.addEventListener('click', openWardrobeDex);
   if (ui.tabTrophyBtn) ui.tabTrophyBtn.addEventListener('click', () => { activeDexTab = 'trophy'; renderTrophyDex(); });
   if (ui.tabOmikujiBtn) ui.tabOmikujiBtn.addEventListener('click', () => { activeDexTab = 'omikuji'; renderTrophyDex(); });
   if (ui.tabWardrobeBtn) ui.tabWardrobeBtn.addEventListener('click', () => { activeDexTab = 'wardrobe'; renderTrophyDex(); });
+  if (ui.tabRankBtn) ui.tabRankBtn.addEventListener('click', () => { activeDexTab = 'rank'; setRankMsg(''); renderTrophyDex(); });
+  for (const fc of rankFilterChips) {
+    fc.addEventListener('click', () => {
+      const m = fc.dataset.rmode;
+      if (m !== 'all' && m !== 'relaxed' && m !== 'normal' && m !== 'hot') return;
+      rankFilterMode = m;
+      renderTrophyDex();
+    });
+  }
+  if (ui.rankImportBtn && ui.rankImportInput) {
+    ui.rankImportBtn.addEventListener('click', () => {
+      const parsed = parseRankOrChallengeImport(ui.rankImportInput.value);
+      if (!parsed) {
+        setRankMsg('有効な順位コード（AKE1...）か挑戦状URLを貼ってね');
+        return;
+      }
+      if (parsed.error) {
+        setRankMsg(parsed.error);
+        return;
+      }
+      const dupKey = `${parsed.name}|${parsed.modeId}|${parsed.score}|${parsed.seed}`;
+      const existing = rankEntries.find(e => `${e.name}|${e.modeId}|${e.score}|${e.seed}` === dupKey);
+      if (existing) {
+        setRankMsg(`すでに登録済みです（${parsed.name} ${parsed.score.toLocaleString()}点）`);
+        return;
+      }
+      const entry = {
+        id: `f_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+        name: parsed.name,
+        modeId: parsed.modeId,
+        score: parsed.score,
+        combo: parsed.combo,
+        seed: parsed.seed,
+        ts: Date.now(),
+      };
+      rankEntries.push(entry);
+      rankEntries.sort((a, b) => b.score - a.score);
+      if (rankEntries.length > MAX_RANK_ENTRIES) rankEntries = rankEntries.slice(0, MAX_RANK_ENTRIES);
+      saveRankEntries();
+      ui.rankImportInput.value = '';
+      setRankMsg(`追加しました！ ${entry.name}（${entry.score.toLocaleString()}点）`);
+      playSfxAfterResume(() => sfx.catch(4));
+      renderTrophyDex();
+    });
+  }
+  if (ui.rankCopyTopBtn) {
+    ui.rankCopyTopBtn.addEventListener('click', () => {
+      const rows = getMergedRankRows(rankFilterMode).slice(0, 5);
+      if (rows.length === 0) { setRankMsg('コピーできる記録がありません'); return; }
+      const title = rankFilterMode === 'all' ? '全モード' : MODES[rankFilterMode].label;
+      const lines = rows.map((r, i) => `${i + 1}位 ${r.isMe ? r.name + '(自分)' : r.name}：${r.score.toLocaleString()}点（${MODES[r.modeId].label}）`);
+      const text = `【あけおめ2027 クラス順位表｜${title}】\n${lines.join('\n')}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => setRankMsg('上位5件をコピー！LINEに貼ってね♪')).catch(() => setRankMsg('コピー失敗（端末設定を確認してね）'));
+      } else {
+        setRankMsg('この環境では自動コピーできません');
+      }
+    });
+  }
+  if (ui.rankClearBtn) {
+    ui.rankClearBtn.addEventListener('click', () => {
+      if (rankEntries.length === 0) { setRankMsg('削除できる友達記録はありません'); return; }
+      if (!rankClearArmed) {
+        rankClearArmed = true;
+        ui.rankClearBtn.textContent = '⚠ 本当に消す？';
+        clearTimeout(rankClearTimer);
+        rankClearTimer = setTimeout(() => {
+          rankClearArmed = false;
+          if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
+        }, 4000);
+        return;
+      }
+      clearTimeout(rankClearTimer);
+      rankClearArmed = false;
+      rankEntries = [];
+      saveRankEntries();
+      ui.rankClearBtn.textContent = '🗑 友達記録を消去';
+      setRankMsg('友達の記録をすべて消去しました');
+      renderTrophyDex();
+    });
+  }
   if (ui.logOpenTrophyBtn) ui.logOpenTrophyBtn.addEventListener('click', () => openTrophyDex('trophy'));
   if (ui.closeTrophyBtn) ui.closeTrophyBtn.addEventListener('click', closeTrophyDex);
   if (ui.trophyOverlay) ui.trophyOverlay.addEventListener('click', e => {
@@ -3037,17 +3552,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.065, null, i * 0.035));
     },
     setComplete() {
-      // R46: distinct crisp 2-beat wooden hyoshigi/clapper for Sanganichi set
-      playTone(1380, 0.065, 'square', 0.045, 920, 0, true);
-      playTone(1540, 0.08, 'square', 0.05, 1020, 0.11, true);
+      // R46/R55: softer crisp 2-beat wooden clapper in triangle waveform
+      playTone(880, 0.055, 'triangle', 0.04, 720, 0, true);
+      playTone(1046.5, 0.065, 'triangle', 0.045, 840, 0.095, true);
     },
   };
   function playSfxAfterResume(fn) {
-    // R37: wait for suspended AudioContext resume before playing one-shot UI SFX
+    // R37/R51: wait for suspended AudioContext resume (activeVoices reset only in ensureAudio)
     const ac = ensureAudio();
     if (!soundOn || !ac) return;
     if (ac.state === 'suspended') {
-      ac.resume().then(() => { if (!soundOn) return; activeVoices = 0; fn(); }).catch(() => {});
+      ac.resume().then(() => { if (!soundOn) return; fn(); }).catch(() => {});
     } else {
       fn();
     }
@@ -3581,11 +4096,20 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       hudCache.life = lifeTxt;
       ui.life.textContent = lifeTxt;
     }
-    const bestTxt = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0
-      ? `目標 ${activeChallenge.targetScore.toLocaleString()}`
-      : playRule === 'daily'
-        ? `日替 ${getActiveDailyBest().toLocaleString()}`
-        : `${cfg.label} ${getBestScore().toLocaleString()}`;
+    const dailyBestNow = getActiveDailyBest();
+    let bestTxt;
+    if (playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0) {
+      bestTxt = `目標 ${activeChallenge.targetScore.toLocaleString()}`;
+    } else if (playRule === 'daily') {
+      if (mode === 'playing' && dailyBestNow > 0) {
+        const diff = score - dailyBestNow;
+        bestTxt = diff >= 0 ? `日替 +${diff.toLocaleString()}` : `あと ${(-diff).toLocaleString()}`;
+      } else {
+        bestTxt = `日替 ${dailyBestNow.toLocaleString()}`;
+      }
+    } else {
+      bestTxt = `${cfg.label} ${getBestScore().toLocaleString()}`;
+    }
     if (hudCache.best !== bestTxt) {
       hudCache.best = bestTxt;
       ui.bestMini.textContent = bestTxt;
@@ -3972,13 +4496,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     closeTrophyDex();
     clearHeldInputs();
     const cfg = getModeCfg();
-    playSfxAfterResume(() => sfx.start());
     mode = 'playing';
     paused = false;
     lastRunRule = playRule;
+    lastRunDate = getTodayStampKey(); // R49: anchor daily best date to startGame()
     lastChallengeBeaten = false;
     selectedMood = '';
     syncMoodChips();
+    playSfxAfterResume(() => { if (mode === 'playing') sfx.start(); }); // R52
     if (playRule === 'daily') {
       lastRunSeed = getDailySeedCode();
       spawnRng = createSeededRng(`${lastRunSeed}-${currentModeId}`);
@@ -4187,14 +4712,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     lastOmikuji = drawOmikuji(score, false);
     recordOmikuji(lastOmikuji);
     ui.time.classList.remove('urgent-pop');
-    // Update daily challenge best record
-    const todayKey = getTodayStampKey();
+    // R48/R49: Update daily challenge best per mode anchored to startGame() date
+    const runDayKey = lastRunDate || getTodayStampKey();
     if (lastRunRule === 'daily') {
-      if (dailyData.date !== todayKey) dailyData = { date: todayKey, best: score, plays: 1 };
-      else {
+      if (dailyData.date !== runDayKey) {
+        dailyData = { date: runDayKey, best: 0, bestByMode: { relaxed: 0, normal: 0, hot: 0 }, plays: 1 };
+      } else {
         dailyData.plays = (dailyData.plays || 0) + 1;
-        if (score > (dailyData.best || 0)) dailyData.best = score;
       }
+      if (!dailyData.bestByMode) dailyData.bestByMode = { relaxed: 0, normal: 0, hot: 0 };
+      if (score > (dailyData.bestByMode[currentModeId] || 0)) dailyData.bestByMode[currentModeId] = score;
+      if (currentModeId === 'normal' && score > (dailyData.best || 0)) dailyData.best = score;
       saveDailyData();
     }
     lastChallengeBeaten = Boolean(lastRunRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0 && score > activeChallenge.targetScore);
@@ -4205,6 +4733,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           const diff = score - activeChallenge.targetScore;
           ui.resChallengeBanner.classList.add('beaten');
           ui.resChallengeBanner.textContent = `🎉 ${activeChallenge.challengerName}さん超え！ (+${diff.toLocaleString()}点)`;
+          // #59: red/white/gold celebratory burst using existing particle cap
+          spawnBurst(W * 0.3, H * 0.32, '#e63946', 16, 190);
+          spawnBurst(W * 0.5, H * 0.28, '#ffd76b', 18, 210);
+          spawnBurst(W * 0.7, H * 0.32, '#fff8eb', 14, 185);
         } else if (activeChallenge.targetScore > 0) {
           const gap = activeChallenge.targetScore - score;
           ui.resChallengeBanner.classList.remove('beaten');
@@ -4219,6 +4751,28 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         ui.resChallengeBanner.hidden = true;
       }
     }
+    // #65: Me vs Opponent horizontal bars when playing a scored challenge
+    if (ui.resVersusBox) {
+      if (lastRunRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0) {
+        const oppSc = activeChallenge.targetScore;
+        const maxV = Math.max(score, oppSc, 1);
+        const myName = sanitizeChallengeName(ui.nickInput.value) || 'あなた';
+        ui.versusMeName.textContent = myName;
+        ui.versusOppName.textContent = activeChallenge.challengerName;
+        ui.versusMeScore.textContent = score.toLocaleString();
+        ui.versusOppScore.textContent = oppSc.toLocaleString();
+        ui.versusMeFill.style.width = `${Math.round((score / maxV) * 100)}%`;
+        ui.versusOppFill.style.width = `${Math.round((oppSc / maxV) * 100)}%`;
+        ui.resVersusBox.hidden = false;
+      } else {
+        ui.resVersusBox.hidden = true;
+      }
+    }
+    // #61: Contextual retry button label on challenge mode
+    if (ui.retryBtn) {
+      ui.retryBtn.textContent = lastRunRule === 'challenge' && activeChallenge ? '⚔ 同じ条件で再挑戦' : 'もう一度遊ぶ';
+    }
+    syncMoodChips();
     if (ui.hatsuyumeLine) {
       ui.hatsuyumeLine.textContent = pickHatsuyumeLine();
       ui.hatsuyumeLine.hidden = false;
@@ -4303,7 +4857,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     } catch (_) {}
     const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
     const nick = sanitizeNick(ui.nickInput.value);
-    const head = nick ? `【${nick}の2027新春結果】` : '【あけおめ！2027 初日の出キャッチャー】';
+    const moodText = getActiveMoodLabel(selectedMood);
+    // R58: merge mood & nickname into a single bracket header (no double 【】【】)
+    const head = moodText
+      ? (nick ? `【${moodText}｜${nick}の2027新春結果】` : `【${moodText}｜あけおめ！2027】`)
+      : (nick ? `【${nick}の2027新春結果】` : '【あけおめ！2027 初日の出キャッチャー】');
     const goalDone = activeGoalTarget > 0 && score >= activeGoalTarget;
     const summaryParts = [`実績${unlockedTitles.length}/${TITLE_DEFS.length}`, `おみくじ図鑑${getFoundOmikujiCount()}/${OMIKUJI_TABLE.length}`];
     if (goalDone) summaryParts.push('目標達成');
@@ -4312,9 +4870,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const extraOm = lastOmikuji && lastOmikuji.direction ? `\n吉方角：${lastOmikuji.direction} ／ カラー：${lastOmikuji.color}` : '';
     const mottoLine = wardrobe.motto ? `\n今年の抱負：${wardrobe.motto}` : '';
     const styleLine = ui.styleBadge && !ui.styleBadge.hidden ? `（${ui.styleBadge.textContent}）` : '';
-    const moodPrefix = selectedMood && MOOD_LABELS[selectedMood] ? `【${MOOD_LABELS[selectedMood]}】` : '';
     const beatLine = lastChallengeBeaten && activeChallenge ? `\n${activeChallenge.challengerName}さん超え達成！` : '';
-    const text = `${moodPrefix}${head}\n${cfg.label}（${GAME_VERSION}）｜${score.toLocaleString()}点・最大${maxCombo}コンボ${styleLine}${beatLine}\n称号：${lastTitleName}／おみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦👇\n${url}`;
+    const text = `${head}\n${cfg.label}（${GAME_VERSION}）｜${score.toLocaleString()}点・最大${maxCombo}コンボ${styleLine}${beatLine}\n称号：${lastTitleName}／おみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦👇\n${url}`;
 
     doCopyWithFallback(text, 'コピー完了！LINEにそのまま貼り付けてね♪');
   }
@@ -4322,21 +4879,33 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function copyChallengeUrl() {
     const cfg = getModeCfg();
     const seed = sanitizeSeedCode(lastRunSeed) || getDailySeedCode();
-    const nick = sanitizeChallengeName(ui.nickInput.value) || 'ななし';
+    const rawNick = sanitizeChallengeName(ui.nickInput.value);
+    const nickDisplay = rawNick || '友達'; // R57: unify default name
     const cs = sanitizeChallengeScore(score);
     let url = location.href.split('?')[0].split('#')[0];
     try {
       const u = new URL(location.href);
       u.search = '';
       u.searchParams.set('seed', seed);
+      u.searchParams.set('m', currentModeId); // R47: include difficulty mode for fairness
       if (cs > 0) u.searchParams.set('cs', String(cs));
-      u.searchParams.set('cn', nick);
+      if (rawNick) u.searchParams.set('cn', rawNick); // R57: omit default name
       u.hash = '';
       url = u.toString();
     } catch (_) {}
-    const moodPrefix = selectedMood && MOOD_LABELS[selectedMood] ? `【${MOOD_LABELS[selectedMood]}】` : '';
-    const text = `${moodPrefix}⚔ ${nick}からの挑戦状！（${cfg.label}・${cs.toLocaleString()}点）\n同じ落下パターンで勝負しよう👇\n${url}`;
+    const moodText = getActiveMoodLabel(selectedMood);
+    const moodPrefix = moodText ? `【${moodText}】` : '';
+    const scorePart = cs > 0 ? `・${cs.toLocaleString()}点` : ''; // R57: omit 0pt
+    const text = `${moodPrefix}⚔ ${nickDisplay}からの挑戦状！（${cfg.label}${scorePart}）\n同じ落下パターンで勝負しよう👇\n${url}`;
     doCopyWithFallback(text, '挑戦状URLをコピー！友達に送って勝負しよう♪');
+  }
+  function copyRankCode() {
+    const cfg = getModeCfg();
+    const nick = sanitizeChallengeName(ui.nickInput.value) || '友達';
+    const seed = sanitizeSeedCode(lastRunSeed) || '';
+    const code = buildRankCode(currentModeId, score, maxCombo, seed, nick);
+    const text = `【あけおめ2027 順位コード】${nick}／${cfg.label}／${score.toLocaleString()}点\n${code}\nゲームの「🏅 順位」タブで取込できるよ！`;
+    doCopyWithFallback(text, '順位コードをコピー！クラスLINEで送り合おう♪');
   }
 
   function doCopyWithFallback(text, okMsg) {
@@ -4385,6 +4954,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   ui.homeBtn.addEventListener('click', backToTitle);
   ui.shareBtn.addEventListener('click', copyShareText);
   if (ui.challengeCopyBtn) ui.challengeCopyBtn.addEventListener('click', copyChallengeUrl);
+  if (ui.rankCodeCopyBtn) ui.rankCodeCopyBtn.addEventListener('click', copyRankCode);
   ui.saveImgBtn.addEventListener('click', saveResultImage);
 
   let savingImage = false;
@@ -4585,8 +5155,44 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (pngHatId !== 'none') drawSheepHat(g, pngHatId, -15, 0.66);
       g.restore();
 
-      // #58: Tilted vermilion zodiac hanko stamp at bottom-right
+      // #59: Top-right 「勝」 gold/crimson mini ribbon when beating a challenge
+      if (lastChallengeBeaten) {
+        g.save();
+        g.translate(cw - 116, 422);
+        g.rotate(0.18);
+        g.fillStyle = '#d62839';
+        g.strokeStyle = '#ffd76b';
+        g.lineWidth = 2.5;
+        g.beginPath();
+        if (g.roundRect) g.roundRect(-30, -16, 60, 32, 8); else g.rect(-30, -16, 60, 32);
+        g.fill(); g.stroke();
+        g.fillStyle = '#fff5d6';
+        g.font = '900 18px sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('勝', 0, 1);
+        g.restore();
+      }
+      // R59: Optional compact mood chip pill at top-left of result card
+      const pngMood = getActiveMoodLabel(selectedMood);
+      if (pngMood) {
+        g.save();
+        g.fillStyle = 'rgba(214,40,57,0.88)';
+        g.strokeStyle = '#ffd76b';
+        g.lineWidth = 2;
+        g.beginPath();
+        if (g.roundRect) g.roundRect(88, 418, 128, 30, 15); else g.rect(88, 418, 128, 30);
+        g.fill(); g.stroke();
+        g.fillStyle = '#fff8e1';
+        g.font = '800 14px sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(pngMood, 152, 433, 114);
+        g.restore();
+      }
+      // #58 / R56: Tilted vermilion zodiac hanko stamp at bottom-right (includes 厄 branch + sans-serif fallback)
       const hankoChar = (lastOmikuji && lastOmikuji.rare) ? '神'
+        : isKyou ? '厄'
         : (lastChallengeBeaten || score >= 5200) ? '福'
         : score >= 1500 ? '吉' : '未';
       g.save();
@@ -4599,7 +5205,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (g.roundRect) g.roundRect(-24, -24, 48, 48, 6); else g.rect(-24, -24, 48, 48);
       g.fill(); g.stroke();
       g.fillStyle = '#d62839';
-      g.font = '900 28px serif';
+      g.font = '900 28px "Hiragino Sans","Noto Sans JP",sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText(hankoChar, 0, 1);
@@ -4642,13 +5248,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           if (settled) return;
           settled = true;
           try {
+            if (mode !== 'result') return; // R50: skip wasted toDataURL after leaving result
             deliverUrl(refCanvas.toDataURL('image/png'), false);
           } catch (_) {
             ui.shareToast.textContent = '画像保存がタイムアウトしました。もう一度お試しください。';
           } finally {
-            refCanvas.width = 0; refCanvas.height = 0;
-            c = null;
-            savingImage = false;
+            releaseCanvas();
           }
         }, 6000);
         refCanvas.toBlob(blob => {
@@ -4656,6 +5261,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           settled = true;
           clearTimeout(blobTimeout);
           try {
+            if (mode !== 'result') return; // R50: skip wasted conversion/overlay after leaving result
             if (blob && blob.size > 0 && typeof URL !== 'undefined' && URL.createObjectURL) {
               deliverUrl(URL.createObjectURL(blob), true);
             } else {
@@ -4664,9 +5270,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           } catch (_) {
             ui.shareToast.textContent = '画像保存に失敗しました。コピー機能をお試しください。';
           } finally {
-            refCanvas.width = 0; refCanvas.height = 0;
-            c = null;
-            savingImage = false;
+            releaseCanvas();
           }
         }, 'image/png');
       } else {
@@ -5251,16 +5855,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
     // Fluffy wool body (cloud puffs)
     // R44: preserve equipped wool color during Fever (gold outline only)
+    // R43/R54: stroke outer silhouette first (2x width), then fill so internal puff seams disappear
     ctx.fillStyle = curSkin.wool;
     ctx.strokeStyle = feverTimer > 0 ? '#f59e0b' : curSkin.stroke;
-    ctx.lineWidth = feverTimer > 0 ? 2.6 : 1.6;
+    ctx.lineWidth = feverTimer > 0 ? 5.2 : 3.2;
     ctx.beginPath();
     for (const [px, py, pr] of SHEEP_PUFFS) {
       ctx.moveTo(px + pr, py);
       ctx.arc(px, py, pr, 0, Math.PI * 2);
     }
+    ctx.stroke();
     ctx.fill();
-    ctx.stroke(); // R43: restore wool outline so white sheep stands out
 
     // Red & white festive collar ribbon + gold bell
     ctx.strokeStyle = curSkin.ribbon;
