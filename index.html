@@ -650,6 +650,14 @@ html.ultra-lite .fever-strip.active .fever-fill{background:#ffe066}
   opacity:1;
   transform:translateX(-50%) translateY(0);
 }
+.achieve-toast.bottom-pos{
+  top:auto;
+  bottom:10px;
+  transform:translateX(-50%) translateY(14px);
+}
+.achieve-toast.bottom-pos.show{
+  transform:translateX(-50%) translateY(0);
+}
 html.lite-mode .achieve-toast{box-shadow:none}
 .pause-fab{
   position:absolute;
@@ -1450,7 +1458,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6.2</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1493,7 +1501,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6.2</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
@@ -1644,7 +1652,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.6.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.6.2</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1727,9 +1735,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.6.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.6.2</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.6.2（トースト配置改善＆描画/待機軽量化パッチ）</strong>
+            リザルト画面上部の「2027 新春結果」ピルと実績解除トーストが重なる問題（R69）を下端表示切替で解消。あわせて超軽量モード時のタイトル・リザルト画面（オーバーレイ背面）を20fpsへ間引き発熱とVRAM消費を抑制し、浮動テキストの透明度キャッシュ・空ループガード・雲と提灯の軽量パス化・お盆ハイライトのfillRect化を実施。全既存機能・保存データ13キー互換維持。
+          </li>
           <li class="log-item">
             <strong>v1.6.1（実機クラッシュ対策・超軽量モードパッチ）</strong>
             Android WebView（LINE含む）でのプレイ中・フィーバー中クラッシュを徹底対策！3段階の品質切替（軽OFF/軽ON/超軽）と汎用WebView・低メモリ端末の自動軽量判定、フレーム遅延時の自動安全降格を導入。フィーバーゲージのscaleX化・非コンポジタshimmer廃止・強制リフロー廃止・毎フレームnew Date()/toLocaleString()削減、アイテム上限・オフスクリーンCanvas nullガード・VRAM削減・Web Audio masterGain統合/resume連打防止/個別setTimeout廃止/フィーバー中発音抑制、実績解除のまとめ保存を実施。全既存機能・保存データ13キー互換維持。
@@ -1833,7 +1845,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.6.1';
+  const GAME_VERSION = 'v1.6.2';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -2755,8 +2767,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let toastQueue = [];
   let toastTimer = 0;
   let activeToastMsg = '';
+  function syncToastPos() {
+    if (ui.achieveToast) ui.achieveToast.classList.toggle('bottom-pos', mode === 'result');
+  }
   function showNextToast() {
     if (!ui.achieveToast || toastTimer || toastQueue.length === 0) return;
+    syncToastPos();
     const msg = toastQueue.shift();
     activeToastMsg = msg;
     ui.achieveToast.textContent = msg;
@@ -4734,6 +4750,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.resultOverlay.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
     if (ui.pauseBtn) ui.pauseBtn.hidden = false;
+    syncToastPos();
     ui.bottomStatus.textContent = `【${cfg.label}】縁起物をキャッチ！厄玉だけよけよう！`;
     updateHud();
     startLoop();
@@ -4864,6 +4881,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearHeldInputs();
     mode = 'result';
     paused = false;
+    syncToastPos();
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
     const cfg = getModeCfg();
@@ -5000,6 +5018,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearHeldInputs();
     mode = 'title';
     paused = false;
+    syncToastPos();
     hitstopTimer = 0;
     zoomPunch = 0;
     countdownFlash = 0;
@@ -5841,10 +5860,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       starBuckets[tw < 0.56 ? 0 : tw < 0.78 ? 1 : 2].push(s);
     }
     const bMult = [0.45, 0.68, 0.92];
+    let starAlphaDirty = false;
     for (let bi = 0; bi < 3; bi++) {
       const bucket = starBuckets[bi];
       if (!bucket.length) continue;
       ctx.globalAlpha = bMult[bi] * starAlpha;
+      starAlphaDirty = true;
       ctx.beginPath();
       for (let j = 0; j < bucket.length; j++) {
         const s = bucket[j];
@@ -5853,7 +5874,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    if (starAlphaDirty) ctx.globalAlpha = 1;
 
     // First sunrise (Hatsuhinode) rising behind Mt. Fuji
     const sunR = clamp(Math.min(W, H) * 0.16, 46, 92);
@@ -5898,15 +5919,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     else { ctx.fillStyle = '#ffaa44'; ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill(); }
 
     // Fireworks behind clouds/Fuji
-    for (const fw of fireworks) {
-      ctx.globalAlpha = Math.max(0, fw.alpha);
-      ctx.strokeStyle = fw.color;
+    if (fireworks.length > 0) {
+      let lastFwAlpha = 1;
       ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
-      ctx.stroke();
+      for (const fw of fireworks) {
+        const fwA = Math.max(0, fw.alpha);
+        if (lastFwAlpha !== fwA) {
+          lastFwAlpha = fwA;
+          ctx.globalAlpha = fwA;
+        }
+        ctx.strokeStyle = fw.color;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (lastFwAlpha !== 1) ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
 
     // Japanese-style drifting kasumi clouds (gold-trimmed)
     ctx.fillStyle = isFever ? 'rgba(255,235,175,0.28)' : 'rgba(255,220,185,0.16)';
@@ -5917,11 +5945,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const cy = c.y * horizonY;
       const cw = c.w * W;
       const ch = 12;
-      roundRect(cx, cy, cw, ch, 8);
-      ctx.fill();
-      ctx.stroke();
-      roundRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch, 8);
-      ctx.fill();
+      if (ultraLite) {
+        ctx.fillRect(cx, cy, cw, ch);
+        ctx.strokeRect(cx, cy, cw, ch);
+        ctx.fillRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch);
+      } else {
+        roundRect(cx, cy, cw, ch, 8);
+        ctx.fill();
+        ctx.stroke();
+        roundRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch, 8);
+        ctx.fill();
+      }
     }
 
     // Mt. Fuji silhouette with snow cap
@@ -6170,8 +6204,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
     // Tray inner rim highlight
     ctx.fillStyle = '#ffd76b';
-    roundRect(-39, -50, 78, 3, 2);
-    ctx.fill();
+    ctx.fillRect(-39, -50, 78, 3);
 
     // Magnet pull ring aura
     if (mode === 'playing' && magnetTimer > 0) {
@@ -6497,28 +6530,34 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ctx.globalAlpha = 1;
 
     // Floating score popups (skip heavy strokeText in lite/ultra-lite)
-    ctx.textAlign = 'center';
-    if (!liteMode) {
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(24,10,36,0.85)';
-    }
-    let lastFontSize = -1;
-    for (const t of floatingTexts) {
-      const rawA = clamp(t.life / t.maxLife, 0, 1);
-      const a = rawA < 0.4 ? 0.45 : rawA < 0.75 ? 0.8 : 1;
-      ctx.globalAlpha = a;
-      if (lastFontSize !== t.size) {
-        lastFontSize = t.size;
-        ctx.font = `900 ${t.size}px sans-serif`;
+    if (floatingTexts.length > 0) {
+      ctx.textAlign = 'center';
+      if (!liteMode) {
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(24,10,36,0.85)';
       }
-      if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
-      const halfW = Math.min(W * 0.45, t.textHalf);
-      const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
-      if (!liteMode) ctx.strokeText(t.text, tx, t.y);
-      ctx.fillStyle = t.color;
-      ctx.fillText(t.text, tx, t.y);
+      let lastFontSize = -1;
+      let lastTextAlpha = 1;
+      for (const t of floatingTexts) {
+        const rawA = clamp(t.life / t.maxLife, 0, 1);
+        const a = rawA < 0.4 ? 0.45 : rawA < 0.75 ? 0.8 : 1;
+        if (lastTextAlpha !== a) {
+          lastTextAlpha = a;
+          ctx.globalAlpha = a;
+        }
+        if (lastFontSize !== t.size) {
+          lastFontSize = t.size;
+          ctx.font = `900 ${t.size}px sans-serif`;
+        }
+        if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
+        const halfW = Math.min(W * 0.45, t.textHalf);
+        const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
+        if (!liteMode) ctx.strokeText(t.text, tx, t.y);
+        ctx.fillStyle = t.color;
+        ctx.fillText(t.text, tx, t.y);
+      }
+      if (lastTextAlpha !== 1) ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
 
     // Subtle golden fever vignette border (no per-frame rgba string churn)
     if (mode === 'playing' && feverTimer > 0) {
@@ -6567,8 +6606,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       return;
     }
     const elapsedMs = now - lastTime;
-    // Ultra-lite 30fps pacing prevents thermal/GPU exhaustion on WebView devices
-    if (ultraLite && mode === 'playing' && elapsedMs < 31) {
+    // Ultra-lite pacing: 30fps during active play, 20fps behind title/result overlays
+    if (ultraLite && elapsedMs < (mode === 'playing' ? 31 : 48)) {
       if (loopActive && !document.hidden && !paused) rafId = requestAnimationFrame(frame);
       return;
     }
