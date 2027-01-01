@@ -1526,7 +1526,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.9</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.9.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1569,7 +1569,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.9</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.9.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1739,7 +1739,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.9</div>
+        <div class="card-kicker">COLLECTION DEX • v1.9.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1823,9 +1823,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.9</div>
+        <div class="card-kicker">UPDATE LOG • v1.9.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.9.1（低メモリキャッシュ解放・PNG解放タイマー管理＆描画GC削減パッチ）</strong>
+            軽量切替時および自動超軽量降格時に太陽ディスクキャッシュ（sunDiscCache）を確実に解放するよう修正（超軽量時の不要バッファ残留と通常復帰時の解像度不整合を解消）。あわせて外部ブラウザPNG保存時のURL.revokeObjectURLタイマー/URLを単一スロット管理化して連続保存・離脱時に即時解放、マグネット/大厄玉の破線配列（setLineDash）と大厄玉4角頂点を事前計算定数化して毎フレームのGC・三角関数演算を削減、挑戦状URLフォールバックの0時またぎ日付参照を統一。全既存機能・保存データ14キー互換維持。
+          </li>
           <li class="log-item">
             <strong>v1.9（第9弾・背景テーマ4種＆花火バリエーション強化＋レビューR90-R98全修正）</strong>
             タイトル画面から1タップで切替できる背景テーマ4種（「初日の出」「夜の初詣」「雪の富士山」「黄金神社」）と、テーマ別配色＆3種類（菊・二重咲・柳）の花火演出を追加！結果PNGも同4テーマと連動し、夜花火紺の月光リムライン（#83）・1:1左右金霞装飾（#84）・画像生成中フィードバック（#85）・端末日付ズレ案内（#88）・今回のハイライト1行（#89）・ラッシュ突入秒＆大厄回避ガイド（#90/R98）を搭載。さらにR90-R98（PNG金枠クリッピング、夜花火の重なり解消、超軽量時の大厄玉角付きシルエット、非表示時PNGキャンセル、iOS音リトライタイマー管理、URL断片末尾記号除去、超軽量ラッシュ格差縮小、黄金羊確率バランス調整）を全件反映。既存保存データ14キー完全互換・超軽量ガード維持。
@@ -1956,7 +1960,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.9';
+  const GAME_VERSION = 'v1.9.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -4228,6 +4232,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       syncLiteBtn();
       trimPools();
       if (ultraLite) clearGlowSprites();
+      if (sunDiscCache) { sunDiscCache.width = 0; sunDiscCache.height = 0; sunDiscCache = null; }
       initPetals();
       initStars();
       resize(true);
@@ -4253,6 +4258,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let cachedWaterGrad = null;
   let cachedWaterKey = '';
   let sunDiscCache = null;
+  const DASH_EMPTY = [];
+  const DASH_MAGNET = [7, 7];
+  const DASH_OOYAKU = [5, 4];
+  const OOYAKU_VERTS = Array.from({ length: 8 }, (_, hi) => {
+    const ang = (Math.PI * hi) / 4 - Math.PI / 2;
+    const rr = hi % 2 === 0 ? 23.5 : 19;
+    return [Math.cos(ang) * rr, Math.sin(ang) * rr];
+  });
 
   function getGlowSprite(key, radius, stops) {
     if (ultraLite && key !== 'sunHalo') return null;
@@ -5696,7 +5709,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   function copyChallengeUrl() {
     const cfg = getModeCfg();
-    const seed = sanitizeSeedCode(lastRunSeed) || getDailySeedCode();
+    const seed = sanitizeSeedCode(lastRunSeed) || getDailySeedCode(lastRunDate);
     const rawNick = sanitizeChallengeName(ui.nickInput.value);
     const nickDisplay = rawNick || '友達'; // R57: unify default name
     const cs = sanitizeChallengeScore(score);
@@ -5798,6 +5811,18 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let savingImage = false;
   let previewObjectUrl = '';
   let activePngCancel = null;
+  let pendingRevokeTimer = 0;
+  let pendingRevokeUrl = '';
+  function flushPendingRevoke() {
+    if (pendingRevokeTimer) {
+      clearTimeout(pendingRevokeTimer);
+      pendingRevokeTimer = 0;
+    }
+    if (pendingRevokeUrl) {
+      try { URL.revokeObjectURL(pendingRevokeUrl); } catch (_) {}
+      pendingRevokeUrl = '';
+    }
+  }
   function cancelPendingPngBlob() {
     if (activePngCancel) {
       const fn = activePngCancel;
@@ -6158,7 +6183,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         a.href = url;
         a.download = fileName;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        if (isBlob) setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 10000);
+        if (isBlob) {
+          flushPendingRevoke();
+          pendingRevokeUrl = url;
+          pendingRevokeTimer = setTimeout(() => {
+            pendingRevokeTimer = 0;
+            if (pendingRevokeUrl) {
+              try { URL.revokeObjectURL(pendingRevokeUrl); } catch (_) {}
+              pendingRevokeUrl = '';
+            }
+          }, 10000);
+        }
         ui.shareToast.textContent = 'リザルト画像を保存しました！LINEで送ろう♪';
       };
       const releaseCanvas = () => {
@@ -7067,9 +7102,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const pulse = 54 + Math.sin(bgClock * 9) * 6;
       ctx.strokeStyle = 'rgba(216,158,255,0.68)';
       ctx.lineWidth = 2.5;
-      ctx.setLineDash([7, 7]);
+      ctx.setLineDash(DASH_MAGNET);
       ctx.beginPath(); ctx.arc(0, -44, pulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.setLineDash(DASH_EMPTY);
     }
 
     // Omamori shield bubble
@@ -7298,18 +7333,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       // R92: Distinctive 4-horn + dashed warning ring silhouette even in ultraLite
       ctx.strokeStyle = ultraLite ? 'rgba(255,95,135,0.72)' : 'rgba(255,80,120,0.52)';
       ctx.lineWidth = ultraLite ? 2 : 3;
-      if (ctx.setLineDash) ctx.setLineDash([5, 4]);
+      if (ctx.setLineDash) ctx.setLineDash(DASH_OOYAKU);
       ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
-      if (ctx.setLineDash) ctx.setLineDash([]);
+      if (ctx.setLineDash) ctx.setLineDash(DASH_EMPTY);
       ctx.fillStyle = '#1d0924';
       ctx.strokeStyle = '#ff3b6b';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       for (let hi = 0; hi < 8; hi++) {
-        const ang = (Math.PI * hi) / 4 - Math.PI / 2;
-        const rr = hi % 2 === 0 ? 23.5 : 19;
-        if (hi === 0) ctx.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
-        else ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+        const pt = OOYAKU_VERTS[hi];
+        if (hi === 0) ctx.moveTo(pt[0], pt[1]);
+        else ctx.lineTo(pt[0], pt[1]);
       }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#ffd6e0';
@@ -7553,6 +7587,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         syncLiteBtn();
         trimPools();
         clearGlowSprites();
+        if (sunDiscCache) { sunDiscCache.width = 0; sunDiscCache.height = 0; sunDiscCache = null; }
         queueToast('🛡 安定動作のため超軽量モードへ切替');
         // R77/R80: defer pool/canvas resize work; retry once on resume if cleared while hidden
         clearTimeout(autoDegradeTimer);
@@ -7633,6 +7668,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearTimeout(audioRetryTimer);
     audioRetryTimer = 0;
     cancelPendingPngBlob();
+    flushPendingRevoke();
     closeImgPreview();
     clearToast(true);
     releaseAudioNodes();
