@@ -1503,7 +1503,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.8</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.8.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1546,7 +1546,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.8</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.8.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
 
@@ -1708,7 +1708,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.8</div>
+        <div class="card-kicker">COLLECTION DEX • v1.8.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1792,9 +1792,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.8</div>
+        <div class="card-kicker">UPDATE LOG • v1.8.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.8.1（大厄玉マグネットバグ修正＆WebViewメモリ/描画安定化パッチ）</strong>
+            招福マグネット発動中や親切トレイアシストで大厄玉（ooyaku）がトレイに吸い付いて被弾する＆紫ビームが伸びる不具合（3箇所）を修正。あわせて結果PNG保存のtoBlob待機タイマー/オフスクリーンCanvasをゲーム開始・離脱時に即時解放して低メモリWebViewでのバッファ残留・再保存待ちを解消、フィーバー開始パルス用タイマー管理・多重発火防止、ラッシュ×フィーバー中の不要なtextBaseline/globalAlpha切替を削減。全既存機能・保存データ14キー互換維持。
+          </li>
           <li class="log-item">
             <strong>v1.8（第8弾・新春ラッシュ＆大厄玉回避＋レビューR80-R89全修正）</strong>
             中盤に「金ダルマラッシュ」が開幕し、金ダルマ＆金袋が増量！さらに「大厄玉（ギリ回避+150点）」と、フィーバー中の金ダルマ延長（最大8秒）・ラッシュ中2.5倍ボーナス、新称号2種（全23種）を追加。あわせて自動降格の次回記憶（#75）・iOS interrupted音復帰保険（#76）・サバイバル30/60秒節目祝福（#77）・ルール1行ガイド（#78）・順位取込形式ヒント（#80）・結果PNG背景2択「朝焼け金／夜花火紺」（#81）・フィーバー終了1.5秒前ラベル点滅（#82）を搭載。さらにR80-R89（復帰時再実行フラグ、visibilitychange音リセット、耐久/30秒の評価基準適正化、お賽銭0時またぎ保存、localStorageキー単位安全読込、貼り付けURL末尾記号トリム、横画面/小ボタンタップ領域拡大、狭幅文字省略）を全件反映。既存保存データ14キー完全互換・超軽量ガード維持。
@@ -1917,7 +1921,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.8';
+  const GAME_VERSION = 'v1.8.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1927,6 +1931,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let autoDegraded = false;
   let autoDegradePending = false;
   let autoDegradeTimer = 0;
+  let feverPulseTimer = 0;
   let hasSavedLitePref = false;
   let startedFromAutoDegradeMem = false;
   let slowFrameStreak = 0;
@@ -5017,7 +5022,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (!skipSfx) sfx.fever();
     if (!liteMode && ui.feverStrip) {
       ui.feverStrip.classList.remove('pulse-once');
-      setTimeout(() => { if (ui.feverStrip && mode === 'playing' && feverTimer > 0) ui.feverStrip.classList.add('pulse-once'); }, 0);
+      clearTimeout(feverPulseTimer);
+      feverPulseTimer = setTimeout(() => {
+        feverPulseTimer = 0;
+        if (ui.feverStrip && mode === 'playing' && feverTimer > 0) ui.feverStrip.classList.add('pulse-once');
+      }, 0);
     }
     addText(W / 2, H * yRatio, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
     if (!ultraLite) launchFirework(W * 0.28, H * 0.26, liteMode ? 0.95 : 1.15, true);
@@ -5137,6 +5146,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     player.hurtTimer = 0;
     player.usingPointer = false;
     clearUrgentPop();
+    clearTimeout(feverPulseTimer);
+    feverPulseTimer = 0;
+    cancelPendingPngBlob();
     ui.shareToast.textContent = '';
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = true;
@@ -5602,6 +5614,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   let savingImage = false;
   let previewObjectUrl = '';
+  let activePngCancel = null;
+  function cancelPendingPngBlob() {
+    if (activePngCancel) {
+      const fn = activePngCancel;
+      activePngCancel = null;
+      fn();
+    }
+  }
   function closeImgPreview() {
     if (ui.imgOverlay) ui.imgOverlay.hidden = true;
     if (ui.imgPreview) ui.imgPreview.removeAttribute('src');
@@ -5922,9 +5942,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (c.toBlob) {
         const refCanvas = c;
         let settled = false;
+        const cancelBlob = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(blobTimeout);
+          activePngCancel = null;
+          releaseCanvas();
+        };
         const blobTimeout = setTimeout(() => {
           if (settled) return;
           settled = true;
+          activePngCancel = null;
           try {
             if (mode !== 'result') return; // R50: skip wasted toDataURL after leaving result
             deliverUrl(refCanvas.toDataURL('image/png'), false);
@@ -5934,9 +5962,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
             releaseCanvas();
           }
         }, 6000);
+        activePngCancel = cancelBlob;
         refCanvas.toBlob(blob => {
           if (settled) return;
           settled = true;
+          activePngCancel = null;
           clearTimeout(blobTimeout);
           try {
             if (mode !== 'result') return; // R50: skip wasted conversion/overlay after leaving result
@@ -6160,14 +6190,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       it.rot = Math.sin(bgClock * 3 + it.swayPhase) * 0.16;
 
       // Magnet buff or slight friendly tray assist for good items
-      if (it.type !== 'yaku' && magnetTimer > 0 && it.y > 0 && it.y < groundY + 10) {
+      if (!isBadOrb && magnetTimer > 0 && it.y > 0 && it.y < groundY + 10) {
         const mx = trayX - it.x;
         const my = trayY - it.y;
         const dist = Math.hypot(mx, my) || 1;
         const pull = 390 * dt;
         it.x += (mx / dist) * Math.min(Math.abs(mx), pull);
         it.y += (my / dist) * Math.min(Math.abs(my), pull * 0.6);
-      } else if (it.type !== 'yaku' && Math.abs(it.y - trayY) < 70 && Math.abs(it.x - trayX) < 82) {
+      } else if (!isBadOrb && Math.abs(it.y - trayY) < 70 && Math.abs(it.x - trayX) < 82) {
         it.x += (trayX - it.x) * Math.min(1, dt * 3.8);
       }
 
@@ -6874,7 +6904,6 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('福', 0, 11);
-      ctx.textBaseline = 'alphabetic';
     } else if (it.type === 'daruma') {
       ctx.fillStyle = '#d62839';
       ctx.strokeStyle = '#ffd76b';
@@ -7015,7 +7044,6 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('大厄', 0, 1);
-      ctx.textBaseline = 'alphabetic';
     } else if (it.type === 'yaku') {
       // Dark spiky misfortune orb
       const gl = getGlowSprite('yaku', 29, [
@@ -7046,7 +7074,6 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('厄', 0, 1);
-      ctx.textBaseline = 'alphabetic';
     }
 
     ctx.restore();
@@ -7097,7 +7124,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.beginPath();
       let anyRay = false;
       for (const it of items) {
-        if (it.type !== 'yaku' && it.y > 0 && it.y < groundY) {
+        if (it.type !== 'yaku' && it.type !== 'ooyaku' && it.y > 0 && it.y < groundY) {
           anyRay = true;
           ctx.moveTo(player.x, trayY);
           ctx.lineTo(it.x, it.y);
@@ -7134,7 +7161,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         ctx.fill();
       }
     }
-    ctx.globalAlpha = 1;
+    if (lastParticleAlpha !== -1 && lastParticleAlpha !== 1) ctx.globalAlpha = 1;
 
     // Floating score popups (skip heavy strokeText in lite/ultra-lite)
     if (floatingTexts.length > 0) {
@@ -7294,6 +7321,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       resizeDebounceTimer = 0;
       clearTimeout(autoDegradeTimer);
       autoDegradeTimer = 0;
+      clearTimeout(feverPulseTimer);
+      feverPulseTimer = 0;
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
       reapVoices(true);
@@ -7323,6 +7352,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     resizeDebounceTimer = 0;
     clearTimeout(autoDegradeTimer);
     autoDegradeTimer = 0;
+    clearTimeout(feverPulseTimer);
+    feverPulseTimer = 0;
+    cancelPendingPngBlob();
     closeImgPreview();
     clearToast(true);
     releaseAudioNodes();
