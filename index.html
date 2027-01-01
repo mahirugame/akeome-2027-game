@@ -1553,6 +1553,47 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 .reward-action-btn.owned{background:rgba(120,210,180,.14);border-color:rgba(120,210,180,.45);color:#c7ffe5}
 .reward-action-btn.equipped{background:linear-gradient(135deg,#ffd76b,#ff9f1c);color:#2b1236;border-color:#fff2b2}
 .reward-action-btn:disabled{opacity:.48;cursor:not-allowed}
+.reward-action-btn.armed{background:linear-gradient(135deg,#ff9f1c,#e63946);color:#fff9ec;border-color:#ffe066}
+.reward-btns{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0}
+.reward-try-btn{
+  min-height:28px;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:800;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#e9defb;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
+}
+.reward-try-btn:active{transform:scale(.96)}
+.next-reward-hint{
+  font-size:9.8px;color:#ffdca2;font-weight:700;text-align:center;line-height:1.25;
+}
+.mission-all-done{
+  font-size:10px;color:#c7ffe5;font-weight:800;text-align:center;line-height:1.3;
+  padding:2px 6px;border-radius:7px;background:rgba(61,213,152,.13);border:1px solid rgba(61,213,152,.35);
+}
+.reward-filter-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0 8px;
+}
+.reward-filter-btn{
+  min-height:36px;padding:4px 6px;border-radius:9px;font-size:11px;font-weight:800;
+  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.05);color:#dfd4f2;
+  cursor:pointer;touch-action:manipulation;white-space:nowrap;
+}
+.reward-filter-btn.active{
+  background:rgba(255,215,107,.22);border-color:#ffd76b;color:#fff6cc;
+}
+.reward-empty{
+  padding:12px;border-radius:10px;text-align:center;font-size:11px;color:#cbbfe0;
+  background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.16);
+}
+.reward-log-box{
+  margin:8px 0 10px;padding:7px 9px;border-radius:10px;text-align:left;
+  background:rgba(15,8,30,.45);border:1px solid rgba(255,215,107,.18);
+}
+.reward-log-title{font-size:10.5px;font-weight:800;color:#ffe58f;margin-bottom:4px}
+.reward-log-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.reward-log-list li{
+  display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#e4daf5;line-height:1.3;
+}
+.reward-log-list li.plus b{color:#7ae5b8}
+.reward-log-list li.minus b{color:#ff9aa2}
 .shot-mode-row{display:flex;justify-content:center;margin:4px 0 2px}
 .shot-mode-btn{
   min-height:36px;padding:4px 12px;border-radius:9px;font-size:10.5px;font-weight:800;
@@ -1607,7 +1648,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.10.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.11</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1650,7 +1691,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.10.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.11</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1687,6 +1728,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
             <button type="button" class="reward-open-btn" id="openRewardBtn">🎁 ごほうび交換</button>
           </div>
           <div class="mission-list" id="missionList"></div>
+          <div class="next-reward-hint" id="nextRewardHint" hidden></div>
+          <div class="mission-all-done" id="missionAllDoneNote" hidden></div>
         </div>
         <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
           <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
@@ -1832,7 +1875,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.10.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.11</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1916,9 +1959,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.10.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.11</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.11（第11弾・ごほうび体験＆お正月演出・誤操作防止ポリッシュ）</strong>
+            交換所に「すべて／未所持／所持」絞り込み（#103）、福コイン直近5件ミニ通帳（#104）、紙吹雪・虹いろ柳の「試し再生」（#99）、2タップ交換確認（R109）を追加。タイトルに「次の交換まであと◯枚」（#100）と3枠全達成時の羊の礼文（#102）を新設。結果PNGでは虹いろ柳花火連動（#105）・「福満」四隅微キラ星（#106）・2文字ハンコ余白最適化（R110）を実装。さらにR105（Escape/非表示/離脱時のUI隠し解除）・R106（モーダル中の移動キー無視/クリア）・R107（ミッション組合せ分散）・R108（0時またぎ再同期）を全件反映。
+          </li>
           <li class="log-item">
             <strong>v1.10.1（ごほうび交換所Escape/排他修正＆金紙吹雪ピーク負荷・DOM/保存最適化パッチ）</strong>
             ごほうび交換所（#rewardOverlay）のEscapeキー閉じ漏れ・操作ガード漏れと、図鑑/更新履歴を開いた際の重なり表示を修正。さらに「金紙吹雪シャワー」を専用単一ループへ統合してspawnBurst二重スケール（超軽量9個→6個、軽量12個→10個）と3回連続の配列spliceを解消、ミッションUIに変化検知キャッシュを追加して不要なDOM再構築と変化なし時の同期localStorage書き込みを抑制。既存全機能・保存データ14キー完全互換。
@@ -2021,10 +2068,19 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Free In-Game Coin Reward Overlay (No billing / No ads) -->
     <div class="overlay" id="rewardOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">REWARD SHOP • v1.10.1</div>
+        <div class="card-kicker">REWARD SHOP • v1.11</div>
         <h1>福コインごほうび交換</h1>
         <p class="lead" id="rewardCoinHeader">🪙 所持福コイン：0枚（課金なし・遊ぶだけで貯まる！）</p>
+        <div class="reward-filter-row" id="rewardFilterRow" role="tablist" aria-label="ごほうび絞り込み">
+          <button type="button" class="reward-filter-btn active" data-rfilter="all" role="tab" aria-selected="true">すべて</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="unowned" role="tab" aria-selected="false">未所持</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="owned" role="tab" aria-selected="false">所持</button>
+        </div>
         <div class="reward-list" id="rewardList"></div>
+        <div class="reward-log-box" id="rewardLogBox" hidden>
+          <div class="reward-log-title">📒 福コイン通帳（直近5件）</div>
+          <ul class="reward-log-list" id="rewardLogList"></ul>
+        </div>
         <p class="tiny-hint">※ すべてゲーム内プレイ報酬のみで解放・外部送信や課金はありません</p>
         <button type="button" class="btn-primary" id="closeRewardBtn">閉じる</button>
       </div>
@@ -2072,7 +2128,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.10.1';
+  const GAME_VERSION = 'v1.11';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -2327,7 +2383,12 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     missionList: $('missionList'),
     rewardOverlay: $('rewardOverlay'),
     rewardCoinHeader: $('rewardCoinHeader'),
+    nextRewardHint: $('nextRewardHint'),
+    missionAllDoneNote: $('missionAllDoneNote'),
+    rewardFilterRow: $('rewardFilterRow'),
     rewardList: $('rewardList'),
+    rewardLogBox: $('rewardLogBox'),
+    rewardLogList: $('rewardLogList'),
     closeRewardBtn: $('closeRewardBtn'),
     shotModeBtn: $('shotModeBtn'),
     shotRestoreHint: $('shotRestoreHint'),
@@ -2424,6 +2485,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     missionDone: {},
     rewardsUnlocked: [],
     rewardsActive: { confetti: true, rainbow_willow: true, fukuman_seal: true },
+    coinLog: [],
   };
   let saisenMsgToday = '';
   let kiteState = { active: false, x: -80, y: 80, vx: 30, cd: 8 };
@@ -2476,6 +2538,16 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         for (const rk of ['confetti', 'rainbow_willow', 'fukuman_seal']) {
           if (typeof rawR.rewardsActive[rk] === 'boolean') rulesData.rewardsActive[rk] = rawR.rewardsActive[rk];
         }
+      }
+      if (Array.isArray(rawR.coinLog)) {
+        rulesData.coinLog = rawR.coinLog.slice(0, 5).map(it => {
+          if (!it || typeof it !== 'object') return null;
+          const d = Number(it.d);
+          if (!Number.isFinite(d) || d === 0) return null;
+          const lbl = typeof it.l === 'string' ? it.l.replace(/[<>]/g, '').slice(0, 20) : '福コイン';
+          const dt = typeof it.t === 'string' ? it.t.replace(/[^0-9/:\s-]/g, '').slice(0, 12) : '';
+          return { d: Math.max(-99999, Math.min(99999, Math.trunc(d))), l: lbl || '福コイン', t: dt };
+        }).filter(Boolean);
       }
     }
     if (!hasSavedLitePref && rulesData.autoDegradedOnce && perfTier < 2) {
@@ -4822,6 +4894,10 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       closeRewardShop();
       return;
     }
+    if (e.key === 'Escape' && document.body.classList.contains('shot-mode')) {
+      setShotMode(false);
+      return;
+    }
     // R37: check typing BEFORE pause hotkey so typing 'p' never pauses
     const typing = e.target instanceof Element && Boolean(e.target.closest('input, textarea, select'));
     if (typing) return;
@@ -4835,6 +4911,12 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       (ui.trophyOverlay && !ui.trophyOverlay.hidden) ||
       (ui.rewardOverlay && !ui.rewardOverlay.hidden) ||
       (ui.pauseOverlay && !ui.pauseOverlay.hidden);
+    if (anyModalOpen) {
+      // R106: prevent held direction key from nudging player immediately after closing a modal
+      keys.left = false;
+      keys.right = false;
+      return;
+    }
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
       keys.left = true;
       player.usingPointer = false;
@@ -5179,24 +5261,59 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   ];
   const RAINBOW_WILLOW_PALETTE = ['#ff6b6b', '#ffd76b', '#72efdd', '#90e0ef', '#c084fc', '#ff99c8', '#fff8d6'];
   const CONFETTI_COLORS = ['#ffd76b', '#ff6b6b', '#fff8eb'];
+  const MISSION_ALL_DONE_LINES = [
+    '🐑 もこもこ大満足！本日の3枠コンプありがとう！',
+    '🎉 全達成おみごと！明日も初日の出で待ってるよ！',
+    '✨ 縁起バツグン！ごほうび交換所も覗いてみてね！',
+    '🌅 3枠パーフェクト！今年も福がいっぱい来そう！',
+    '🎊 すごい腕前！クラスのみんなに自慢できちゃう！',
+    '🍵 こたつでお茶でもどうぞ！本日のミッション完遂！',
+  ];
   let lastMissionUiKey = '';
+  let rewardFilter = 'all';
+  let rewardConfirmId = '';
+  let rewardConfirmTimer = 0;
+  function clearRewardConfirm() {
+    if (rewardConfirmTimer) {
+      clearTimeout(rewardConfirmTimer);
+      rewardConfirmTimer = 0;
+    }
+    rewardConfirmId = '';
+  }
+  function pushCoinLog(delta, label) {
+    if (!Number.isFinite(delta) || delta === 0) return;
+    if (!Array.isArray(rulesData.coinLog)) rulesData.coinLog = [];
+    const now = new Date();
+    const stamp = `${now.getMonth() + 1}/${now.getDate()}`;
+    const safeLabel = String(label || '福コイン').replace(/[<>]/g, '').slice(0, 20);
+    rulesData.coinLog.unshift({ d: Math.trunc(delta), l: safeLabel, t: stamp });
+    if (rulesData.coinLog.length > 5) rulesData.coinLog.length = 5;
+  }
   function ensureTodayMissions() {
     const today = getTodayStampKey();
     if (rulesData.missionsDate !== today) {
       rulesData.missionsDate = today;
       rulesData.missionDone = {};
       saveRulesData();
+      return true;
     }
+    return false;
   }
   function getTodayMissions() {
-    ensureTodayMissions();
+    const dateChanged = ensureTodayMissions();
     const seedNum = Number(getDailySeedCode(rulesData.missionsDate)) || 20270101;
-    const start = seedNum % MISSION_POOL.length;
-    return [
-      MISSION_POOL[start],
-      MISSION_POOL[(start + 2) % MISSION_POOL.length],
-      MISSION_POOL[(start + 4) % MISSION_POOL.length],
-    ];
+    // R107: distribute 3 distinct missions across days instead of 2 fixed even/odd sets
+    const dayOrd = Math.floor(seedNum / 10000) * 372 + Math.floor((seedNum % 10000) / 100) * 31 + (seedNum % 100);
+    const n = MISSION_POOL.length;
+    const i0 = ((dayOrd % n) + n) % n;
+    const step1 = 1 + (dayOrd % 2); // 1 or 2
+    const i1 = (i0 + step1) % n;
+    const step2 = 3 + (Math.floor(dayOrd / 3) % 2); // 3 or 4
+    let i2 = (i0 + step2) % n;
+    if (i2 === i1) i2 = (i2 + 1) % n;
+    const picked = [MISSION_POOL[i0], MISSION_POOL[i1], MISSION_POOL[i2]];
+    picked._dateChanged = dateChanged;
+    return picked;
   }
   function hasRewardActive(id) {
     return rulesData.rewardsUnlocked.includes(id) && rulesData.rewardsActive[id] !== false;
@@ -5234,25 +5351,54 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     const list = getTodayMissions();
     const coins = rulesData.coins || 0;
     const doneKey = list.map(m => (rulesData.missionDone[m.id] ? '1' : '0')).join('');
-    const uiKey = `${rulesData.missionsDate}|${coins}|${doneKey}`;
+    const uiKey = `${rulesData.missionsDate}|${coins}|${doneKey}|${rulesData.rewardsUnlocked.length}`;
     if (uiKey === lastMissionUiKey) return;
     lastMissionUiKey = uiKey;
     if (ui.coinBalanceText) {
       ui.coinBalanceText.textContent = `🪙 福コイン ${coins.toLocaleString()}枚`;
     }
+    let doneCount = 0;
     if (ui.missionList) {
       ui.missionList.textContent = '';
       for (const m of list) {
         const done = Boolean(rulesData.missionDone[m.id]);
+        if (done) doneCount++;
         const pill = document.createElement('span');
         pill.className = done ? 'mission-pill done' : 'mission-pill';
         pill.textContent = done ? `✓ ${m.label}` : `${m.label} +${m.reward}`;
         ui.missionList.appendChild(pill);
       }
+    } else {
+      for (const m of list) { if (rulesData.missionDone[m.id]) doneCount++; }
+    }
+    // #100 Next unowned reward target hint
+    if (ui.nextRewardHint) {
+      const nextUnowned = REWARD_DEFS.find(r => !rulesData.rewardsUnlocked.includes(r.id));
+      if (nextUnowned) {
+        const diff = Math.max(0, nextUnowned.cost - coins);
+        ui.nextRewardHint.textContent = diff > 0
+          ? `次のごほうび「${nextUnowned.name}」まで あと${diff}枚`
+          : `🎁 「${nextUnowned.name}」交換できます！`;
+        ui.nextRewardHint.hidden = false;
+      } else {
+        ui.nextRewardHint.textContent = '✨ ごほうび全3種コンプリート！';
+        ui.nextRewardHint.hidden = false;
+      }
+    }
+    // #102 Warm thank-you line when all 3 daily missions are completed
+    if (ui.missionAllDoneNote) {
+      if (doneCount >= list.length) {
+        const seedNum = Number(getDailySeedCode(rulesData.missionsDate)) || 20270101;
+        ui.missionAllDoneNote.textContent = MISSION_ALL_DONE_LINES[seedNum % MISSION_ALL_DONE_LINES.length];
+        ui.missionAllDoneNote.hidden = false;
+      } else {
+        ui.missionAllDoneNote.hidden = true;
+      }
     }
   }
   function evaluateRunMissionsAndCoins() {
     const list = getTodayMissions();
+    const dateChanged = Boolean(list._dateChanged);
     const snap = {
       caught: caughtCount,
       combo: maxCombo,
@@ -5270,18 +5416,81 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         clearedNow.push(m.label);
       }
     }
-    rulesData.coins = Math.min(999999, (rulesData.coins || 0) + earned);
     if (earned > 0 || clearedNow.length > 0) {
+      rulesData.coins = Math.min(999999, (rulesData.coins || 0) + earned);
+      const logLbl = clearedNow.length > 0 ? `達成 ${clearedNow.length}件+プレイ` : 'プレイ報酬';
+      pushCoinLog(earned, logLbl);
       saveRulesData();
+      syncMissionUI();
+    } else if (dateChanged) {
+      // R108: refresh title mission UI when date rolls over even with 0 earned coins
       syncMissionUI();
     }
     return { earned, clearedNow };
   }
+  function triggerRewardPreview(id) {
+    if (id === 'confetti') {
+      const cx = (W || 360) * 0.5;
+      const cy = (H || 640) * 0.30;
+      const maxP = getMaxParticles();
+      const count = Math.min(maxP, ultraLite ? 6 : liteMode ? 10 : 16);
+      for (let i = 0; i < count && particles.length < maxP; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = (0.35 + Math.random() * 0.85) * 135;
+        particles.push({
+          x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 28,
+          drag: 0.94, grav: 180, life: 0.48 + Math.random() * 0.28, maxLife: 0.76,
+          size: 2.5 + Math.random() * 3, color: CONFETTI_COLORS[i % CONFETTI_COLORS.length], spark: false,
+        });
+      }
+      sfx.willowSparkle();
+      queueToast('🎊 金紙吹雪をおためし再生中！');
+    } else if (id === 'rainbow_willow') {
+      const cx = (W || 360) * 0.5;
+      const cy = (H || 640) * 0.26;
+      const maxP = getMaxParticles();
+      const count = Math.min(Math.max(0, maxP - particles.length), ultraLite ? 6 : liteMode ? 10 : 16);
+      const maxF = getMaxFireworks();
+      if (fireworks.length >= maxF) fireworks.shift();
+      fireworks.push({ x: cx, y: cy, r: 2, maxR: 42, alpha: 0.8, color: RAINBOW_WILLOW_PALETTE[0], ring2Color: null });
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / Math.max(1, count);
+        const spd = 52 + Math.random() * 72;
+        particles.push({
+          x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          drag: 0.945, grav: 105, life: 0.65 + Math.random() * 0.35, maxLife: 1.0,
+          size: 2.6 + Math.random() * 1.4, color: RAINBOW_WILLOW_PALETTE[i % RAINBOW_WILLOW_PALETTE.length], spark: true,
+        });
+      }
+      sfx.willowSparkle();
+      queueToast('🌈 虹いろ柳花火をおためし再生中！');
+    }
+  }
   function renderRewardShop() {
     if (!ui.rewardCoinHeader || !ui.rewardList) return;
     ui.rewardCoinHeader.textContent = `🪙 所持福コイン：${rulesData.coins.toLocaleString()}枚（課金なし・遊ぶだけで貯まる！）`;
+    if (ui.rewardFilterRow) {
+      const fBtns = ui.rewardFilterRow.querySelectorAll('.reward-filter-btn');
+      fBtns.forEach(b => {
+        const on = b.dataset.rfilter === rewardFilter;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
     ui.rewardList.textContent = '';
-    for (const r of REWARD_DEFS) {
+    const filtered = REWARD_DEFS.filter(r => {
+      const u = rulesData.rewardsUnlocked.includes(r.id);
+      if (rewardFilter === 'owned') return u;
+      if (rewardFilter === 'unowned') return !u;
+      return true;
+    });
+    if (filtered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'reward-empty';
+      empty.textContent = rewardFilter === 'owned' ? 'まだ交換済みのアイテムがありません' : 'すべて交換済みです！';
+      ui.rewardList.appendChild(empty);
+    }
+    for (const r of filtered) {
       const row = document.createElement('div');
       row.className = 'reward-item';
       const info = document.createElement('div');
@@ -5292,6 +5501,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       desc.textContent = r.desc;
       info.appendChild(title);
       info.appendChild(desc);
+      const btns = document.createElement('div');
+      btns.className = 'reward-btns';
       const btn = document.createElement('button');
       btn.type = 'button';
       const unlocked = rulesData.rewardsUnlocked.includes(r.id);
@@ -5300,19 +5511,35 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         btn.className = equipped ? 'reward-action-btn equipped' : 'reward-action-btn owned';
         btn.textContent = equipped ? '適用中' : 'OFF→ON';
         btn.addEventListener('click', () => {
+          clearRewardConfirm();
           rulesData.rewardsActive[r.id] = !equipped;
           saveRulesData();
           renderRewardShop();
         });
       } else {
-        btn.className = 'reward-action-btn';
-        btn.textContent = `交換 ${r.cost}枚`;
+        const armed = rewardConfirmId === r.id;
+        btn.className = armed ? 'reward-action-btn armed' : 'reward-action-btn';
+        btn.textContent = armed ? '確定して交換' : `交換 ${r.cost}枚`;
         btn.disabled = rulesData.coins < r.cost;
         btn.addEventListener('click', () => {
           if (rulesData.coins < r.cost || rulesData.rewardsUnlocked.includes(r.id)) return;
+          // R109: 2-tap confirmation prevents accidental mobile scroll-tap spending
+          if (rewardConfirmId !== r.id) {
+            clearRewardConfirm();
+            rewardConfirmId = r.id;
+            rewardConfirmTimer = setTimeout(() => {
+              rewardConfirmId = '';
+              rewardConfirmTimer = 0;
+              if (ui.rewardOverlay && !ui.rewardOverlay.hidden) renderRewardShop();
+            }, 3500);
+            renderRewardShop();
+            return;
+          }
+          clearRewardConfirm();
           rulesData.coins -= r.cost;
           rulesData.rewardsUnlocked.push(r.id);
           rulesData.rewardsActive[r.id] = true;
+          pushCoinLog(-r.cost, `交換 ${r.name.replace(/^\S+\s*/, '').slice(0, 10)}`);
           saveRulesData();
           syncMissionUI();
           renderRewardShop();
@@ -5320,19 +5547,61 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
           sfx.powerup();
         });
       }
+      btns.appendChild(btn);
+      // #99 Lightweight 1-shot preview for animated canvas rewards
+      if (r.id === 'confetti' || r.id === 'rainbow_willow') {
+        const tryBtn = document.createElement('button');
+        tryBtn.type = 'button';
+        tryBtn.className = 'reward-try-btn';
+        tryBtn.textContent = '試し再生';
+        tryBtn.addEventListener('click', () => triggerRewardPreview(r.id));
+        btns.appendChild(tryBtn);
+      }
       row.appendChild(info);
-      row.appendChild(btn);
+      row.appendChild(btns);
       ui.rewardList.appendChild(row);
     }
+    // #104 Render mini coin passbook (last 5 entries)
+    if (ui.rewardLogBox && ui.rewardLogList) {
+      const log = Array.isArray(rulesData.coinLog) ? rulesData.coinLog : [];
+      if (log.length === 0) {
+        ui.rewardLogBox.hidden = true;
+      } else {
+        ui.rewardLogBox.hidden = false;
+        ui.rewardLogList.textContent = '';
+        for (const it of log) {
+          const li = document.createElement('li');
+          li.className = it.d >= 0 ? 'plus' : 'minus';
+          const left = document.createElement('span');
+          left.textContent = it.t ? `${it.t} ${it.l}` : it.l;
+          const right = document.createElement('b');
+          right.textContent = it.d >= 0 ? `+${it.d}枚` : `${it.d}枚`;
+          li.appendChild(left);
+          li.appendChild(right);
+          ui.rewardLogList.appendChild(li);
+        }
+      }
+    }
+  }
+  if (ui.rewardFilterRow) {
+    ui.rewardFilterRow.addEventListener('click', e => {
+      const btn = e.target instanceof Element ? e.target.closest('.reward-filter-btn') : null;
+      if (!btn || !btn.dataset.rfilter) return;
+      clearRewardConfirm();
+      rewardFilter = btn.dataset.rfilter;
+      renderRewardShop();
+    });
   }
   function openRewardShop() {
     if (!ui.rewardOverlay) return;
     closeChangelog();
     closeTrophyDex();
+    clearRewardConfirm();
     renderRewardShop();
     ui.rewardOverlay.hidden = false;
   }
   function closeRewardShop() {
+    clearRewardConfirm();
     if (ui.rewardOverlay) ui.rewardOverlay.hidden = true;
   }
   if (ui.openRewardBtn) ui.openRewardBtn.addEventListener('click', openRewardShop);
@@ -6373,11 +6642,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         g.fillRect(cw / 2 - rw / 2, 362 + i * 9, rw, 3);
       }
 
-      // Tiny festive fireworks (R91: spaced cleanly below upper rays)
-      for (const [fx, fy, col] of [[116, 232, pngTheme === 'snow' ? '#caf0f8' : '#ffd76b'], [604, 232, pngTheme === 'shrine' ? '#ff9f1c' : '#ff99c8'], [184, 268, '#72efdd'], [536, 268, '#ffe66d']]) {
+      // Tiny festive fireworks (R91: spaced cleanly below upper rays; #105 rainbow_willow links 1 burst to 7-color palette)
+      const pngRainbowOn = hasRewardActive('rainbow_willow');
+      for (const [idx, [fx, fy, col]] of [[116, 232, pngTheme === 'snow' ? '#caf0f8' : '#ffd76b'], [604, 232, pngTheme === 'shrine' ? '#ff9f1c' : '#ff99c8'], [184, 268, '#72efdd'], [536, 268, '#ffe66d']].entries()) {
         for (let i = 0; i < 14; i++) {
           const a = (Math.PI * 2 * i) / 14;
-          g.fillStyle = col; g.beginPath();
+          g.fillStyle = (pngRainbowOn && idx === 0) ? RAINBOW_WILLOW_PALETTE[i % RAINBOW_WILLOW_PALETTE.length] : col;
+          g.beginPath();
           g.arc(fx + Math.cos(a) * 26, fy + Math.sin(a) * 26, 2.8, 0, Math.PI * 2); g.fill();
         }
       }
@@ -6386,6 +6657,19 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       // Outer gold frame
       g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, dh - 48);
       g.lineWidth = 2; g.strokeRect(38, 38, cw - 76, dh - 76);
+      // #106 Subtle 4-corner sparkle dots when fukuman_seal is active (1-time draw, zero runtime cost)
+      if (hasRewardActive('fukuman_seal')) {
+        g.save();
+        g.fillStyle = '#fff3b8';
+        for (const [sx, sy] of [[42, 42], [cw - 42, 42], [42, dh - 42], [cw - 42, dh - 42]]) {
+          g.beginPath();
+          g.moveTo(sx, sy - 9); g.lineTo(sx + 2.5, sy - 2.5); g.lineTo(sx + 9, sy);
+          g.lineTo(sx + 2.5, sy + 2.5); g.lineTo(sx, sy + 9); g.lineTo(sx - 2.5, sy + 2.5);
+          g.lineTo(sx - 9, sy); g.lineTo(sx - 2.5, sy - 2.5); g.closePath();
+          g.fill();
+        }
+        g.restore();
+      }
 
       g.textAlign = 'center';
       g.fillStyle = '#ffe39a'; g.font = '700 20px sans-serif';
@@ -6539,10 +6823,10 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       if (g.roundRect) g.roundRect(-26, -26, 52, 52, 7); else g.rect(-26, -26, 52, 52);
       g.fill(); g.stroke();
       g.fillStyle = hankoColor;
-      g.font = isFukumanSeal ? '900 20px "Hiragino Sans","Noto Sans JP",sans-serif' : '900 28px "Hiragino Sans","Noto Sans JP",sans-serif';
+      g.font = isFukumanSeal ? '900 18px "Hiragino Sans","Noto Sans JP",sans-serif' : '900 28px "Hiragino Sans","Noto Sans JP",sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(hankoChar, 0, 1);
+      g.fillText(hankoChar, 0, 1, 42);
       g.restore();
 
       g.fillStyle = '#ffd76b'; g.font = '700 18px sans-serif';
@@ -8028,6 +8312,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         rankClearArmed = false;
         if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
       }
+      clearRewardConfirm();
+      setShotMode(false);
       cancelPendingPngBlob();
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
@@ -8068,6 +8354,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       rankClearArmed = false;
       if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
     }
+    clearRewardConfirm();
+    setShotMode(false);
     cancelPendingPngBlob();
     flushPendingRevoke(false);
     closeImgPreview();
