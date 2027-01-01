@@ -1648,7 +1648,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.11</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.11.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1691,7 +1691,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.11</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.11.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1875,7 +1875,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.11</div>
+        <div class="card-kicker">COLLECTION DEX • v1.11.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1959,9 +1959,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.11</div>
+        <div class="card-kicker">UPDATE LOG • v1.11.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.11.1（通帳DOMキャッシュ・試し再生共通化＆WebView安定化パッチ）</strong>
+            ごほうび交換所のミニ通帳（#rewardLogList）に変化検知キャッシュを追加し、絞り込みタブ切替や確認タイムアウト時の不要なDOM再構築をゼロ化。試し再生の紙吹雪処理を共通ヘルパーへ統合してultraLite時の既存花火保護（虹いろ柳の空き枠判定含む）を徹底し、トーストの重複連打抑止・落下黄金羊の配列定数化（毎フレームGC削減）・マグネット破線のsetLineDash互換ガードを適用。既存全機能・保存データ14キー完全互換。
+          </li>
           <li class="log-item">
             <strong>v1.11（第11弾・ごほうび体験＆お正月演出・誤操作防止ポリッシュ）</strong>
             交換所に「すべて／未所持／所持」絞り込み（#103）、福コイン直近5件ミニ通帳（#104）、紙吹雪・虹いろ柳の「試し再生」（#99）、2タップ交換確認（R109）を追加。タイトルに「次の交換まであと◯枚」（#100）と3枠全達成時の羊の礼文（#102）を新設。結果PNGでは虹いろ柳花火連動（#105）・「福満」四隅微キラ星（#106）・2文字ハンコ余白最適化（R110）を実装。さらにR105（Escape/非表示/離脱時のUI隠し解除）・R106（モーダル中の移動キー無視/クリア）・R107（ミッション組合せ分散）・R108（0時またぎ再同期）を全件反映。
@@ -2068,7 +2072,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Free In-Game Coin Reward Overlay (No billing / No ads) -->
     <div class="overlay" id="rewardOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">REWARD SHOP • v1.11</div>
+        <div class="card-kicker">REWARD SHOP • v1.11.1</div>
         <h1>福コインごほうび交換</h1>
         <p class="lead" id="rewardCoinHeader">🪙 所持福コイン：0枚（課金なし・遊ぶだけで貯まる！）</p>
         <div class="reward-filter-row" id="rewardFilterRow" role="tablist" aria-label="ごほうび絞り込み">
@@ -2128,7 +2132,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.11';
+  const GAME_VERSION = 'v1.11.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -3396,6 +3400,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     }, dur);
   }
   function queueToast(msg) {
+    if (msg === activeToastMsg || (toastQueue.length > 0 && toastQueue[toastQueue.length - 1] === msg)) return;
     if (toastQueue.length >= 4) return;
     toastQueue.push(msg);
     showNextToast();
@@ -4493,6 +4498,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     const rr = hi % 2 === 0 ? 23.5 : 19;
     return [Math.cos(ang) * rr, Math.sin(ang) * rr];
   });
+  const ITEM_SHEEP_PUFFS = [[-13, -6, 10], [0, -13, 12], [13, -6, 10], [-10, 7, 10], [10, 7, 10], [0, 2, 13]];
 
   function getGlowSprite(key, radius, stops) {
     if (ultraLite && key !== 'sunHalo') return null;
@@ -5270,6 +5276,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     '🍵 こたつでお茶でもどうぞ！本日のミッション完遂！',
   ];
   let lastMissionUiKey = '';
+  let lastCoinLogKey = '';
   let rewardFilter = 'all';
   let rewardConfirmId = '';
   let rewardConfirmTimer = 0;
@@ -5318,8 +5325,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   function hasRewardActive(id) {
     return rulesData.rewardsUnlocked.includes(id) && rulesData.rewardsActive[id] !== false;
   }
-  function spawnRewardConfetti(originX, originY) {
-    if (!hasRewardActive('confetti')) return;
+  function pushConfettiBurst(originX, originY, force = false) {
+    if (!force && !hasRewardActive('confetti')) return;
     const maxP = getMaxParticles();
     const count = Math.min(maxP, ultraLite ? 6 : liteMode ? 10 : 16);
     const room = maxP - particles.length;
@@ -5346,6 +5353,9 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         spark: false,
       });
     }
+  }
+  function spawnRewardConfetti(originX, originY) {
+    pushConfettiBurst(originX, originY, false);
   }
   function syncMissionUI() {
     const list = getTodayMissions();
@@ -5430,29 +5440,20 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   }
   function triggerRewardPreview(id) {
     if (id === 'confetti') {
-      const cx = (W || 360) * 0.5;
-      const cy = (H || 640) * 0.30;
-      const maxP = getMaxParticles();
-      const count = Math.min(maxP, ultraLite ? 6 : liteMode ? 10 : 16);
-      for (let i = 0; i < count && particles.length < maxP; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const s = (0.35 + Math.random() * 0.85) * 135;
-        particles.push({
-          x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 28,
-          drag: 0.94, grav: 180, life: 0.48 + Math.random() * 0.28, maxLife: 0.76,
-          size: 2.5 + Math.random() * 3, color: CONFETTI_COLORS[i % CONFETTI_COLORS.length], spark: false,
-        });
-      }
+      pushConfettiBurst((W || 360) * 0.5, (H || 640) * 0.30, true);
       sfx.willowSparkle();
       queueToast('🎊 金紙吹雪をおためし再生中！');
     } else if (id === 'rainbow_willow') {
       const cx = (W || 360) * 0.5;
       const cy = (H || 640) * 0.26;
       const maxP = getMaxParticles();
-      const count = Math.min(Math.max(0, maxP - particles.length), ultraLite ? 6 : liteMode ? 10 : 16);
+      const room = maxP - particles.length;
+      const count = Math.min(Math.max(0, room), ultraLite ? 6 : liteMode ? 10 : 16);
       const maxF = getMaxFireworks();
-      if (fireworks.length >= maxF) fireworks.shift();
-      fireworks.push({ x: cx, y: cy, r: 2, maxR: 42, alpha: 0.8, color: RAINBOW_WILLOW_PALETTE[0], ring2Color: null });
+      if (!ultraLite || room > 0) {
+        if (fireworks.length >= maxF) fireworks.shift();
+        fireworks.push({ x: cx, y: cy, r: 2, maxR: 42, alpha: 0.8, color: RAINBOW_WILLOW_PALETTE[0], ring2Color: null });
+      }
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / Math.max(1, count);
         const spd = 52 + Math.random() * 72;
@@ -5566,19 +5567,24 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       const log = Array.isArray(rulesData.coinLog) ? rulesData.coinLog : [];
       if (log.length === 0) {
         ui.rewardLogBox.hidden = true;
+        lastCoinLogKey = '';
       } else {
         ui.rewardLogBox.hidden = false;
-        ui.rewardLogList.textContent = '';
-        for (const it of log) {
-          const li = document.createElement('li');
-          li.className = it.d >= 0 ? 'plus' : 'minus';
-          const left = document.createElement('span');
-          left.textContent = it.t ? `${it.t} ${it.l}` : it.l;
-          const right = document.createElement('b');
-          right.textContent = it.d >= 0 ? `+${it.d}枚` : `${it.d}枚`;
-          li.appendChild(left);
-          li.appendChild(right);
-          ui.rewardLogList.appendChild(li);
+        const logKey = log.map(it => `${it.t || ''}:${it.l || ''}:${it.d}`).join('|');
+        if (logKey !== lastCoinLogKey) {
+          lastCoinLogKey = logKey;
+          ui.rewardLogList.textContent = '';
+          for (const it of log) {
+            const li = document.createElement('li');
+            li.className = it.d >= 0 ? 'plus' : 'minus';
+            const left = document.createElement('span');
+            left.textContent = it.t ? `${it.t} ${it.l}` : it.l;
+            const right = document.createElement('b');
+            right.textContent = it.d >= 0 ? `+${it.d}枚` : `${it.d}枚`;
+            li.appendChild(left);
+            li.appendChild(right);
+            ui.rewardLogList.appendChild(li);
+          }
         }
       }
     }
@@ -7775,9 +7781,9 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       const pulse = 54 + Math.sin(bgClock * 9) * 6;
       ctx.strokeStyle = 'rgba(216,158,255,0.68)';
       ctx.lineWidth = 2.5;
-      ctx.setLineDash(DASH_MAGNET);
+      if (ctx.setLineDash) ctx.setLineDash(DASH_MAGNET);
       ctx.beginPath(); ctx.arc(0, -44, pulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash(DASH_EMPTY);
+      if (ctx.setLineDash) ctx.setLineDash(DASH_EMPTY);
     }
 
     // Omamori shield bubble
@@ -7909,9 +7915,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       if (gl) ctx.drawImage(gl, -38, -38, 76, 76);
 
       ctx.fillStyle = '#ffe066';
-      const puffs = [[-13, -6, 10], [0, -13, 12], [13, -6, 10], [-10, 7, 10], [10, 7, 10], [0, 2, 13]];
       ctx.beginPath();
-      for (const [px, py, pr] of puffs) { ctx.moveTo(px + pr, py); ctx.arc(px, py, pr, 0, Math.PI * 2); }
+      for (const [px, py, pr] of ITEM_SHEEP_PUFFS) { ctx.moveTo(px + pr, py); ctx.arc(px, py, pr, 0, Math.PI * 2); }
       ctx.fill();
       ctx.fillStyle = '#fff5cc';
       ctx.beginPath(); ctx.ellipse(0, 2, 11, 9, 0, 0, Math.PI * 2); ctx.fill();
