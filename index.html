@@ -1736,7 +1736,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.12</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.12.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1779,7 +1779,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.12</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.12.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1964,7 +1964,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.12</div>
+        <div class="card-kicker">COLLECTION DEX • v1.12.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -2049,9 +2049,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.12</div>
+        <div class="card-kicker">UPDATE LOG • v1.12.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.12.1（記念PNG互換ガード・全記録リセット整合＆軽量整理パッチ）</strong>
+            元日フィナーレ記念PNG（saveFinalePng）の角丸描画4箇所にroundRect互換フォールバックを追加し、旧Android WebView/旧iOS Safariでの生成失敗を解消。全記録リセット直後に残っていた入力欄（名前/抱負）・保存デバウンスタイマー・目標選択・HUD表記を完全初期化して書き戻しや古い名前印字を防止。引き継ぎコード出力で既存encodeSafeB64Urlを再利用し、未使用変数削除と証明書バージョン表記のGAME_VERSION参照化を実施。全14キー完全互換。
+          </li>
           <li class="log-item">
             <strong>v1.12（第12弾・元日フィナーレ総まとめカード＆松竹梅スタンプ＋引き継ぎ/リセット）</strong>
             2027年元日の集大成として「元日コンプリート総まとめカード（#finaleOverlay）」を追加！実績・おみくじ・装い・ごほうび全46項目の総合達成率、全モードベスト一覧、「松・竹・梅」3日プレイスタンプ（#101、3日達成で福コイン+30枚）、「お年玉レシート（請求0円）」（#93）、テーマ＆福満ハンコ連動の記念PNG保存（WebView安全プレビュー対応）を搭載。さらにクラス順位表のコード貼付1行プレビュー（#94）、全14キー対応チェックサム付き引き継ぎコード（#79）、2段階確認＆1回Undo付き全記録リセット（#87/#98）を追加し、更新履歴下部の実績表記（0/23）も修正。全既存機能・保存データ14キー完全互換。
@@ -2166,7 +2170,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Free In-Game Coin Reward Overlay (No billing / No ads) -->
     <div class="overlay" id="rewardOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">REWARD SHOP • v1.12</div>
+        <div class="card-kicker">REWARD SHOP • v1.12.1</div>
         <h1>福コインごほうび交換</h1>
         <p class="lead" id="rewardCoinHeader">🪙 所持福コイン：0枚（課金なし・遊ぶだけで貯まる！）</p>
         <div class="reward-filter-row" id="rewardFilterRow" role="tablist" aria-label="ごほうび絞り込み">
@@ -2186,7 +2190,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- v1.12 New Year Finale Summary Card Overlay (100% local, zero tracking) -->
     <div class="overlay" id="finaleOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">GRAND FINALE • v1.12</div>
+        <div class="card-kicker">GRAND FINALE • v1.12.1</div>
         <h1 style="font-size:clamp(16px,4.5vw,21px);white-space:nowrap;letter-spacing:.01em">2027 元日コンプリート総まとめ</h1>
         <div class="finale-pct-box">
           <div class="finale-pct-head"><span>総合達成率（全46項目）</span><span class="finale-pct-num" id="finaleTotalPct">0%</span></div>
@@ -2277,7 +2281,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.12';
+  const GAME_VERSION = 'v1.12.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -8525,7 +8529,6 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   let undoResetSnapshot = null;
   let undoResetTimer = 0;
   let savingFinalePng = false;
-  let activeFinalePreviewUrl = '';
 
   function clearResetConfirm() {
     if (resetConfirmTimer) { clearTimeout(resetConfirmTimer); resetConfirmTimer = 0; }
@@ -8637,10 +8640,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       } catch (_) {}
     }
     const json = JSON.stringify(dump);
-    const bytes = new TextEncoder().encode(json);
-    let bin = '';
-    for (const b of bytes) bin += String.fromCharCode(b);
-    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const b64 = encodeSafeB64Url(json);
+    if (!b64) throw new Error('backup-encode-failed');
     return `AKEOME27B.${b64}.${fnv1aHex4(b64)}`;
   }
   function restoreFromBackupCode(raw) {
@@ -8716,7 +8717,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       }
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillStyle = '#ffe59c'; g.font = '800 20px sans-serif';
-      g.fillText('2027 • 令和9年 • 丁未 • v1.12 記念証明書', cw / 2, 78);
+      g.fillText(`2027 • 令和9年 • 丁未 • ${GAME_VERSION} 記念証明書`, cw / 2, 78);
       g.fillStyle = '#fffaf0'; g.font = '900 40px sans-serif';
       g.fillText('元日コンプリート総まとめ', cw / 2, 134);
       const nick = sanitizeNick(ui.nickInput ? ui.nickInput.value : savedNick) || 'プレイヤー';
@@ -8725,7 +8726,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       // Big completion ring box
       g.fillStyle = 'rgba(15,10,36,0.68)';
       g.strokeStyle = 'rgba(255,215,107,0.5)'; g.lineWidth = 2;
-      g.beginPath(); g.roundRect(70, 224, cw - 140, 180, 22); g.fill(); g.stroke();
+      g.beginPath(); if (g.roundRect) g.roundRect(70, 224, cw - 140, 180, 22); else g.rect(70, 224, cw - 140, 180); g.fill(); g.stroke();
       g.fillStyle = '#ffe6a3'; g.font = '800 22px sans-serif';
       g.fillText(`総合達成率（${st.got}/${st.total} 項目）`, cw / 2, 266);
       g.fillStyle = '#ffd76b'; g.font = '900 68px sans-serif';
@@ -8734,7 +8735,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       g.fillText(`実績 ${st.tGot}/${st.tAll} ｜ おみくじ ${st.oGot}/${st.oAll} ｜ 装い ${st.wGot}/${st.wAll} ｜ ごほうび ${st.rGot}/${st.rAll}`, cw / 2, 382, 540);
       // Best scores panel
       g.fillStyle = 'rgba(15,10,36,0.65)';
-      g.beginPath(); g.roundRect(70, 428, cw - 140, 220, 20); g.fill(); g.stroke();
+      g.beginPath(); if (g.roundRect) g.roundRect(70, 428, cw - 140, 220, 20); else g.rect(70, 428, cw - 140, 220); g.fill(); g.stroke();
       g.fillStyle = '#ffd76b'; g.font = '800 22px sans-serif';
       g.fillText('全モードベスト記録', cw / 2, 464);
       const bestLines = [
@@ -8761,7 +8762,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       });
       // Receipt 0 yen banner
       g.fillStyle = '#fffaf0';
-      g.beginPath(); g.roundRect(140, 782, cw - 280, 56, 12); g.fill();
+      g.beginPath(); if (g.roundRect) g.roundRect(140, 782, cw - 280, 56, 12); else g.rect(140, 782, cw - 280, 56); g.fill();
       g.fillStyle = '#b91c1c'; g.font = '900 20px sans-serif';
       g.fillText('お年玉レシート請求合計：¥0（完全無料）', cw / 2, 811, 410);
       // Footer & 福満 / 羊 seal
@@ -8772,7 +8773,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       g.translate(cw - 88, 892); g.rotate(-0.1);
       g.fillStyle = isFuku ? '#2a1804' : 'rgba(185,28,28,0.85)';
       g.strokeStyle = isFuku ? '#ffd76b' : '#ffe59c'; g.lineWidth = isFuku ? 3.5 : 2.5;
-      g.beginPath(); g.roundRect(-26, -26, 52, 52, 8); g.fill(); g.stroke();
+      g.beginPath(); if (g.roundRect) g.roundRect(-26, -26, 52, 52, 8); else g.rect(-26, -26, 52, 52); g.fill(); g.stroke();
       g.fillStyle = isFuku ? '#ffd76b' : '#fff5e6';
       g.font = isFuku ? '900 18px sans-serif' : '900 22px sans-serif';
       g.fillText(isFuku ? '福満' : '未', 0, 1, 42);
@@ -8900,6 +8901,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       // Reset in-memory state cleanly so UI updates immediately without crash
       bestByMode = { relaxed: 0, normal: 0, hot: 0 };
       unlockedTitles = [];
+      titlesDirty = false;
+      clearTimeout(nickSaveTimer); nickSaveTimer = 0; nickDirty = false;
+      clearTimeout(mottoSaveTimer); mottoSaveTimer = 0; mottoDirty = false;
+      savedNick = ''; lastPersistedNick = ''; lastPersistedMotto = '';
+      selectedGoal = 'none';
+      if (ui.nickInput) ui.nickInput.value = '';
+      if (ui.mottoInput) ui.mottoInput.value = '';
       playerStats = { plays: 0, totalCaught: 0, modesPlayed: [], stamps: [], playDays: [], stampBonusClaimed: false, streakDays: 0, lastPlayDate: '' };
       omikujiDex = { counts: {}, redrawDate: '' };
       foundOmikujiCountCache = 0;
@@ -8913,8 +8921,11 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       rulesData.coins = 0; rulesData.missionsDate = ''; rulesData.missionsCleared = []; rulesData.rewardsUnlocked = []; rulesData.rewardsActive = { confetti: true, rainbow_willow: true, fukuman_seal: true }; rulesData.coinLog = [];
       lastMissionUiKey = ''; lastCoinLogKey = '';
       syncWardrobeCache();
+      syncGoalChips();
+      syncRuleUI();
       syncModeButtons();
       syncMissionUI();
+      updateHud();
       closeFinaleModal();
       if (ui.undoResetBar) ui.undoResetBar.hidden = false;
       clearTimeout(undoResetTimer);
