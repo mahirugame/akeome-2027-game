@@ -1325,7 +1325,7 @@ html.lite-mode .achieve-toast{box-shadow:none}
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   border:1px solid rgba(255,215,107,.32);background:rgba(255,255,255,.07);
   color:#ffe3a8;border-radius:999px;padding:8px 10px;font-size:12.5px;font-weight:800;
-  cursor:pointer;line-height:1.2;white-space:nowrap;touch-action:manipulation;
+  cursor:pointer;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;
   transition:background .15s,border-color .15s;
 }
 .rule-chip.active{
@@ -1342,7 +1342,8 @@ html.lite-mode .achieve-toast{box-shadow:none}
 }
 .challenge-clear-btn{
   margin-left:6px;border:1px solid rgba(255,215,107,.5);background:rgba(0,0,0,.25);
-  color:#ffe6a3;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;cursor:pointer;
+  color:#ffe6a3;border-radius:999px;padding:4px 10px;min-height:36px;font-size:10.5px;font-weight:700;cursor:pointer;
+  touch-action:manipulation;
 }
 .set-chip{
   font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
@@ -1382,7 +1383,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   color:#fff6d6;font-size:12px;font-weight:800;cursor:pointer;
 }
 .challenge-copy-btn:active{transform:scale(.98)}
-.challenge-actions-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:5px}
+.challenge-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.png-opts-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
 .challenge-actions-row .challenge-copy-btn{margin-top:0;font-size:11px;padding:7px 6px}
 .rank-code-btn{
   width:100%;padding:7px 6px;border-radius:11px;
@@ -1470,7 +1472,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 }
 .png-fmt-btn{
   border:1px solid rgba(255,215,107,.35);background:rgba(255,255,255,.07);
-  color:#ffe9a8;border-radius:9px;padding:5px 8px;font-size:10.5px;font-weight:800;cursor:pointer;flex:0 0 auto;
+  color:#ffe9a8;border-radius:9px;padding:6px 10px;min-height:36px;font-size:11px;font-weight:800;cursor:pointer;
+  touch-action:manipulation;
+}
+.rule-guide-line{
+  margin:2px 0 4px;font-size:10.5px;color:#f4dfba;opacity:.92;text-align:center;line-height:1.25;
 }
 @media(max-width:420px){
   .rule-chip{font-size:11.5px;padding:8px 4px;gap:3px;min-height:40px}
@@ -1482,7 +1488,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 }
 @media(max-height:480px) and (orientation:landscape){
   .rule-row{margin:4px 0;gap:5px}
-  .rule-chip{min-height:28px;padding:3px 8px;font-size:10.5px}
+  .rule-chip{min-height:36px;padding:6px 10px;font-size:11px}
 }
 </style>
 </head>
@@ -1497,7 +1503,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.7.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.8</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1540,9 +1546,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.7.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.8</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績21種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
+        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
 
         <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
           <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
@@ -1564,6 +1570,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="mtype-chip" data-mtype="sprint" role="radio" aria-checked="false">⚡ 30秒スプリント</button>
           <button type="button" class="mtype-chip" data-mtype="survival" role="radio" aria-checked="false">🛡 サバイバル</button>
         </div>
+        <div class="rule-guide-line" id="ruleGuideLine">通常：バランス45秒（デイリー・挑戦状対応）</div>
         <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
           <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
           <button type="button" class="rule-chip" id="ruleDailyBtn" data-rule="daily" role="radio" aria-checked="false">📅 きょうの挑戦</button>
@@ -1610,7 +1617,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
         <button type="button" class="btn-primary" id="startBtn">スタート！</button>
         <div class="title-actions-row">
-          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/21</button>
+          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/23</button>
           <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ 図鑑 0/7</button>
           <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 装い</button>
           <button type="button" class="btn-secondary" id="openRankBtn">🏅 順位</button>
@@ -1688,7 +1695,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         <div class="challenge-actions-row">
           <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 挑戦状URL</button>
           <button type="button" class="rank-code-btn" id="rankCodeCopyBtn">🏅 順位コード</button>
-          <button type="button" class="png-fmt-btn" id="pngFmtBtn" aria-label="保存画像の比率切替">縦長</button>
+        </div>
+        <div class="png-opts-row">
+          <button type="button" class="png-fmt-btn" id="pngFmtBtn" aria-label="保存画像の比率切替">🖼 縦長 (3:4)</button>
+          <button type="button" class="png-fmt-btn" id="pngThemeBtn" aria-label="保存画像の背景テーマ切替">🌅 朝焼け金</button>
         </div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
         <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
@@ -1698,7 +1708,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.7.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.8</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1708,7 +1718,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         </div>
         <div class="trophy-summary">
           <div class="trophy-summary-row">
-            <span id="trophyProgressText">獲得 0 / 21</span>
+            <span id="trophyProgressText">獲得 0 / 23</span>
             <span id="trophyPctText">0%</span>
           </div>
           <div class="trophy-bar"><div class="trophy-bar-fill" id="trophyBarFill"></div></div>
@@ -1782,9 +1792,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.7.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.8</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.8（第8弾・新春ラッシュ＆大厄玉回避＋レビューR80-R89全修正）</strong>
+            中盤に「金ダルマラッシュ」が開幕し、金ダルマ＆金袋が増量！さらに「大厄玉（ギリ回避+150点）」と、フィーバー中の金ダルマ延長（最大8秒）・ラッシュ中2.5倍ボーナス、新称号2種（全23種）を追加。あわせて自動降格の次回記憶（#75）・iOS interrupted音復帰保険（#76）・サバイバル30/60秒節目祝福（#77）・ルール1行ガイド（#78）・順位取込形式ヒント（#80）・結果PNG背景2択「朝焼け金／夜花火紺」（#81）・フィーバー終了1.5秒前ラベル点滅（#82）を搭載。さらにR80-R89（復帰時再実行フラグ、visibilitychange音リセット、耐久/30秒の評価基準適正化、お賽銭0時またぎ保存、localStorageキー単位安全読込、貼り付けURL末尾記号トリム、横画面/小ボタンタップ領域拡大、狭幅文字省略）を全件反映。既存保存データ14キー完全互換・超軽量ガード維持。
+          </li>
           <li class="log-item">
             <strong>v1.7.1（スマホ操作性R79改善＆軽量描画/安全性パッチ）</strong>
             タイトル画面の「フリー」「きょうの挑戦」ボタンのタップ領域を拡大（最小高さ40px・横幅拡大・上下余白拡大）しスマホでの誤タップを解消（R79）。あわせて軽量・超軽量時の浮動テキスト暗色1px影を2パス描画化してfillStyle切替を削減、自動超軽量降格の遅延タイマーを管理・停止時クリアしてバックグラウンド復帰時の競合を防止。全既存機能・保存データ14キー互換維持。
@@ -1903,7 +1917,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.7.1';
+  const GAME_VERSION = 'v1.8';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1911,14 +1925,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   // 0 = normal, 1 = lite, 2 = ultra-lite (saved in LITE_KEY as '0'/'1'/'2' for full compatibility)
   let perfTier = (IS_LINE || IS_ANDROID_WV) ? 2 : (IS_INAPP || LOW_MEM_DEVICE || PREFERS_REDUCED_MOTION) ? 1 : 0;
   let autoDegraded = false;
+  let autoDegradePending = false;
   let autoDegradeTimer = 0;
+  let hasSavedLitePref = false;
+  let startedFromAutoDegradeMem = false;
   let slowFrameStreak = 0;
   let slowFrameAvgMs = 16;
   try {
     const savedLite = localStorage.getItem(LITE_KEY);
-    if (savedLite === '2') perfTier = 2;
-    else if (savedLite === '1') perfTier = 1;
-    else if (savedLite === '0') perfTier = 0;
+    if (savedLite === '2') { perfTier = 2; hasSavedLitePref = true; }
+    else if (savedLite === '1') { perfTier = 1; hasSavedLitePref = true; }
+    else if (savedLite === '0') { perfTier = 0; hasSavedLitePref = true; }
   } catch (_) {}
   const getEffectiveTier = () => (autoDegraded ? 2 : perfTier);
   let liteMode = getEffectiveTier() >= 1;
@@ -1996,6 +2013,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     { id: 'sprint_runner',      icon: '🏃', name: 'スプリント完走',     desc: '30秒スプリントを完走', test: s => s.ruleType === 'sprint' && s.reason === 'time' },
     { id: 'sprint_star',        icon: '⚡', name: '電光スプリンター',   desc: '30秒スプリントで2,500点以上', test: s => s.ruleType === 'sprint' && s.score >= 2500 },
     { id: 'survival_60',        icon: '🛡', name: '耐久の守り神',       desc: 'サバイバルで60秒以上生存', test: s => s.ruleType === 'survival' && (s.elapsedSec || 0) >= 60 },
+    { id: 'rush_hunter',        icon: '🏮', name: '金ダルマハンター',   desc: '1プレイで金ダルマを3個キャッチ', test: s => (s.goldDarumaCaught || 0) >= 3 },
+    { id: 'ooyaku_dodger',      icon: '🌀', name: '大厄かわし名人',     desc: '大厄玉をギリ回避する', test: s => (s.ooyakuDodged || 0) >= 1 },
     { id: 'first_step',         icon: '🎊', name: '2027チャレンジャー', desc: 'まずは1回プレイしよう', test: s => s.finished === true },
   ];
 
@@ -2144,6 +2163,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     resChallengeBanner: $('resChallengeBanner'),
     karutaLine: $('karutaLine'),
     pngFmtBtn: $('pngFmtBtn'),
+    pngThemeBtn: $('pngThemeBtn'),
+    ruleGuideLine: $('ruleGuideLine'),
     resVersusBox: $('resVersusBox'),
     versusMeName: $('versusMeName'),
     versusMeFill: $('versusMeFill'),
@@ -2200,6 +2221,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let lastRunRuleType = 'classic';
   let lastRunElapsed = 0;
   let pngSquare = false;
+  let pngTheme = 'gold';
+  let rushTimer = 0;
+  let rushCount = 0;
+  let nextRushAt = 18;
+  let survMilestones = 0;
   let activeChallenge = null; // { seed, targetScore, challengerName, modeId }
   let lastRunSeed = '';
   let lastRunDate = '';
@@ -2209,12 +2235,25 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     survivalBest: { relaxed: 0, normal: 0, hot: 0 },
     survivalSec: { relaxed: 0, normal: 0, hot: 0 },
     saisenDate: '',
+    saisenMsg: '',
+    autoDegradedOnce: false,
     lastRuleType: 'classic',
   };
   let saisenMsgToday = '';
   let kiteState = { active: false, x: -80, y: 80, vx: 30, cd: 8 };
-  try {
-    const rawR = JSON.parse(localStorage.getItem(RULES_KEY) || 'null');
+  function safeReadStr(key) {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeReadJson(key, fallback) {
+    try {
+      const s = localStorage.getItem(key);
+      if (!s) return fallback;
+      const p = JSON.parse(s);
+      return p === null || p === undefined ? fallback : p;
+    } catch (_) { return fallback; }
+  }
+  {
+    const rawR = safeReadJson(RULES_KEY, null);
     if (rawR && typeof rawR === 'object') {
       for (const m of ['relaxed', 'normal', 'hot']) {
         const sb = Number(rawR.sprintBest && rawR.sprintBest[m]);
@@ -2225,12 +2264,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         if (Number.isFinite(us) && us > 0) rulesData.survivalSec[m] = Math.floor(us);
       }
       if (typeof rawR.saisenDate === 'string') rulesData.saisenDate = rawR.saisenDate.slice(0, 12);
+      if (typeof rawR.saisenMsg === 'string') rulesData.saisenMsg = rawR.saisenMsg.slice(0, 48);
+      if (rawR.autoDegradedOnce === true) rulesData.autoDegradedOnce = true;
       if (rawR.lastRuleType === 'classic' || rawR.lastRuleType === 'sprint' || rawR.lastRuleType === 'survival') {
         rulesData.lastRuleType = rawR.lastRuleType;
         ruleType = rawR.lastRuleType;
       }
     }
-  } catch (_) {}
+    if (!hasSavedLitePref && rulesData.autoDegradedOnce && perfTier < 2) {
+      perfTier = 2;
+      startedFromAutoDegradeMem = true;
+      refreshTierFlags();
+    }
+  }
   function saveRulesData() {
     try { localStorage.setItem(RULES_KEY, JSON.stringify(rulesData)); } catch (_) {}
   }
@@ -2368,7 +2414,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
     // Try challenge URL pasted from LINE
     const mUrl = text.match(/https?:\/\/[^\s]+/);
-    const urlStr = mUrl ? mUrl[0] : (text.includes('seed=') ? `https://x.local/?${text.replace(/^\?/, '')}` : '');
+    const cleanUrl = mUrl ? mUrl[0].replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
+    const urlStr = cleanUrl || (text.includes('seed=') ? `https://x.local/?${text.replace(/^\?/, '')}` : '');
     if (urlStr) {
       try {
         const u = new URL(urlStr);
@@ -2576,26 +2623,26 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     },
   ];
   const validOmikujiIds = new Set(OMIKUJI_TABLE.map(t => t.id));
-  try {
-    const legacy = Number(localStorage.getItem(BEST_KEY));
+  {
+    const legacy = Number(safeReadStr(BEST_KEY));
     if (Number.isFinite(legacy) && legacy > 0) bestByMode.normal = Math.floor(legacy);
-    const rawModes = JSON.parse(localStorage.getItem(BEST_MODES_KEY) || '{}');
+    const rawModes = safeReadJson(BEST_MODES_KEY, {});
     for (const k of ['relaxed', 'normal', 'hot']) {
       const v = Number(rawModes && rawModes[k]);
       if (Number.isFinite(v) && v > bestByMode[k]) bestByMode[k] = Math.floor(v);
     }
-    const lm = localStorage.getItem(LAST_MODE_KEY);
+    const lm = safeReadStr(LAST_MODE_KEY);
     if (lm && MODES[lm]) currentModeId = lm;
-    const rawTitles = JSON.parse(localStorage.getItem(TITLES_KEY) || '[]');
+    const rawTitles = safeReadJson(TITLES_KEY, []);
     if (Array.isArray(rawTitles)) {
       const valid = new Set(TITLE_DEFS.map(d => d.id));
       unlockedTitles = Array.from(new Set(rawTitles.filter(id => valid.has(id))));
     }
-    const nk = localStorage.getItem(NICK_KEY);
+    const nk = safeReadStr(NICK_KEY);
     if (typeof nk === 'string') savedNick = nk.slice(0, 12);
-    const gk = localStorage.getItem(GOAL_KEY);
+    const gk = safeReadStr(GOAL_KEY);
     if (gk === 'none' || gk === '3000' || gk === '5000' || gk === 'best') selectedGoal = gk;
-    const rawStats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+    const rawStats = safeReadJson(STATS_KEY, {});
     if (rawStats && typeof rawStats === 'object') {
       const pl = Number(rawStats.plays);
       const tc = Number(rawStats.totalCaught);
@@ -2613,7 +2660,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         playerStats.lastPlayDate = rawStats.lastPlayDate;
       }
     }
-    const rawOm = JSON.parse(localStorage.getItem(OMIKUJI_KEY) || '{}');
+    const rawOm = safeReadJson(OMIKUJI_KEY, {});
     if (rawOm && typeof rawOm === 'object') {
       if (rawOm.counts && typeof rawOm.counts === 'object') {
         for (const [k, v] of Object.entries(rawOm.counts)) {
@@ -2626,13 +2673,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         omikujiDex.redrawDate = rawOm.redrawDate;
       }
     }
-    const rawW = JSON.parse(localStorage.getItem(WARDROBE_KEY) || '{}');
+    const rawW = safeReadJson(WARDROBE_KEY, {});
     if (rawW && typeof rawW === 'object') {
       if (typeof rawW.skin === 'string' && validSkinIds.has(rawW.skin)) wardrobe.skin = rawW.skin;
       if (typeof rawW.hat === 'string' && validHatIds.has(rawW.hat)) wardrobe.hat = rawW.hat;
       if (typeof rawW.motto === 'string') wardrobe.motto = sanitizeMotto(rawW.motto);
     }
-    const rawD = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+    const rawD = safeReadJson(DAILY_KEY, {});
     if (rawD && typeof rawD === 'object') {
       if (typeof rawD.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawD.date)) dailyData.date = rawD.date;
       const db = Number(rawD.best);
@@ -2649,7 +2696,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         dailyData.bestByMode.normal = dailyData.best;
       }
     }
-    const rawR = JSON.parse(localStorage.getItem(RANK_KEY) || '[]');
+    const rawR = safeReadJson(RANK_KEY, []);
     if (Array.isArray(rawR)) {
       rankEntries = rawR
         .filter(e => e && typeof e === 'object')
@@ -2666,7 +2713,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         .sort((a, b) => b.score - a.score)
         .slice(0, MAX_RANK_ENTRIES);
     }
-  } catch (_) {}
+  }
   activeChallenge = parseChallengeParams();
   if (activeChallenge) {
     playRule = 'challenge';
@@ -2770,8 +2817,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (ui.ruleDailyBtn) ui.ruleDailyBtn.disabled = !isClassic;
     if (ui.ruleChallBtn && !isClassic && playRule === 'challenge') playRule = 'free';
     if (!isClassic && playRule === 'daily') playRule = 'free';
+    if (ui.ruleGuideLine) {
+      const gText = ruleType === 'sprint'
+        ? '30秒：スピード＆高火力・ラッシュ早め！'
+        : ruleType === 'survival'
+          ? '耐久：ライフ3でどこまで耐えられるか勝負！'
+          : '通常：バランス45秒（デイリー・挑戦状対応）';
+      if (ui.ruleGuideLine.textContent !== gText) ui.ruleGuideLine.textContent = gText;
+    }
     if (ui.saisenBtn) {
-      const done = rulesData.saisenDate === getTodayStampKey();
+      const today = getTodayStampKey();
+      const done = rulesData.saisenDate === today;
+      if (!done && (saisenMsgToday || rulesData.saisenMsg)) {
+        saisenMsgToday = '';
+        rulesData.saisenMsg = '';
+      } else if (done && !saisenMsgToday && rulesData.saisenMsg) {
+        saisenMsgToday = rulesData.saisenMsg;
+      }
       ui.saisenBtn.classList.toggle('done', done);
       ui.saisenBtn.textContent = done ? '🪙 参拝済' : '🪙 お賽銭';
     }
@@ -2799,13 +2861,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.saisenBtn.addEventListener('click', () => {
       const today = getTodayStampKey();
       if (rulesData.saisenDate === today) {
-        saisenMsgToday = saisenMsgToday || '今日はもうお賽銭済み！いいことありますように';
+        saisenMsgToday = saisenMsgToday || rulesData.saisenMsg || '今日はもうお賽銭済み！いいことありますように';
         queueToast(`🪙 ${saisenMsgToday}`);
         return;
       }
-      rulesData.saisenDate = today;
-      saveRulesData();
       saisenMsgToday = SAISEN_LINES[Math.floor(Math.random() * SAISEN_LINES.length)];
+      rulesData.saisenDate = today;
+      rulesData.saisenMsg = saisenMsgToday;
+      saveRulesData();
       playSfxAfterResume(() => sfx.rare());
       queueToast(`🪙 ${saisenMsgToday}`);
       syncRuleTypeUI();
@@ -3589,7 +3652,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.rankImportBtn.addEventListener('click', () => {
       const parsed = parseRankOrChallengeImport(ui.rankImportInput.value);
       if (!parsed) {
-        setRankMsg('有効な順位コード（AKE1...）か挑戦状URLを貼ってね');
+        setRankMsg('形式例：AKE1.normal.3000... または ?seed=...&cs=...');
         return;
       }
       if (parsed.error) {
@@ -3965,7 +4028,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const ac = ensureAudio(true);
     if (!soundOn || !ac || audioDisabled) return;
     if (ac.state === 'suspended' || ac.state === 'interrupted') {
-      ac.resume().then(() => { if (!soundOn || audioDisabled) return; fn(); }).catch(() => {});
+      const wasInterrupted = ac.state === 'interrupted';
+      ac.resume().then(() => {
+        if (!soundOn || audioDisabled) return;
+        if (ac.state === 'running') { fn(); return; }
+        if (wasInterrupted && audioCtx === ac && !document.hidden) {
+          setTimeout(() => {
+            if (!soundOn || audioDisabled || audioCtx !== ac || document.hidden) return;
+            ac.resume().then(() => { if (soundOn && !audioDisabled && ac.state === 'running') fn(); }).catch(() => {});
+          }, 120);
+        }
+      }).catch(() => {});
     } else {
       fn();
     }
@@ -4040,11 +4113,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   if (ui.liteBtn) {
     ui.liteBtn.addEventListener('click', () => {
       autoDegraded = false;
+      autoDegradePending = false;
       clearTimeout(autoDegradeTimer);
       autoDegradeTimer = 0;
       slowFrameStreak = 0;
       perfTier = (perfTier + 1) % 3;
       try { localStorage.setItem(LITE_KEY, String(perfTier)); } catch (_) {}
+      if (perfTier < 2 && rulesData.autoDegradedOnce) {
+        rulesData.autoDegradedOnce = false;
+        saveRulesData();
+      }
       syncLiteBtn();
       trimPools();
       if (ultraLite) clearGlowSprites();
@@ -4315,6 +4393,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   let lastTitleName = '2027チャレンジャー';
   let runStats = {
+    goldDarumaCaught: 0, ooyakuDodged: 0,
     moneyCaught: 0,
     sheepCaught: 0,
     feverCount: 0,
@@ -4500,7 +4579,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     bestKey: '', best: '', bestNow: -1,
     shield: null, magnet: null, magnetTxt: '', slow: null, slowTxt: '',
     setHide: null, setO: null, setK: null, setD: null, setDone: null,
-    fever: null, feverLabel: '', feverScale: -1,
+    fever: null, feverLabel: '', feverScale: -1, feverWarnColor: '',
     bestHide: null, bestPct: -1, bestOver: null,
   };
   function clearUrgentPop() {
@@ -4621,10 +4700,20 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       hudCache.fever = isFever;
       ui.feverStrip.classList.toggle('active', isFever);
     }
-    const fLabel = isFever ? '★ フィーバー！ 2倍' : '開運ゲージ';
+    const isRush = mode === 'playing' && rushTimer > 0;
+    const fLabel = isFever
+      ? (isRush ? '★ ラッシュフィーバー！ 2.5倍' : '★ フィーバー！ 2倍')
+      : (isRush ? '🏮 金ダルマラッシュ！' : '開運ゲージ');
     if (hudCache.feverLabel !== fLabel) {
       hudCache.feverLabel = fLabel;
       ui.feverLabel.textContent = fLabel;
+    }
+    const fWarnCol = (isFever && feverTimer <= 1.5)
+      ? ((Math.floor(feverTimer * 4) % 2 === 0) ? '#fffbe6' : '#ffd76b')
+      : '';
+    if (hudCache.feverWarnColor !== fWarnCol) {
+      hudCache.feverWarnColor = fWarnCol;
+      ui.feverLabel.style.color = fWarnCol;
     }
     const frac = isFever ? (feverTimer / FEVER_DURATION) : (feverCharge / FEVER_GOAL);
     const fScale = Math.round(clamp(frac, 0, 1) * 50) / 50; // 2% steps, compositor-only scaleX
@@ -4829,27 +4918,43 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const cfg = getModeCfg(lastRunRuleType);
     const progress = clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : cfg.duration), 0, 1);
     const isFever = feverTimer > 0;
+    const isRush = rushTimer > 0;
     const pad = Math.max(30, W * 0.08);
     const x = pad + spawnRng() * (W - pad * 2);
-
     let type = 'otoshidama';
     const r = spawnRng();
-
     if (isFever) {
       if (r < 0.035 + cfg.sheepBonus * 0.5) type = 'sheep';
-      else if (r < 0.34 + cfg.goldBonus) type = 'goldBag';
-      else if (r < 0.66) type = 'daruma';
+      else if (r < (isRush ? 0.28 : 0.08)) type = 'goldDaruma';
+      else if (r < 0.42 + cfg.goldBonus) type = 'goldBag';
+      else if (r < 0.70) type = 'daruma';
       else type = 'kagami';
+    } else if (isRush) {
+      if (r < 0.08) type = 'yaku';
+      else if (r < 0.42) type = 'goldDaruma';
+      else if (r < 0.72) type = 'goldBag';
+      else if (r < 0.88) type = 'daruma';
+      else type = 'sheep';
     } else {
       const badChance = cfg.badBase + progress * cfg.badGrow;
+      let ooyakuActive = 0;
+      const ooyakuCap = ultraLite ? 1 : 2;
+      if (elapsed >= 8) {
+        for (let k = 0; k < items.length; k++) {
+          if (items[k].type === 'ooyaku') ooyakuActive++;
+        }
+      }
       let cur = badChance;
-      if (r < badChance) type = 'yaku';
+      if (r < badChance) {
+        type = (elapsed >= 8 && ooyakuActive < ooyakuCap && spawnRng() < (lastRunRuleType === 'survival' ? 0.34 : 0.22)) ? 'ooyaku' : 'yaku';
+      }
       else if (life < cfg.maxLife && r < (cur += 0.055)) type = 'scroll';
       else if (shieldCount === 0 && r < (cur += 0.048)) type = 'omamori';
       else if (magnetTimer <= 0 && r < (cur += 0.042)) type = 'magnet';
       else if (slowTimer <= 0 && r < (cur += 0.038)) type = 'maneki';
       else if (r < (cur += 0.035 + cfg.sheepBonus)) type = 'sheep';
       else if (r < (cur += 0.12 + cfg.goldBonus)) type = 'goldBag';
+      else if (r < (cur += 0.055)) type = 'goldDaruma';
       else if (r < (cur += 0.15)) type = 'daruma';
       else if (r < (cur += 0.18)) type = 'kagami';
       else type = 'otoshidama';
@@ -4860,6 +4965,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       otoshidama: { r: 22, speed: baseSpeed * 0.96, pts: 100, fever: 10 },
       kagami:     { r: 23, speed: baseSpeed * 0.88, pts: 150, fever: 12 },
       daruma:     { r: 22, speed: baseSpeed * 1.04, pts: 200, fever: 18 },
+      goldDaruma: { r: 23, speed: baseSpeed * 1.14, pts: 400, fever: 24 },
       goldBag:    { r: 23, speed: baseSpeed * 1.16, pts: 300, fever: 20 },
       sheep:      { r: 26, speed: baseSpeed * 1.24, pts: 500, fever: 100 },
       scroll:     { r: 22, speed: baseSpeed * 0.94, pts: 100, fever: 15 },
@@ -4867,6 +4973,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       magnet:     { r: 22, speed: baseSpeed * 1.00, pts: 120, fever: 14 },
       maneki:     { r: 23, speed: baseSpeed * 0.92, pts: 120, fever: 14 },
       yaku:       { r: 22, speed: baseSpeed * 1.06, pts: 0, fever: 0 },
+      ooyaku:     { r: 28, speed: baseSpeed * 0.92, pts: 0, fever: 0 },
     };
     const sp = specs[type];
     items.push({
@@ -4878,7 +4985,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       vx: (spawnRng() - 0.5) * 28,
       rot: (spawnRng() - 0.5) * 0.35,
       swayPhase: spawnRng() * Math.PI * 2,
-      swayAmp: type === 'yaku' ? 18 : 12 + spawnRng() * 14,
+      swayAmp: type === 'ooyaku' ? 14 : type === 'yaku' ? 18 : 12 + spawnRng() * 14,
       pts: sp.pts,
       fever: sp.fever,
     });
@@ -4888,8 +4995,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     let bursts = 0;
     const maxBursts = ultraLite ? 2 : liteMode ? 3 : 5;
     for (const it of items) {
-      if (it.type === 'yaku') {
-        it.type = 'goldBag';
+      if (it.type === 'yaku' || it.type === 'ooyaku') {
+        it.type = it.type === 'ooyaku' ? 'goldDaruma' : 'goldBag';
         it.pts = 300;
         it.fever = 8;
         if (bursts < maxBursts) {
@@ -4988,6 +5095,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     zoomPunch = 0;
     countdownFlash = 0;
     lastCountdownBell = 4;
+    rushTimer = 0;
+    rushCount = 0;
+    nextRushAt = lastRunRuleType === 'sprint' ? 12 : lastRunRuleType === 'survival' ? 20 : 18;
+    survMilestones = 0;
     elapsed = 0;
     timeLeft = lastRunRuleType === 'survival' ? 99999 : cfg.duration;
     score = 0;
@@ -5009,6 +5120,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     activeGoalLabel = gt.label;
     runStats = {
       moneyCaught: 0, sheepCaught: 0, feverCount: 0,
+      goldDarumaCaught: 0, ooyakuDodged: 0,
       damageTaken: 0, shieldBlocked: 0, magnetUsed: 0, slowUsed: 0, closeCalls: 0,
       setOtoshidama: false, setKagami: false, setDaruma: false, setCompleted: false,
     };
@@ -5271,15 +5383,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.hatsuyumeLine.textContent = pickHatsuyumeLine();
       ui.hatsuyumeLine.hidden = false;
     }
+    const sprintEvalMul = lastRunRuleType === 'sprint' ? 1.35 : 1;
     if (ui.karutaLine) {
-      const kPick = [...KARUTA_POOL].reverse().find(k => score >= k.min) || KARUTA_POOL[0];
+      const kScore = score * sprintEvalMul;
+      const kPick = [...KARUTA_POOL].reverse().find(k => kScore >= k.min) || KARUTA_POOL[0];
       ui.karutaLine.textContent = `🎴 ${kPick.text}`;
       ui.karutaLine.hidden = false;
     }
     const normScore = score / (cfg.scoreMul || 1);
-    const rkTag = lastRunRuleType === 'sprint' ? `${cfg.label}・30秒` : lastRunRuleType === 'survival' ? `${cfg.label}・${Math.floor(lastRunElapsed)}秒生存` : cfg.label;
+    const survSecInt = Math.floor(lastRunElapsed);
+    const rkTag = lastRunRuleType === 'sprint' ? `${cfg.label}・30秒` : lastRunRuleType === 'survival' ? `${cfg.label}・${survSecInt}秒生存` : cfg.label;
     ui.resultKicker.textContent = `2027 新春結果 • ${rkTag} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
-    ui.resultHeading.textContent = normScore >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
+    if (lastRunRuleType === 'survival') {
+      ui.resultHeading.textContent = survSecInt >= 60 ? '鉄壁の守り神！60秒突破' : survSecInt >= 30 ? 'ナイス粘り！30秒突破' : survSecInt >= 15 ? 'いい回避！次は30秒へ' : '厄払いチャレンジ！';
+    } else {
+      ui.resultHeading.textContent = (normScore * sprintEvalMul) >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
+    }
     ui.newRecordBadge.hidden = !isNewRecord;
     if (ui.goalStampBadge) {
       if (activeGoalTarget > 0) {
@@ -5468,8 +5587,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   if (ui.pngFmtBtn) {
     ui.pngFmtBtn.addEventListener('click', () => {
       pngSquare = !pngSquare;
-      ui.pngFmtBtn.textContent = pngSquare ? '正方形' : '縦長';
-      if (ui.shareToast) ui.shareToast.textContent = pngSquare ? '保存画像を正方形（1:1）にしました' : '保存画像を縦長（3:4）にしました';
+      ui.pngFmtBtn.textContent = pngSquare ? '🖼 正方形 (1:1)' : '🖼 縦長 (3:4)';
+      if (ui.shareToast) ui.shareToast.textContent = pngSquare ? '保存画像を正方形（1:1）に設定' : '保存画像を縦長（3:4）に設定';
+    });
+  }
+  if (ui.pngThemeBtn) {
+    ui.pngThemeBtn.addEventListener('click', () => {
+      pngTheme = pngTheme === 'gold' ? 'night' : 'gold';
+      ui.pngThemeBtn.textContent = pngTheme === 'night' ? '🌌 夜花火紺' : '🌅 朝焼け金';
+      if (ui.shareToast) ui.shareToast.textContent = pngTheme === 'night' ? '背景を「夜花火紺」に設定' : '背景を「朝焼け金」に設定';
     });
   }
   ui.saveImgBtn.addEventListener('click', saveResultImage);
@@ -5531,24 +5657,44 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const g = c.getContext('2d');
       if (!g) throw new Error('no-2d-ctx');
       if (scale !== 1) g.scale(scale, scale);
+      const applyBgStops = gr => {
+        if (pngTheme === 'night') {
+          gr.addColorStop(0, '#070b24'); gr.addColorStop(0.32, '#10204d');
+          gr.addColorStop(0.54, '#24306e'); gr.addColorStop(0.68, '#171a42');
+          gr.addColorStop(1, '#08091c');
+        } else {
+          gr.addColorStop(0, '#181038'); gr.addColorStop(0.30, '#5a1e52');
+          gr.addColorStop(0.48, '#e36b55'); gr.addColorStop(0.56, '#ffd182');
+          gr.addColorStop(0.62, '#2d1847'); gr.addColorStop(1, '#120a28');
+        }
+      };
       if (pngSquare) {
         const bgOuter = g.createLinearGradient(0, 0, 0, 720);
-        bgOuter.addColorStop(0, '#181038'); bgOuter.addColorStop(0.30, '#5a1e52');
-        bgOuter.addColorStop(0.48, '#e36b55'); bgOuter.addColorStop(0.56, '#ffd182');
-        bgOuter.addColorStop(0.62, '#2d1847'); bgOuter.addColorStop(1, '#120a28');
+        applyBgStops(bgOuter);
         g.fillStyle = bgOuter; g.fillRect(0, 0, 720, 720);
         g.save();
         g.translate(90, 0);
         g.scale(0.75, 0.75);
         g.beginPath(); g.rect(0, 0, 720, 960); g.clip();
       }
-
       const dh = pngSquare ? 960 : ch;
       const bg = g.createLinearGradient(0, 0, 0, dh);
-      bg.addColorStop(0, '#181038'); bg.addColorStop(0.30, '#5a1e52');
-      bg.addColorStop(0.48, '#e36b55'); bg.addColorStop(0.56, '#ffd182');
-      bg.addColorStop(0.62, '#2d1847'); bg.addColorStop(1, '#120a28');
+      applyBgStops(bg);
       g.fillStyle = bg; g.fillRect(0, 0, cw, dh);
+      if (pngTheme === 'night') {
+        g.save();
+        for (const [fx, fy, fr, fc] of [[104, 152, 48, '#ffd76b'], [616, 146, 54, '#ff8aa1'], [118, 250, 32, '#8ce8ff'], [602, 244, 34, '#ffe066']]) {
+          g.strokeStyle = fc; g.globalAlpha = 0.55; g.lineWidth = 2;
+          for (let ray = 0; ray < 10; ray++) {
+            const ang = (Math.PI * 2 * ray) / 10;
+            g.beginPath();
+            g.moveTo(fx + Math.cos(ang) * 12, fy + Math.sin(ang) * 12);
+            g.lineTo(fx + Math.cos(ang) * fr, fy + Math.sin(ang) * fr);
+            g.stroke();
+          }
+        }
+        g.restore();
+      }
 
       // Stars
       g.fillStyle = 'rgba(255,249,223,0.75)';
@@ -5929,11 +6075,40 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
     if (slowTimer > 0) slowTimer = Math.max(0, slowTimer - dt);
 
+    if (lastRunRuleType === 'survival') {
+      if (survMilestones < 1 && elapsed >= 30) {
+        survMilestones = 1;
+        sfx.powerup();
+        queueToast('🎉 30秒突破！ここから本番！');
+        addText(W / 2, H * 0.28, '30秒突破！', '#9ef5c0', 26);
+      } else if (survMilestones < 2 && elapsed >= 60) {
+        survMilestones = 2;
+        sfx.rare();
+        queueToast('🏆 60秒突破！守り神級！');
+        addText(W / 2, H * 0.28, '60秒突破！', '#ffe066', 28);
+      }
+    }
+    if (rushTimer > 0) {
+      rushTimer = Math.max(0, rushTimer - dt);
+      if (rushTimer === 0) {
+        ui.bottomStatus.textContent = `【${getModeCfg(lastRunRuleType).label}】縁起物をキャッチ！厄玉だけよけよう！`;
+      }
+    } else if (rushCount < (lastRunRuleType === 'survival' ? 3 : 1) && elapsed >= nextRushAt) {
+      rushTimer = 6.0;
+      rushCount++;
+      nextRushAt += 30;
+      sfx.powerup();
+      queueToast('🏮 金ダルマラッシュ！金ダルマ＆金袋が増量！');
+      addText(W / 2, H * 0.26, '金ダルマラッシュ！', '#ffe066', 25);
+      ui.bottomStatus.textContent = '🏮 金ダルマラッシュ開催中！フィーバー中は2.5倍！';
+    }
     if (feverTimer > 0) {
       feverTimer = Math.max(0, feverTimer - dt);
       if (feverTimer === 0) {
         sfx.feverEnd(); // #70 quiet descending tone
-        ui.bottomStatus.textContent = `【${getModeCfg(lastRunRuleType).label}】縁起物をキャッチ！厄玉だけよけよう！`;
+        ui.bottomStatus.textContent = rushTimer > 0
+          ? '🏮 金ダルマラッシュ開催中！'
+          : `【${getModeCfg(lastRunRuleType).label}】縁起物をキャッチ！厄玉だけよけよう！`;
       }
     }
 
@@ -5961,10 +6136,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const cfg = getModeCfg(lastRunRuleType);
       const progress = clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : cfg.duration), 0, 1);
       spawnItem();
-      if (feverTimer > 0 && !ultraLite && items.length < getMaxItems() && spawnRng() < 0.28) spawnItem();
+      if ((feverTimer > 0 || rushTimer > 0) && !ultraLite && items.length < getMaxItems() && spawnRng() < 0.28) spawnItem();
       spawnTimer = feverTimer > 0
         ? (ultraLite ? 0.36 : 0.29) + spawnRng() * 0.18
-        : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + spawnRng() * 0.16;
+        : rushTimer > 0
+          ? (ultraLite ? 0.38 : 0.31) + spawnRng() * 0.16
+          : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + spawnRng() * 0.16;
     }
 
     // Tray catch zone (generous & forgiving so everyone has fun)
@@ -5975,7 +6152,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
     for (let i = items.length - 1; i >= 0; i--) {
       const it = items[i];
-      const slowFactor = slowTimer > 0 ? (it.type === 'yaku' ? 0.48 : 0.56) : 1;
+      const isBadOrb = it.type === 'yaku' || it.type === 'ooyaku';
+      const slowFactor = slowTimer > 0 ? (isBadOrb ? 0.48 : 0.56) : 1;
       it.y += it.vy * slowFactor * dt;
       it.x += Math.sin(bgClock * 2.6 + it.swayPhase) * it.swayAmp * dt + it.vx * dt * 0.2;
       it.x = clamp(it.x, 22, W - 22);
@@ -5995,8 +6173,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
       const dx = Math.abs(it.x - trayX);
       const dy = Math.abs(it.y - trayY);
-      const hitGood = it.type !== 'yaku' && dx < catchHalfW + it.r * 0.45 && dy < catchHalfH + it.r * 0.45;
-      const hitBad = it.type === 'yaku' && dx < catchHalfW * 0.66 + it.r * 0.32 && dy < catchHalfH * 0.68 + it.r * 0.32;
+      const hitGood = !isBadOrb && dx < catchHalfW + it.r * 0.45 && dy < catchHalfH + it.r * 0.45;
+      const hitBad = isBadOrb && dx < catchHalfW * 0.66 + it.r * 0.32 && dy < catchHalfH * 0.68 + it.r * 0.32;
 
       if (hitGood) {
         const cfg = getModeCfg();
@@ -6015,7 +6193,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         if (!runStats.setCompleted) {
           if (it.type === 'otoshidama') runStats.setOtoshidama = true;
           else if (it.type === 'kagami') runStats.setKagami = true;
-          else if (it.type === 'daruma') runStats.setDaruma = true;
+          else if (it.type === 'daruma' || it.type === 'goldDaruma') runStats.setDaruma = true;
           if (runStats.setOtoshidama && runStats.setKagami && runStats.setDaruma) {
             runStats.setCompleted = true;
             // R39: scale Sanganichi set bonus by scoreMul + R46: distinct wooden clapper SE
@@ -6028,7 +6206,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           }
         }
         const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
-        const feverMult = feverTimer > 0 ? 2 : 1;
+        const feverMult = feverTimer > 0 ? (rushTimer > 0 ? 2.5 : 2) : 1;
         const isDupShield = it.type === 'omamori' && shieldCount > 0;
         const ptsBase = it.pts + (isDupShield ? 200 : 0);
         const earned = Math.round((ptsBase * comboMult * feverMult * cfg.scoreMul) / 10) * 10;
@@ -6089,6 +6267,21 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           spawnBurst(it.x, it.y, '#ffe066', ultraLite ? 6 : liteMode ? 10 : 20, 195);
           addText(it.x, Math.max(H * 0.44, it.y - 18), `黄金未 +${earned}!`, '#fff3a1', 26);
           activateFever(0.24, true);
+        } else if (it.type === 'goldDaruma') {
+          runStats.goldDarumaCaught = (runStats.goldDarumaCaught || 0) + 1;
+          if (runStats.goldDarumaCaught >= 3) unlockAchievementLive('rush_hunter');
+          sfx.rare();
+          spawnBurst(it.x, it.y, '#ffd76b', ultraLite ? 6 : 18, 175);
+          if (feverTimer > 0) {
+            feverTimer = Math.min(FEVER_DURATION + 1.0, feverTimer + 0.8);
+            addText(it.x, it.y - 16, `金ダルマ延長! +${earned}`, '#fff3a1', 23);
+          } else {
+            addText(it.x, it.y - 14, `金ダルマ! +${earned}`, '#ffe066', 23);
+            addFeverCharge(it.fever * cfg.feverGainMul);
+          }
+          if (!ultraLite && feverTimer <= 0) {
+            launchFirework(it.x, Math.max(H * 0.2, it.y - 120), 0.85, true);
+          }
         } else {
           sfx.catch(combo - 1);
           const col = it.type === 'goldBag' ? '#ffd76b' : it.type === 'daruma' ? '#ff6b6b' : '#ffe6a3';
@@ -6123,7 +6316,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           player.hurtTimer = 0.7;
           sfx.hit();
           spawnBurst(it.x, it.y, '#ff5e78', 20, 175);
-          addText(it.x, it.y - 14, '厄！ -♥', '#ff8aa1', 24);
+          addText(it.x, it.y - 14, it.type === 'ooyaku' ? '大厄！ -♥' : '厄！ -♥', '#ff8aa1', 24);
           items.splice(i, 1);
           if (life <= 0) {
             updateHud();
@@ -6138,17 +6331,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         continue;
       }
 
-      if (it.type === 'yaku' && !it.nearMissed && it.y > trayY + catchHalfH * 0.6 &&
+      if (isBadOrb && !it.nearMissed && it.y > trayY + catchHalfH * 0.6 &&
           it.y < trayY + catchHalfH + it.r + 36 &&
           dx < catchHalfW + it.r + 22 && invulnTimer <= 0) {
         it.nearMissed = true;
+        const isBig = it.type === 'ooyaku';
         runStats.closeCalls++;
-        score += 50;
+        if (isBig) {
+          runStats.ooyakuDodged = (runStats.ooyakuDodged || 0) + 1;
+          unlockAchievementLive('ooyaku_dodger');
+        }
+        const nmPts = isBig ? 150 : 50;
+        score += nmPts;
         if (activeGoalTarget > 0 && score >= activeGoalTarget) unlockAchievementLive('goal_clear');
         if (runStats.closeCalls >= 3) unlockAchievementLive('close_call');
-        if (!liteMode) zoomPunch = Math.max(zoomPunch, 0.5);
+        if (!liteMode) zoomPunch = Math.max(zoomPunch, isBig ? 0.8 : 0.5);
         sfx.nearMiss();
-        addText(it.x, trayY - 26, 'ギリ回避! +50', '#b8f2ff', 17);
+        addText(it.x, trayY - 26, isBig ? '大厄ギリ回避! +150' : 'ギリ回避! +50', isBig ? '#ffe066' : '#b8f2ff', isBig ? 18 : 17);
       }
 
       if (it.y > H + 46) {
@@ -6646,6 +6845,36 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.beginPath(); ctx.ellipse(0, -14, 7.5, 6, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#38a169';
       ctx.beginPath(); ctx.ellipse(4, -20, 4.5, 2.3, -0.45, 0, Math.PI * 2); ctx.fill();
+    } else if (it.type === 'goldDaruma') {
+      if (!liteMode) {
+        const gl = getGlowSprite('gdaruma', 32, [
+          [5, 0, 'rgba(255,230,90,0.7)'],
+          [0, 1, 'rgba(255,180,20,0)'],
+        ]);
+        if (gl) ctx.drawImage(gl, -32, -32, 64, 64);
+      }
+      ctx.fillStyle = '#f5b700';
+      ctx.strokeStyle = '#fff5b8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 19, 21, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#fff6dc';
+      ctx.beginPath();
+      ctx.ellipse(0, -5, 12.5, 8.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7c1a1a';
+      ctx.fillRect(-9, -11, 6, 2);
+      ctx.fillRect(3, -11, 6, 2);
+      ctx.beginPath(); ctx.arc(-5.5, -5.5, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(5.5, -5.5, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#991b1b';
+      ctx.font = '900 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('福', 0, 11);
+      ctx.textBaseline = 'alphabetic';
     } else if (it.type === 'daruma') {
       ctx.fillStyle = '#d62839';
       ctx.strokeStyle = '#ffd76b';
@@ -6771,6 +7000,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.beginPath(); ctx.arc(-5, -1, 1.8, 0, Math.PI * 2); ctx.arc(5, -1, 1.8, 0, Math.PI * 2); ctx.fill();
       ctx.font = '900 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#b91c34';
       ctx.fillText('遅', 0, 7);
+    } else if (it.type === 'ooyaku') {
+      if (!ultraLite) {
+        ctx.strokeStyle = 'rgba(255,80,120,0.45)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#1d0924';
+      ctx.strokeStyle = '#ff3b6b';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffd6e0';
+      ctx.font = '900 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('大厄', 0, 1);
+      ctx.textBaseline = 'alphabetic';
     } else if (it.type === 'yaku') {
       // Dark spiky misfortune orb
       const gl = getGlowSprite('yaku', 29, [
@@ -7000,15 +7245,21 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       else slowFrameStreak = Math.max(0, slowFrameStreak - 1);
       if (slowFrameStreak >= 8 || slowFrameAvgMs > 62) {
         autoDegraded = true;
+        autoDegradePending = true;
+        if (!rulesData.autoDegradedOnce) {
+          rulesData.autoDegradedOnce = true;
+          saveRulesData();
+        }
         syncLiteBtn();
         trimPools();
         clearGlowSprites();
         queueToast('🛡 安定動作のため超軽量モードへ切替');
-        // R77: defer pool/canvas resize work to next tick to avoid a double stall
+        // R77/R80: defer pool/canvas resize work; retry once on resume if cleared while hidden
         clearTimeout(autoDegradeTimer);
         autoDegradeTimer = setTimeout(() => {
           autoDegradeTimer = 0;
           if (document.hidden || ctxLost) return;
+          autoDegradePending = false;
           initPetals();
           initStars();
           resize(true);
@@ -7048,6 +7299,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       reapVoices(true);
       if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
     } else {
+      lastResumeAttempt = 0; // R81: match pageshow audio resume reset
+      if (autoDegradePending && !ctxLost) {
+        autoDegradePending = false;
+        initPetals();
+        initStars();
+        resize(true);
+      }
       if (mode === 'title') syncRuleUI();
       else if (mode === 'result') syncRedrawBtnState();
       if (paused) render();
@@ -7077,7 +7335,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   window.addEventListener('pageshow', () => {
     lastResumeAttempt = 0; // R76: allow immediate audio resume after bfcache restore
     if (!document.hidden) {
-      resize();
+      if (autoDegradePending && !ctxLost) {
+        autoDegradePending = false;
+        initPetals();
+        initStars();
+        resize(true);
+      } else {
+        resize();
+      }
       if (mode === 'title') syncRuleUI();
       else if (mode === 'result') syncRedrawBtnState();
       if (paused) render();
@@ -7099,6 +7364,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   updateHud();
   launchFirework(W * 0.28, H * 0.26, 1.05, true);
   launchFirework(W * 0.72, H * 0.24, 1.0, true);
+  if (startedFromAutoDegradeMem) {
+    queueToast('前回重かったため超軽量で開始（軽ボタンで戻せます）');
+  }
   startLoop();
 })();
 </script>
