@@ -1635,6 +1635,94 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   .reward-open-btn{min-height:36px;font-size:10px}
   .mission-pill{font-size:9.2px;padding:2px 4px}
 }
+
+.finale-open-btn{
+  width:100%;margin-top:6px;min-height:38px;padding:8px 12px;border-radius:12px;
+  border:1px solid rgba(255,215,107,.55);
+  background:linear-gradient(135deg,rgba(255,215,107,.22),rgba(230,57,70,.24));
+  color:#fff2c6;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.finale-open-btn:active{transform:scale(.98)}
+.finale-pct-box{
+  background:rgba(255,215,107,.09);border:1px solid rgba(255,215,107,.34);
+  border-radius:12px;padding:10px 12px;margin:8px 0;text-align:center;
+}
+.finale-pct-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:800;color:#ffe6a3;margin-bottom:6px}
+.finale-pct-num{font-size:20px;font-weight:900;color:#ffd76b}
+.finale-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.finale-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff6b6b,#ffd76b,#fff1a8);transition:width .35s ease}
+.finale-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.finale-chip{
+  background:rgba(15,10,36,.65);border:1px solid rgba(255,255,255,.14);border-radius:9px;
+  padding:5px 2px;font-size:9.8px;color:#eadcf8;font-weight:700;line-height:1.25;
+}
+.finale-chip strong{display:block;font-size:12px;color:#ffe08a;margin-top:1px}
+.finale-section-title{font-size:10.5px;font-weight:900;color:#ffd76b;letter-spacing:.04em;margin:10px 0 4px;text-align:left}
+.finale-bests{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:10px;
+}
+.finale-best-cell{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;
+  padding:5px 4px;text-align:center;color:#e5d8f4;
+}
+.finale-best-cell b{display:block;font-size:11px;color:#fff6d6;margin-top:1px}
+.stb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 2px}
+.stb-stamp{
+  border-radius:10px;padding:6px 4px;text-align:center;font-size:10px;font-weight:800;
+  border:1px dashed rgba(255,255,255,.22);color:#9f92b4;background:rgba(255,255,255,.04);
+}
+.stb-stamp.lit{
+  border-style:solid;border-color:rgba(255,215,107,.75);
+  color:#fff3c4;background:rgba(230,57,70,.24);
+}
+.stb-stamp span{display:block;font-size:16px;font-weight:900;margin-bottom:1px}
+.receipt-box{
+  margin-top:8px;background:#fffaf0;color:#2b2118;border-radius:8px;
+  padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10px;line-height:1.45;text-align:left;border:1px dashed #c7b28e;
+}
+.receipt-head{text-align:center;font-weight:900;border-bottom:1px dashed #b9a27c;padding-bottom:3px;margin-bottom:4px;font-size:10.5px}
+.receipt-row{display:flex;justify-content:space-between;gap:8px}
+.receipt-total{display:flex;justify-content:space-between;border-top:1px dashed #b9a27c;margin-top:4px;padding-top:3px;font-weight:900;font-size:11px;color:#b91c1c}
+.finale-backup{
+  margin-top:8px;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  padding:6px 8px;background:rgba(12,8,30,.52);text-align:left;
+}
+.finale-backup summary{cursor:pointer;font-size:10.5px;font-weight:800;color:#e5d8f4;list-style:none;padding:2px 0}
+.finale-backup summary::-webkit-details-marker{display:none}
+.finale-backup-textarea{
+  width:100%;height:56px;margin:6px 0 4px;padding:6px;border-radius:8px;resize:none;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);color:#fff6d6;font-size:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.finale-backup-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:4px}
+.finale-mini-btn{
+  min-height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#f7eeff;font-size:10.5px;font-weight:800;cursor:pointer;padding:4px 6px;
+}
+.finale-mini-btn.danger{border-color:rgba(255,94,120,.55);color:#ffd1db;background:rgba(230,57,70,.18)}
+.finale-mini-btn.danger.armed{background:linear-gradient(135deg,#e63946,#f97316);color:#fff;border-color:#ffd76b}
+.finale-backup-msg{font-size:10px;color:#ffd76b;min-height:14px;margin:2px 0 4px;word-break:break-word}
+.rank-preview-line{
+  font-size:10px;font-weight:700;color:#fde68a;background:rgba(255,215,107,.1);
+  border:1px solid rgba(255,215,107,.28);border-radius:8px;padding:4px 8px;margin:4px 0 6px;
+  text-align:left;word-break:break-word;
+}
+.rank-preview-line.is-err{color:#fecdd3;border-color:rgba(255,94,120,.45);background:rgba(230,57,70,.16)}
+.undo-reset-bar{
+  position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  z-index:95;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;
+  background:#1c1238;border:1px solid rgba(255,215,107,.75);color:#fff5d6;
+  font-size:11.5px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 24px);
+}
+.undo-reset-bar button{
+  min-height:36px;padding:4px 12px;border-radius:8px;border:none;
+  background:linear-gradient(135deg,#ffd76b,#ff9f1c);color:#2b1507;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;
+}
+@media(max-height:480px) and (orientation:landscape){
+  .finale-open-btn{min-height:36px;margin-top:4px;font-size:11px;padding:5px 10px}
+}
 </style>
 </head>
 <body>
@@ -1648,7 +1736,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.11.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.12</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1691,7 +1779,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.11.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.12</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1782,6 +1870,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
           <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 装い</button>
           <button type="button" class="btn-secondary" id="openRankBtn">🏅 順位</button>
         </div>
+        <button type="button" class="finale-open-btn" id="openFinaleBtn">🎊 元日コンプリート総まとめカード</button>
         <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー</p>
         <p class="event-mini-note" id="eventCountdownNote"></p>
         <p class="date-warn-note" id="dateWarnNote" hidden></p>
@@ -1875,7 +1964,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.11.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.12</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1923,6 +2012,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
             <input id="rankImportInput" class="rank-import-input" type="text" maxlength="220" placeholder="友達の順位コード or 挑戦状URLを貼付" autocomplete="off">
             <button type="button" class="btn-secondary" id="rankImportBtn" style="padding:6px 10px;font-size:11px;flex:0 0 auto">取込</button>
           </div>
+          <div class="rank-preview-line" id="rankPreviewLine" hidden></div>
           <div class="rank-msg" id="rankMsg" aria-live="polite"></div>
           <div class="rank-filter-row" role="group" aria-label="順位モード絞込">
             <button type="button" class="rank-filter-chip active" data-rmode="all">すべて</button>
@@ -1959,9 +2049,13 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.11.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.12</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.12（第12弾・元日フィナーレ総まとめカード＆松竹梅スタンプ＋引き継ぎ/リセット）</strong>
+            2027年元日の集大成として「元日コンプリート総まとめカード（#finaleOverlay）」を追加！実績・おみくじ・装い・ごほうび全46項目の総合達成率、全モードベスト一覧、「松・竹・梅」3日プレイスタンプ（#101、3日達成で福コイン+30枚）、「お年玉レシート（請求0円）」（#93）、テーマ＆福満ハンコ連動の記念PNG保存（WebView安全プレビュー対応）を搭載。さらにクラス順位表のコード貼付1行プレビュー（#94）、全14キー対応チェックサム付き引き継ぎコード（#79）、2段階確認＆1回Undo付き全記録リセット（#87/#98）を追加し、更新履歴下部の実績表記（0/23）も修正。全既存機能・保存データ14キー完全互換。
+          </li>
           <li class="log-item">
             <strong>v1.11.1（通帳DOMキャッシュ・試し再生共通化＆WebView安定化パッチ）</strong>
             ごほうび交換所のミニ通帳（#rewardLogList）に変化検知キャッシュを追加し、絞り込みタブ切替や確認タイムアウト時の不要なDOM再構築をゼロ化。試し再生の紙吹雪処理を共通ヘルパーへ統合してultraLite時の既存花火保護（虹いろ柳の空き枠判定含む）を徹底し、トーストの重複連打抑止・落下黄金羊の配列定数化（毎フレームGC削減）・マグネット破線のsetLineDash互換ガードを適用。既存全機能・保存データ14キー完全互換。
@@ -2059,7 +2153,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
             2027年（令和9年・丁未）の初日の出＆富士山・花火演出、もこもこ羊プレイヤー、開運フィーバー、新春おみくじ、Web Audio和風効果音を搭載。
           </li>
         </ul>
-        <p class="title-dex" id="logTitleDex">獲得済み実績：0 / 21</p>
+        <p class="title-dex" id="logTitleDex">獲得済み実績：0 / 23</p>
         <div class="share-toast" id="diagToast" aria-live="polite" style="min-height:14px;margin-bottom:4px"></div>
         <div class="btn-row-3">
           <button type="button" class="btn-secondary" id="diagCopyBtn">🩺 診断コピー</button>
@@ -2072,7 +2166,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     <!-- Free In-Game Coin Reward Overlay (No billing / No ads) -->
     <div class="overlay" id="rewardOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">REWARD SHOP • v1.11.1</div>
+        <div class="card-kicker">REWARD SHOP • v1.12</div>
         <h1>福コインごほうび交換</h1>
         <p class="lead" id="rewardCoinHeader">🪙 所持福コイン：0枚（課金なし・遊ぶだけで貯まる！）</p>
         <div class="reward-filter-row" id="rewardFilterRow" role="tablist" aria-label="ごほうび絞り込み">
@@ -2087,6 +2181,56 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         </div>
         <p class="tiny-hint">※ すべてゲーム内プレイ報酬のみで解放・外部送信や課金はありません</p>
         <button type="button" class="btn-primary" id="closeRewardBtn">閉じる</button>
+      </div>
+    </div>
+    <!-- v1.12 New Year Finale Summary Card Overlay (100% local, zero tracking) -->
+    <div class="overlay" id="finaleOverlay" hidden>
+      <div class="card">
+        <div class="card-kicker">GRAND FINALE • v1.12</div>
+        <h1 style="font-size:clamp(16px,4.5vw,21px);white-space:nowrap;letter-spacing:.01em">2027 元日コンプリート総まとめ</h1>
+        <div class="finale-pct-box">
+          <div class="finale-pct-head"><span>総合達成率（全46項目）</span><span class="finale-pct-num" id="finaleTotalPct">0%</span></div>
+          <div class="finale-bar"><div class="finale-bar-fill" id="finaleBarFill"></div></div>
+          <div class="finale-chips">
+            <div class="finale-chip">実績<strong id="finaleCntTrophy">0/23</strong></div>
+            <div class="finale-chip">おみくじ<strong id="finaleCntOmikuji">0/7</strong></div>
+            <div class="finale-chip">装い<strong id="finaleCntWardrobe">0/13</strong></div>
+            <div class="finale-chip">ごほうび<strong id="finaleCntReward">0/3</strong></div>
+          </div>
+        </div>
+
+        <div class="finale-section-title">🏅 全モードベスト記録</div>
+        <div class="finale-bests" id="finaleBestsGrid"></div>
+
+        <div class="finale-section-title">🎍 松・竹・梅 3日プレイスタンプ（3日で福コイン+30）</div>
+        <div class="stb-row" id="finaleStbRow">
+          <div class="stb-stamp" id="stbPine"><span>松</span>1日目</div>
+          <div class="stb-stamp" id="stbBamboo"><span>竹</span>2日目</div>
+          <div class="stb-stamp" id="stbPlum"><span>梅</span>3日目</div>
+        </div>
+
+        <div class="receipt-box" id="finaleReceiptBox" aria-label="お年玉レシート（完全無料）">
+          <div class="receipt-head">🧾 あけおめ2027 お年玉レシート</div>
+          <div id="finaleReceiptRows"></div>
+          <div class="receipt-total"><span>ご請求合計（課金なし）</span><span>¥0</span></div>
+        </div>
+
+        <div class="share-toast" id="finaleToast" aria-live="polite" style="min-height:14px;margin:6px 0 4px"></div>
+        <div class="btn-row-2" style="align-items:stretch">
+          <button type="button" class="btn-primary" id="finaleSavePngBtn" style="white-space:nowrap;font-size:13.5px;padding:11px 10px">🖼 記念PNG保存</button>
+          <button type="button" class="btn-secondary" id="closeFinaleBtn" style="white-space:nowrap;font-size:13.5px;padding:11px 10px">閉じる</button>
+        </div>
+
+        <details class="finale-backup" id="finaleBackupDetails">
+          <summary>🔐 引き継ぎコード／記録リセット（端末内完結） ▾</summary>
+          <textarea id="backupCodeInput" class="finale-backup-textarea" maxlength="16384" placeholder="ここに引き継ぎコード（AKEOME27B....）を出力・貼付" spellcheck="false"></textarea>
+          <div class="finale-backup-btns">
+            <button type="button" class="finale-mini-btn" id="backupExportBtn">📤 コード出力＆コピー</button>
+            <button type="button" class="finale-mini-btn" id="backupImportBtn">📥 コードから復元</button>
+          </div>
+          <div class="finale-backup-msg" id="backupMsg" aria-live="polite"></div>
+          <button type="button" class="finale-mini-btn danger" id="resetAllDataBtn" style="width:100%">🗑 全記録をリセット（1回戻す可）</button>
+        </details>
       </div>
     </div>
     <!-- Result Image Preview Overlay (LINE WebView safe long-press save) -->
@@ -2107,6 +2251,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   </footer>
 </div>
 
+<div class="undo-reset-bar" id="undoResetBar" hidden><span>全記録を消去しました</span><button type="button" id="undoResetBtn">戻す</button></div>
 <script>
 (() => {
   'use strict';
@@ -2132,7 +2277,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.11.1';
+  const GAME_VERSION = 'v1.12';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -2396,6 +2541,31 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     closeRewardBtn: $('closeRewardBtn'),
     shotModeBtn: $('shotModeBtn'),
     shotRestoreHint: $('shotRestoreHint'),
+    openFinaleBtn: $('openFinaleBtn'),
+    finaleOverlay: $('finaleOverlay'),
+    finaleTotalPct: $('finaleTotalPct'),
+    finaleBarFill: $('finaleBarFill'),
+    finaleCntTrophy: $('finaleCntTrophy'),
+    finaleCntOmikuji: $('finaleCntOmikuji'),
+    finaleCntWardrobe: $('finaleCntWardrobe'),
+    finaleCntReward: $('finaleCntReward'),
+    finaleBestsGrid: $('finaleBestsGrid'),
+    stbPine: $('stbPine'),
+    stbBamboo: $('stbBamboo'),
+    stbPlum: $('stbPlum'),
+    finaleReceiptRows: $('finaleReceiptRows'),
+    finaleToast: $('finaleToast'),
+    finaleSavePngBtn: $('finaleSavePngBtn'),
+    closeFinaleBtn: $('closeFinaleBtn'),
+    finaleBackupDetails: $('finaleBackupDetails'),
+    backupCodeInput: $('backupCodeInput'),
+    backupExportBtn: $('backupExportBtn'),
+    backupImportBtn: $('backupImportBtn'),
+    backupMsg: $('backupMsg'),
+    resetAllDataBtn: $('resetAllDataBtn'),
+    rankPreviewLine: $('rankPreviewLine'),
+    undoResetBar: $('undoResetBar'),
+    undoResetBtn: $('undoResetBtn'),
     dateWarnNote: $('dateWarnNote'),
     pngFmtBtn: $('pngFmtBtn'),
     pngThemeBtn: $('pngThemeBtn'),
@@ -2436,6 +2606,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     totalCaught: 0,
     modesPlayed: [],
     stamps: [],
+    playDays: [],
+    stampBonusClaimed: false,
     streakDays: 0,
     lastPlayDate: '',
   };
@@ -2945,6 +3117,12 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       if (typeof rawStats.lastPlayDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawStats.lastPlayDate)) {
         playerStats.lastPlayDate = rawStats.lastPlayDate;
       }
+      if (Array.isArray(rawStats.playDays)) {
+        playerStats.playDays = Array.from(new Set(rawStats.playDays.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))).slice(-10);
+      } else if (playerStats.lastPlayDate) {
+        playerStats.playDays = [playerStats.lastPlayDate];
+      }
+      if (rawStats.stampBonusClaimed === true) playerStats.stampBonusClaimed = true;
     }
     const rawOm = safeReadJson(OMIKUJI_KEY, {});
     if (rawOm && typeof rawOm === 'object') {
@@ -3048,6 +3226,19 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         playerStats.streakDays = 1;
       }
       playerStats.lastPlayDate = key;
+    }
+    if (!Array.isArray(playerStats.playDays)) playerStats.playDays = [];
+    if (!playerStats.playDays.includes(key)) {
+      playerStats.playDays.push(key);
+      if (playerStats.playDays.length > 10) playerStats.playDays = playerStats.playDays.slice(-10);
+    }
+    if (playerStats.playDays.length >= 3 && !playerStats.stampBonusClaimed) {
+      playerStats.stampBonusClaimed = true;
+      rulesData.coins = Math.max(0, (Number(rulesData.coins) || 0) + 30);
+      if (typeof pushCoinLog === 'function') pushCoinLog(30, '松竹梅3日達成');
+      saveRulesData();
+      queueToast('🎍 松・竹・梅コンプリート！福コイン +30枚');
+      if (typeof syncMissionUI === 'function') syncMissionUI();
     }
   }
   ui.nickInput.value = savedNick;
@@ -3900,6 +4091,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     activeDexTab = tab === 'omikuji' || tab === 'wardrobe' || tab === 'rank' ? tab : 'trophy';
     closeChangelog();
     closeRewardShop();
+    closeFinaleModal();
     renderTrophyDex();
     ui.trophyOverlay.hidden = false;
   }
@@ -3976,6 +4168,30 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       renderTrophyDex();
     });
   }
+  if (ui.rankImportInput && ui.rankPreviewLine) {
+    ui.rankImportInput.addEventListener('input', () => {
+      const raw = ui.rankImportInput.value.trim();
+      if (!raw) {
+        ui.rankPreviewLine.hidden = true;
+        ui.rankPreviewLine.textContent = '';
+        ui.rankPreviewLine.classList.remove('is-err');
+        return;
+      }
+      const parsed = parseRankOrChallengeImport(raw);
+      ui.rankPreviewLine.hidden = false;
+      if (!parsed) {
+        ui.rankPreviewLine.classList.add('is-err');
+        ui.rankPreviewLine.textContent = '⚠ 形式未認識：AKE1... または ?seed=...&cs=... を貼付してね';
+      } else if (parsed.error) {
+        ui.rankPreviewLine.classList.add('is-err');
+        ui.rankPreviewLine.textContent = `⚠ ${parsed.error}`;
+      } else {
+        ui.rankPreviewLine.classList.remove('is-err');
+        const mLbl = MODES[parsed.modeId] ? MODES[parsed.modeId].label : parsed.modeId;
+        ui.rankPreviewLine.textContent = `取り込み予定：${parsed.name} ／ ${mLbl} ／ ${parsed.score.toLocaleString()}点（${parsed.source === 'url' ? '挑戦状URL' : '順位コード'}）`;
+      }
+    });
+  }
   if (ui.rankImportBtn && ui.rankImportInput) {
     ui.rankImportBtn.addEventListener('click', () => {
       const parsed = parseRankOrChallengeImport(ui.rankImportInput.value);
@@ -4007,6 +4223,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       if (rankEntries.length > MAX_RANK_ENTRIES) rankEntries = rankEntries.slice(0, MAX_RANK_ENTRIES);
       saveRankEntries();
       ui.rankImportInput.value = '';
+      if (ui.rankPreviewLine) { ui.rankPreviewLine.hidden = true; ui.rankPreviewLine.textContent = ''; ui.rankPreviewLine.classList.remove('is-err'); }
       setRankMsg(`追加しました！ ${entry.name}（${entry.score.toLocaleString()}点）`);
       playSfxAfterResume(() => sfx.catch(4));
       renderTrophyDex();
@@ -4107,6 +4324,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
   function openChangelog() {
     closeTrophyDex();
     closeRewardShop();
+    closeFinaleModal();
     syncModeButtons();
     ui.changelogOverlay.hidden = false;
   }
@@ -4900,6 +5118,10 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       closeRewardShop();
       return;
     }
+    if (e.key === 'Escape' && ui.finaleOverlay && !ui.finaleOverlay.hidden) {
+      closeFinaleModal();
+      return;
+    }
     if (e.key === 'Escape' && document.body.classList.contains('shot-mode')) {
       setShotMode(false);
       return;
@@ -4916,6 +5138,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       (ui.imgOverlay && !ui.imgOverlay.hidden) ||
       (ui.trophyOverlay && !ui.trophyOverlay.hidden) ||
       (ui.rewardOverlay && !ui.rewardOverlay.hidden) ||
+      (ui.finaleOverlay && !ui.finaleOverlay.hidden) ||
       (ui.pauseOverlay && !ui.pauseOverlay.hidden);
     if (anyModalOpen) {
       // R106: prevent held direction key from nudging player immediately after closing a modal
@@ -5602,6 +5825,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     if (!ui.rewardOverlay) return;
     closeChangelog();
     closeTrophyDex();
+    closeFinaleModal();
     clearRewardConfirm();
     renderRewardShop();
     ui.rewardOverlay.hidden = false;
@@ -8289,6 +8513,428 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
     }
   }
 
+
+  // === v1.12 Grand Finale Summary Card, ShoChikuBai Stamps (#101), Receipt (#93), Backup (#79), Reset+Undo (#87/#98) ===
+  const ALL_STORAGE_KEYS = [
+    BEST_KEY, BEST_MODES_KEY, LAST_MODE_KEY, NICK_KEY, TITLES_KEY, SOUND_KEY, LITE_KEY,
+    STATS_KEY, GOAL_KEY, OMIKUJI_KEY, WARDROBE_KEY, DAILY_KEY, RANK_KEY, RULES_KEY,
+  ];
+  const ALLOWED_BACKUP_KEYS = new Set(ALL_STORAGE_KEYS);
+  let resetConfirmArmed = false;
+  let resetConfirmTimer = 0;
+  let undoResetSnapshot = null;
+  let undoResetTimer = 0;
+  let savingFinalePng = false;
+  let activeFinalePreviewUrl = '';
+
+  function clearResetConfirm() {
+    if (resetConfirmTimer) { clearTimeout(resetConfirmTimer); resetConfirmTimer = 0; }
+    resetConfirmArmed = false;
+    if (ui.resetAllDataBtn) {
+      ui.resetAllDataBtn.textContent = '🗑 全記録をリセット（1回戻す可）';
+      ui.resetAllDataBtn.classList.remove('armed');
+    }
+  }
+  function hideUndoResetBar(dropSnapshot = true) {
+    if (undoResetTimer) { clearTimeout(undoResetTimer); undoResetTimer = 0; }
+    if (dropSnapshot) undoResetSnapshot = null;
+    if (ui.undoResetBar) ui.undoResetBar.hidden = true;
+  }
+  function getShoChikuBaiCount() {
+    const arr = Array.isArray(playerStats.playDays) ? playerStats.playDays : [];
+    return Math.min(3, Math.max(arr.length, playerStats.lastPlayDate ? 1 : 0));
+  }
+  function getFinaleStats() {
+    const tGot = unlockedTitles.length;
+    const tAll = TITLE_DEFS.length;
+    const oGot = foundOmikujiCountCache;
+    const oAll = OMIKUJI_TABLE.length;
+    const wGot = SKIN_DEFS.filter(x => x.unlocked()).length + HAT_DEFS.filter(x => x.unlocked()).length;
+    const wAll = SKIN_DEFS.length + HAT_DEFS.length;
+    const rGot = Array.isArray(rulesData.rewardsUnlocked) ? REWARD_DEFS.filter(r => rulesData.rewardsUnlocked.includes(r.id)).length : 0;
+    const rAll = REWARD_DEFS.length;
+    const got = tGot + oGot + wGot + rGot;
+    const total = tAll + oAll + wAll + rAll;
+    const pct = total > 0 ? Math.round((got / total) * 100) : 0;
+    return { tGot, tAll, oGot, oAll, wGot, wAll, rGot, rAll, got, total, pct };
+  }
+  function renderFinaleModal() {
+    const st = getFinaleStats();
+    if (ui.finaleTotalPct) ui.finaleTotalPct.textContent = `${st.pct}%（${st.got}/${st.total}）`;
+    if (ui.finaleBarFill) ui.finaleBarFill.style.width = `${st.pct}%`;
+    if (ui.finaleCntTrophy) ui.finaleCntTrophy.textContent = `${st.tGot}/${st.tAll}`;
+    if (ui.finaleCntOmikuji) ui.finaleCntOmikuji.textContent = `${st.oGot}/${st.oAll}`;
+    if (ui.finaleCntWardrobe) ui.finaleCntWardrobe.textContent = `${st.wGot}/${st.wAll}`;
+    if (ui.finaleCntReward) ui.finaleCntReward.textContent = `${st.rGot}/${st.rAll}`;
+    if (ui.finaleBestsGrid) {
+      ui.finaleBestsGrid.textContent = '';
+      const cells = [
+        ['通常・のんびり', `${(bestByMode.relaxed || 0).toLocaleString()}`],
+        ['通常・ふつう', `${(bestByMode.normal || 0).toLocaleString()}`],
+        ['通常・激アツ', `${(bestByMode.hot || 0).toLocaleString()}`],
+        ['30秒・のんびり', `${(rulesData.sprintBest.relaxed || 0).toLocaleString()}`],
+        ['30秒・ふつう', `${(rulesData.sprintBest.normal || 0).toLocaleString()}`],
+        ['30秒・激アツ', `${(rulesData.sprintBest.hot || 0).toLocaleString()}`],
+        ['耐久・のんびり', `${rulesData.survivalSec.relaxed || 0}秒/${(rulesData.survivalBest.relaxed || 0).toLocaleString()}`],
+        ['耐久・ふつう', `${rulesData.survivalSec.normal || 0}秒/${(rulesData.survivalBest.normal || 0).toLocaleString()}`],
+        ['耐久・激アツ', `${rulesData.survivalSec.hot || 0}秒/${(rulesData.survivalBest.hot || 0).toLocaleString()}`],
+      ];
+      for (const [label, val] of cells) {
+        const div = document.createElement('div');
+        div.className = 'finale-best-cell';
+        div.textContent = label;
+        const b = document.createElement('b');
+        b.textContent = val;
+        div.appendChild(b);
+        ui.finaleBestsGrid.appendChild(div);
+      }
+    }
+    const stbCnt = getShoChikuBaiCount();
+    if (ui.stbPine) ui.stbPine.classList.toggle('lit', stbCnt >= 1);
+    if (ui.stbBamboo) ui.stbBamboo.classList.toggle('lit', stbCnt >= 2);
+    if (ui.stbPlum) ui.stbPlum.classList.toggle('lit', stbCnt >= 3);
+    if (ui.finaleReceiptRows) {
+      ui.finaleReceiptRows.textContent = '';
+      const rows = [
+        [`実績バッジ (${st.tGot}個)`, '¥0'],
+        [`おみくじ図鑑 (${st.oGot}/${st.oAll})`, '¥0'],
+        [`羊のきせかえ (${st.wGot}/${st.wAll})`, '¥0'],
+        [`ごほうび交換 (${st.rGot}/${st.rAll})`, '¥0'],
+        [`累計プレイ (${playerStats.plays || 0}回 / 捕獲${playerStats.totalCaught || 0})`, '¥0'],
+        [`手持福コイン (${Number(rulesData.coins) || 0}枚)`, '非課金'],
+      ];
+      for (const [k, v] of rows) {
+        const r = document.createElement('div');
+        r.className = 'receipt-row';
+        const s1 = document.createElement('span'); s1.textContent = k;
+        const s2 = document.createElement('span'); s2.textContent = v;
+        r.appendChild(s1); r.appendChild(s2);
+        ui.finaleReceiptRows.appendChild(r);
+      }
+    }
+    if (ui.finaleToast) ui.finaleToast.textContent = '';
+    if (ui.backupMsg) ui.backupMsg.textContent = '';
+  }
+  function openFinaleModal() {
+    if (!ui.finaleOverlay) return;
+    closeChangelog();
+    closeTrophyDex();
+    closeRewardShop();
+    clearResetConfirm();
+    renderFinaleModal();
+    ui.finaleOverlay.hidden = false;
+  }
+  function closeFinaleModal() {
+    clearResetConfirm();
+    if (ui.finaleOverlay) ui.finaleOverlay.hidden = true;
+  }
+  function buildBackupCode() {
+    const dump = {};
+    for (const k of ALL_STORAGE_KEYS) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v !== null) dump[k] = v;
+      } catch (_) {}
+    }
+    const json = JSON.stringify(dump);
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return `AKEOME27B.${b64}.${fnv1aHex4(b64)}`;
+  }
+  function restoreFromBackupCode(raw) {
+    const txt = String(raw || '').trim();
+    if (!txt) return { ok: false, msg: '引き継ぎコードを入力してください' };
+    if (txt.length > 16384) return { ok: false, msg: 'コードが長すぎます（破損の可能性）' };
+    const m = txt.match(/^AKEOME27B\.([A-Za-z0-9_-]{2,16300})\.([0-9A-Fa-f]{4})$/);
+    if (!m) return { ok: false, msg: '形式が一致しません（AKEOME27B....）' };
+    const [, b64, chk] = m;
+    if (fnv1aHex4(b64) !== chk.toUpperCase()) return { ok: false, msg: 'チェックサム不一致（破損／改ざんを検出）' };
+    let parsed = null;
+    try {
+      const norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      parsed = JSON.parse(new TextDecoder().decode(bytes));
+    } catch (_) {
+      return { ok: false, msg: 'コードのデコードに失敗しました' };
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { ok: false, msg: 'データ形式が不正です' };
+    }
+    let applied = 0;
+    for (const [k, v] of Object.entries(parsed)) {
+      if (!ALLOWED_BACKUP_KEYS.has(k) || typeof v !== 'string') continue;
+      if (v.length > 8192) continue;
+      try { localStorage.setItem(k, v); applied++; } catch (_) {}
+    }
+    if (applied === 0) return { ok: false, msg: '復元対象のキーが見つかりませんでした' };
+    return { ok: true, applied };
+  }
+  function saveFinalePng() {
+    if (savingFinalePng || savingImage) return;
+    savingFinalePng = true;
+    if (ui.finaleSavePngBtn) ui.finaleSavePngBtn.disabled = true;
+    if (ui.finaleToast) ui.finaleToast.textContent = '記念PNGを生成中…';
+    let c = null;
+    try {
+      const st = getFinaleStats();
+      const cw = 720, ch = 960;
+      const scale = ultraLite ? 0.75 : liteMode ? 0.85 : 1;
+      c = document.createElement('canvas');
+      c.width = Math.round(cw * scale);
+      c.height = Math.round(ch * scale);
+      const g = c.getContext('2d');
+      if (!g) throw new Error('no-2d-ctx');
+      if (scale !== 1) g.scale(scale, scale);
+      const bg = g.createLinearGradient(0, 0, 0, ch);
+      if (bgTheme === 'night') {
+        bg.addColorStop(0, '#070b24'); bg.addColorStop(0.5, '#1b265b'); bg.addColorStop(1, '#090a1f');
+      } else if (bgTheme === 'snow') {
+        bg.addColorStop(0, '#1e3a5f'); bg.addColorStop(0.55, '#4b7eb0'); bg.addColorStop(1, '#16273d');
+      } else if (bgTheme === 'shrine') {
+        bg.addColorStop(0, '#2a0e10'); bg.addColorStop(0.5, '#7a2b14'); bg.addColorStop(1, '#1c0b09');
+      } else {
+        bg.addColorStop(0, '#181038'); bg.addColorStop(0.45, '#5a1e52'); bg.addColorStop(0.75, '#b84b44'); bg.addColorStop(1, '#1b0f2c');
+      }
+      g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
+      // Double gold certificate frame
+      g.strokeStyle = '#ffd76b'; g.lineWidth = 6; g.strokeRect(20, 20, cw - 40, ch - 40);
+      g.strokeStyle = 'rgba(255,215,107,0.55)'; g.lineWidth = 2; g.strokeRect(32, 32, cw - 64, ch - 64);
+      // #106 Corner sparkle dots when fukuman_seal is equipped
+      if (hasRewardActive('fukuman_seal')) {
+        g.fillStyle = '#fff5b8';
+        for (const [sx, sy] of [[42, 42], [cw - 42, 42], [42, ch - 42], [cw - 42, ch - 42]]) {
+          g.beginPath();
+          g.moveTo(sx, sy - 7); g.lineTo(sx + 2, sy - 2); g.lineTo(sx + 7, sy);
+          g.lineTo(sx + 2, sy + 2); g.lineTo(sx, sy + 7); g.lineTo(sx - 2, sy + 2);
+          g.lineTo(sx - 7, sy); g.lineTo(sx - 2, sy - 2); g.closePath(); g.fill();
+        }
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#ffe59c'; g.font = '800 20px sans-serif';
+      g.fillText('2027 • 令和9年 • 丁未 • v1.12 記念証明書', cw / 2, 78);
+      g.fillStyle = '#fffaf0'; g.font = '900 40px sans-serif';
+      g.fillText('元日コンプリート総まとめ', cw / 2, 134);
+      const nick = sanitizeNick(ui.nickInput ? ui.nickInput.value : savedNick) || 'プレイヤー';
+      g.fillStyle = '#ffd76b'; g.font = '800 24px sans-serif';
+      g.fillText(`${nick} さんの記録`, cw / 2, 186, 600);
+      // Big completion ring box
+      g.fillStyle = 'rgba(15,10,36,0.68)';
+      g.strokeStyle = 'rgba(255,215,107,0.5)'; g.lineWidth = 2;
+      g.beginPath(); g.roundRect(70, 224, cw - 140, 180, 22); g.fill(); g.stroke();
+      g.fillStyle = '#ffe6a3'; g.font = '800 22px sans-serif';
+      g.fillText(`総合達成率（${st.got}/${st.total} 項目）`, cw / 2, 266);
+      g.fillStyle = '#ffd76b'; g.font = '900 68px sans-serif';
+      g.fillText(`${st.pct}%`, cw / 2, 336);
+      g.fillStyle = '#f3e8ff'; g.font = '700 18px sans-serif';
+      g.fillText(`実績 ${st.tGot}/${st.tAll} ｜ おみくじ ${st.oGot}/${st.oAll} ｜ 装い ${st.wGot}/${st.wAll} ｜ ごほうび ${st.rGot}/${st.rAll}`, cw / 2, 382, 540);
+      // Best scores panel
+      g.fillStyle = 'rgba(15,10,36,0.65)';
+      g.beginPath(); g.roundRect(70, 428, cw - 140, 220, 20); g.fill(); g.stroke();
+      g.fillStyle = '#ffd76b'; g.font = '800 22px sans-serif';
+      g.fillText('全モードベスト記録', cw / 2, 464);
+      const bestLines = [
+        `通常：のんびり ${(bestByMode.relaxed || 0).toLocaleString()} ／ ふつう ${(bestByMode.normal || 0).toLocaleString()} ／ 激アツ ${(bestByMode.hot || 0).toLocaleString()}`,
+        `30秒：のんびり ${(rulesData.sprintBest.relaxed || 0).toLocaleString()} ／ ふつう ${(rulesData.sprintBest.normal || 0).toLocaleString()} ／ 激アツ ${(rulesData.sprintBest.hot || 0).toLocaleString()}`,
+        `耐久：のんびり ${rulesData.survivalSec.relaxed || 0}s ／ ふつう ${rulesData.survivalSec.normal || 0}s ／ 激アツ ${rulesData.survivalSec.hot || 0}s`,
+        `累計プレイ ${playerStats.plays || 0}回 ／ 累計キャッチ ${playerStats.totalCaught || 0}個 ／ 福コイン ${Number(rulesData.coins) || 0}枚`,
+      ];
+      g.fillStyle = '#fff6e0'; g.font = '700 18px sans-serif';
+      bestLines.forEach((ln, i) => g.fillText(ln, cw / 2, 510 + i * 34, 540));
+      // ShoChikuBai stamps (#101)
+      const stbCnt = getShoChikuBaiCount();
+      ['松', '竹', '梅'].forEach((chLbl, idx) => {
+        const sx = cw / 2 + (idx - 1) * 120;
+        const sy = 716;
+        const lit = stbCnt >= idx + 1;
+        g.fillStyle = lit ? 'rgba(230,57,70,0.85)' : 'rgba(255,255,255,0.1)';
+        g.strokeStyle = lit ? '#ffd76b' : 'rgba(255,255,255,0.35)';
+        g.lineWidth = lit ? 3.5 : 2;
+        g.beginPath(); g.arc(sx, sy, 38, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = lit ? '#fff5cc' : 'rgba(255,255,255,0.45)';
+        g.font = '900 28px sans-serif';
+        g.fillText(chLbl, sx, sy + 1);
+      });
+      // Receipt 0 yen banner
+      g.fillStyle = '#fffaf0';
+      g.beginPath(); g.roundRect(140, 782, cw - 280, 56, 12); g.fill();
+      g.fillStyle = '#b91c1c'; g.font = '900 20px sans-serif';
+      g.fillText('お年玉レシート請求合計：¥0（完全無料）', cw / 2, 811, 410);
+      // Footer & 福満 / 羊 seal
+      g.fillStyle = 'rgba(255,244,214,0.88)'; g.font = '700 17px sans-serif';
+      g.fillText('あけおめ！2027 初日の出キャッチャー（完全オフライン）', cw / 2, 892, 500);
+      const isFuku = hasRewardActive('fukuman_seal');
+      g.save();
+      g.translate(cw - 88, 892); g.rotate(-0.1);
+      g.fillStyle = isFuku ? '#2a1804' : 'rgba(185,28,28,0.85)';
+      g.strokeStyle = isFuku ? '#ffd76b' : '#ffe59c'; g.lineWidth = isFuku ? 3.5 : 2.5;
+      g.beginPath(); g.roundRect(-26, -26, 52, 52, 8); g.fill(); g.stroke();
+      g.fillStyle = isFuku ? '#ffd76b' : '#fff5e6';
+      g.font = isFuku ? '900 18px sans-serif' : '900 22px sans-serif';
+      g.fillText(isFuku ? '福満' : '未', 0, 1, 42);
+      g.restore();
+
+      const release = () => {
+        if (c) { c.width = 0; c.height = 0; c = null; }
+        savingFinalePng = false;
+        if (ui.finaleSavePngBtn) ui.finaleSavePngBtn.disabled = false;
+      };
+      const deliver = (url, isBlob) => {
+        if (IS_INAPP && ui.imgOverlay && ui.imgPreview) {
+          closeImgPreview();
+          if (isBlob) previewObjectUrl = url;
+          ui.imgPreview.src = url;
+          ui.imgOverlay.hidden = false;
+          if (ui.finaleToast) ui.finaleToast.textContent = '画像を長押しして保存してね♪';
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `akeome-2027-finale-${st.pct}pct.png`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        if (isBlob) {
+          flushPendingRevoke(true);
+          pendingRevokeUrl = url;
+          pendingRevokeStartedAt = Date.now();
+          pendingRevokeTimer = setTimeout(() => {
+            pendingRevokeTimer = 0;
+            if (pendingRevokeUrl) { try { URL.revokeObjectURL(pendingRevokeUrl); } catch (_) {} pendingRevokeUrl = ''; pendingRevokeStartedAt = 0; }
+          }, 10000);
+        }
+        if (ui.finaleToast) ui.finaleToast.textContent = '記念PNGを保存しました！';
+      };
+      if (c.toBlob) {
+        const ref = c;
+        let done = false;
+        const cancelFn = () => {
+          if (done) return; done = true; clearTimeout(tId); activePngCancel = null; release();
+        };
+        const tId = setTimeout(() => {
+          if (done) return; done = true; activePngCancel = null;
+          try { if (!document.hidden) deliver(ref.toDataURL('image/png'), false); }
+          catch (_) { if (ui.finaleToast) ui.finaleToast.textContent = 'PNG保存に失敗しました'; }
+          finally { release(); }
+        }, 6000);
+        activePngCancel = cancelFn;
+        ref.toBlob(blob => {
+          if (done) return; done = true; activePngCancel = null; clearTimeout(tId);
+          try {
+            if (document.hidden) return;
+            if (blob && blob.size > 0 && typeof URL !== 'undefined' && URL.createObjectURL) deliver(URL.createObjectURL(blob), true);
+            else deliver(ref.toDataURL('image/png'), false);
+          } catch (_) {
+            if (ui.finaleToast) ui.finaleToast.textContent = 'PNG保存に失敗しました';
+          } finally { release(); }
+        }, 'image/png');
+      } else {
+        deliver(c.toDataURL('image/png'), false);
+        release();
+      }
+    } catch (_) {
+      if (ui.finaleToast) ui.finaleToast.textContent = '記念PNGの生成に失敗しました';
+      if (c) { c.width = 0; c.height = 0; c = null; }
+      savingFinalePng = false;
+      if (ui.finaleSavePngBtn) ui.finaleSavePngBtn.disabled = false;
+    }
+  }
+  if (ui.openFinaleBtn) ui.openFinaleBtn.addEventListener('click', openFinaleModal);
+  if (ui.closeFinaleBtn) ui.closeFinaleBtn.addEventListener('click', closeFinaleModal);
+  if (ui.finaleOverlay) ui.finaleOverlay.addEventListener('click', e => {
+    if (e.target === ui.finaleOverlay) closeFinaleModal();
+  });
+  if (ui.finaleSavePngBtn) ui.finaleSavePngBtn.addEventListener('click', saveFinalePng);
+  if (ui.backupExportBtn && ui.backupCodeInput) {
+    ui.backupExportBtn.addEventListener('click', () => {
+      try {
+        const code = buildBackupCode();
+        ui.backupCodeInput.value = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code)
+            .then(() => { if (ui.backupMsg) ui.backupMsg.textContent = '引き継ぎコードを出力＆コピーしました！'; })
+            .catch(() => { if (ui.backupMsg) ui.backupMsg.textContent = 'コードを出力しました（枠内を長押しコピー）'; });
+        } else if (ui.backupMsg) {
+          ui.backupMsg.textContent = 'コードを出力しました（枠内を長押しコピー）';
+        }
+      } catch (_) {
+        if (ui.backupMsg) ui.backupMsg.textContent = 'コード出力に失敗しました';
+      }
+    });
+  }
+  if (ui.backupImportBtn && ui.backupCodeInput) {
+    ui.backupImportBtn.addEventListener('click', () => {
+      const res = restoreFromBackupCode(ui.backupCodeInput.value);
+      if (!res.ok) {
+        if (ui.backupMsg) ui.backupMsg.textContent = `⚠ ${res.msg}`;
+        return;
+      }
+      if (ui.backupMsg) ui.backupMsg.textContent = `✅ ${res.applied}件を復元しました！再読み込みします…`;
+      setTimeout(() => { try { location.reload(); } catch (_) {} }, 450);
+    });
+  }
+  if (ui.resetAllDataBtn) {
+    ui.resetAllDataBtn.addEventListener('click', () => {
+      if (!resetConfirmArmed) {
+        resetConfirmArmed = true;
+        ui.resetAllDataBtn.textContent = '⚠ 本当に全消去する？（もう1回タップ）';
+        ui.resetAllDataBtn.classList.add('armed');
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(clearResetConfirm, 3500);
+        return;
+      }
+      clearResetConfirm();
+      const snap = {};
+      for (const k of ALL_STORAGE_KEYS) {
+        try {
+          const v = localStorage.getItem(k);
+          if (v !== null) snap[k] = v;
+        } catch (_) {}
+      }
+      undoResetSnapshot = snap;
+      for (const k of ALL_STORAGE_KEYS) {
+        try { localStorage.removeItem(k); } catch (_) {}
+      }
+      // Reset in-memory state cleanly so UI updates immediately without crash
+      bestByMode = { relaxed: 0, normal: 0, hot: 0 };
+      unlockedTitles = [];
+      playerStats = { plays: 0, totalCaught: 0, modesPlayed: [], stamps: [], playDays: [], stampBonusClaimed: false, streakDays: 0, lastPlayDate: '' };
+      omikujiDex = { counts: {}, redrawDate: '' };
+      foundOmikujiCountCache = 0;
+      wardrobe = { skin: 'white', hat: 'none', motto: '' };
+      dailyData = { date: '', best: 0, bestByMode: { relaxed: 0, normal: 0, hot: 0 }, plays: 0 };
+      rankEntries = [];
+      rulesData.sprintBest = { relaxed: 0, normal: 0, hot: 0 };
+      rulesData.survivalBest = { relaxed: 0, normal: 0, hot: 0 };
+      rulesData.survivalSec = { relaxed: 0, normal: 0, hot: 0 };
+      rulesData.saisenDate = ''; rulesData.saisenMsg = '';
+      rulesData.coins = 0; rulesData.missionsDate = ''; rulesData.missionsCleared = []; rulesData.rewardsUnlocked = []; rulesData.rewardsActive = { confetti: true, rainbow_willow: true, fukuman_seal: true }; rulesData.coinLog = [];
+      lastMissionUiKey = ''; lastCoinLogKey = '';
+      syncWardrobeCache();
+      syncModeButtons();
+      syncMissionUI();
+      closeFinaleModal();
+      if (ui.undoResetBar) ui.undoResetBar.hidden = false;
+      clearTimeout(undoResetTimer);
+      undoResetTimer = setTimeout(() => hideUndoResetBar(true), 6000);
+    });
+  }
+  if (ui.undoResetBtn) {
+    ui.undoResetBtn.addEventListener('click', () => {
+      if (!undoResetSnapshot) { hideUndoResetBar(true); return; }
+      for (const [k, v] of Object.entries(undoResetSnapshot)) {
+        if (ALLOWED_BACKUP_KEYS.has(k)) {
+          try { localStorage.setItem(k, v); } catch (_) {}
+        }
+      }
+      hideUndoResetBar(true);
+      queueToast('記録を元に戻しました！');
+      setTimeout(() => { try { location.reload(); } catch (_) {} }, 350);
+    });
+  }
+
   function clearHeldInputs() {
     keys.left = false;
     keys.right = false;
@@ -8318,6 +8964,7 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
         if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
       }
       clearRewardConfirm();
+      clearResetConfirm();
       setShotMode(false);
       cancelPendingPngBlob();
       clearToast(false);
@@ -8360,6 +9007,8 @@ body:not(.shot-mode) .shot-restore-hint{display:none !important}
       if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
     }
     clearRewardConfirm();
+    clearResetConfirm();
+    hideUndoResetBar(true);
     setShotMode(false);
     cancelPendingPngBlob();
     flushPendingRevoke(false);
