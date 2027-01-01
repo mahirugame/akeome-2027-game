@@ -652,12 +652,18 @@ html.ultra-lite .fever-strip.active .fever-fill{background:#ffe066}
 }
 .achieve-toast.bottom-pos{
   top:auto;
-  bottom:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(14px);
 }
 .achieve-toast.bottom-pos.show{
   transform:translateX(-50%) translateY(0);
 }
+@keyframes feverPulseOnce{
+  0%{box-shadow:0 0 0 0 rgba(255,215,107,0.75)}
+  100%{box-shadow:0 0 0 12px rgba(255,215,107,0)}
+}
+.fever-strip.pulse-once{animation:feverPulseOnce 0.55s ease-out 1}
+html.lite-mode .fever-strip.pulse-once{animation:none}
 html.lite-mode .achieve-toast{box-shadow:none}
 .pause-fab{
   position:absolute;
@@ -1373,7 +1379,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   color:#fff6d6;font-size:12px;font-weight:800;cursor:pointer;
 }
 .challenge-copy-btn:active{transform:scale(.98)}
-.challenge-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.challenge-actions-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:5px}
 .challenge-actions-row .challenge-copy-btn{margin-top:0;font-size:11px;padding:7px 6px}
 .rank-code-btn{
   width:100%;padding:7px 6px;border-radius:11px;
@@ -1437,6 +1443,32 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 .rank-msg{min-height:14px;font-size:10px;color:#fde68a;margin:3px 0;text-align:center}
 .rank-empty{font-size:11px;color:#cbb8df;padding:14px 6px;text-align:center}
 .event-mini-note{margin:3px 0 0;font-size:10px;color:#f3dec0;opacity:.9}
+.mode-type-row{
+  display:flex;gap:5px;justify-content:center;margin:5px 0 2px;flex-wrap:wrap;
+}
+.mtype-chip{
+  border:1px solid rgba(255,215,107,.32);background:rgba(255,255,255,.06);
+  color:#f5e9ff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;
+}
+.mtype-chip.active{background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#fff3b0;color:#2a1204}
+.saisen-btn{
+  display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:1px 7px;border-radius:999px;
+  background:rgba(255,215,107,.16);border:1px solid rgba(255,215,107,.5);
+  color:#fff3c4;font-size:10px;font-weight:800;cursor:pointer;vertical-align:middle;
+}
+.saisen-btn.done{opacity:.65}
+.rank-gap-banner{
+  margin:4px 0 6px;padding:4px 8px;border-radius:9px;font-size:10.5px;font-weight:800;
+  background:rgba(255,215,107,.12);border:1px solid rgba(255,215,107,.35);color:#ffe9a3;text-align:center;
+}
+.karuta-line{
+  margin:5px 0 0;padding:4px 8px;border-radius:8px;font-size:10.5px;font-weight:700;
+  background:rgba(255,248,225,.08);border:1px solid rgba(255,215,107,.28);color:#ffefc2;
+}
+.png-fmt-btn{
+  border:1px solid rgba(255,215,107,.35);background:rgba(255,255,255,.07);
+  color:#ffe9a8;border-radius:9px;padding:5px 8px;font-size:10.5px;font-weight:800;cursor:pointer;flex:0 0 auto;
+}
 @media(max-width:420px){
   .rule-chip{font-size:10.5px;padding:4px 8px}
   .challenge-banner{font-size:10.5px;padding:4px 8px}
@@ -1458,7 +1490,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6.2</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.7</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1473,7 +1505,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   <section class="hud" aria-label="スコア情報">
     <div class="stat"><small>SCORE</small><b id="scoreVal">0</b></div>
-    <div class="stat"><small>TIME</small><b id="timeVal">45</b></div>
+    <div class="stat"><small id="timeLabel">TIME</small><b id="timeVal">45</b></div>
     <div class="stat"><small>COMBO</small><b id="comboVal">0</b></div>
     <div class="stat"><small>LIFE</small><b id="lifeVal">♥♥♥</b></div>
   </section>
@@ -1501,9 +1533,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6.2</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.7</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
+        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績21種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
 
         <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
           <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
@@ -1520,6 +1552,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           </button>
         </div>
 
+        <div class="mode-type-row" role="radiogroup" aria-label="ゲーム形式選択">
+          <button type="button" class="mtype-chip active" data-mtype="classic" role="radio" aria-checked="true">通常</button>
+          <button type="button" class="mtype-chip" data-mtype="sprint" role="radio" aria-checked="false">⚡ 30秒スプリント</button>
+          <button type="button" class="mtype-chip" data-mtype="survival" role="radio" aria-checked="false">🛡 サバイバル</button>
+        </div>
         <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
           <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
           <button type="button" class="rule-chip" id="ruleDailyBtn" data-rule="daily" role="radio" aria-checked="false">📅 きょうの挑戦</button>
@@ -1566,7 +1603,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
         <button type="button" class="btn-primary" id="startBtn">スタート！</button>
         <div class="title-actions-row">
-          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/18</button>
+          <button type="button" class="btn-secondary" id="openTrophyBtn">🏆 実績 0/21</button>
           <button type="button" class="btn-secondary" id="openOmikujiBtn">⛩ 図鑑 0/7</button>
           <button type="button" class="btn-secondary" id="openWardrobeBtn">🐑 装い</button>
           <button type="button" class="btn-secondary" id="openRankBtn">🏅 順位</button>
@@ -1615,6 +1652,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           </div>
         </div>
         <div class="hatsuyume-line" id="hatsuyumeLine" hidden></div>
+        <div class="karuta-line" id="karutaLine" hidden></div>
         <div class="break-memo" id="breakMemo" hidden></div>
 
         <div class="result-stats">
@@ -1641,8 +1679,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="btn-secondary" id="homeBtn">タイトルへ</button>
         </div>
         <div class="challenge-actions-row">
-          <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 挑戦状URLコピー</button>
-          <button type="button" class="rank-code-btn" id="rankCodeCopyBtn">🏅 順位コードコピー</button>
+          <button type="button" class="challenge-copy-btn" id="challengeCopyBtn">⚔ 挑戦状URL</button>
+          <button type="button" class="rank-code-btn" id="rankCodeCopyBtn">🏅 順位コード</button>
+          <button type="button" class="png-fmt-btn" id="pngFmtBtn" aria-label="保存画像の比率切替">縦長</button>
         </div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
         <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
@@ -1652,7 +1691,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.6.2</div>
+        <div class="card-kicker">COLLECTION DEX • v1.7</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1662,7 +1701,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         </div>
         <div class="trophy-summary">
           <div class="trophy-summary-row">
-            <span id="trophyProgressText">獲得 0 / 18</span>
+            <span id="trophyProgressText">獲得 0 / 21</span>
             <span id="trophyPctText">0%</span>
           </div>
           <div class="trophy-bar"><div class="trophy-bar-fill" id="trophyBarFill"></div></div>
@@ -1707,6 +1746,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
             <button type="button" class="rank-filter-chip" data-rmode="normal">ふつう</button>
             <button type="button" class="rank-filter-chip" data-rmode="hot">激アツ</button>
           </div>
+          <div class="rank-gap-banner" id="rankGapBanner" hidden></div>
           <div class="rank-list" id="rankList"></div>
           <div class="rank-foot-row">
             <button type="button" class="btn-secondary" id="rankCopyTopBtn">📋 順位表をコピー</button>
@@ -1735,9 +1775,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.6.2</div>
+        <div class="card-kicker">UPDATE LOG • v1.7</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.7（第7弾・新ルール「30秒スプリント＆サバイバル」＋レビュー全修正）</strong>
+            通常・⚡30秒スプリント・🛡サバイバル（ライフ3耐久・経過時間記録）の3形式を追加し、専用ベスト（<code>akeome2027_rules_v17</code>）と専用称号3種（全21種）を搭載！あわせて順位表の直上あと◯点表示（#67）、1日1回のお賽銭タントン（#68）、PNG正方形1080×1080切替（#69／超軽量時は720×720）、フィーバー終了音＆通常時ワンショット金枠パルス（#70）、動作診断1行コピー（#71）、残り10秒ベスト射程表示（#72）、新春かるた風1句（#73）、高空のときどき和凧（#74・超軽量OFF）を追加。さらにR70-R78（トーストsafe-area＆切替飛び防止、順位コード未入力案内、軽量浮動テキスト暗色1px影、超軽量雲重なり修正、20fps時dt整合、reapVoicesのosc.stop、pageshow復帰リセット、自動降格処理の次フレーム分散、非表示トースト残時間管理）を全件反映。
+          </li>
           <li class="log-item">
             <strong>v1.6.2（トースト配置改善＆描画/待機軽量化パッチ）</strong>
             リザルト画面上部の「2027 新春結果」ピルと実績解除トーストが重なる問題（R69）を下端表示切替で解消。あわせて超軽量モード時のタイトル・リザルト画面（オーバーレイ背面）を20fpsへ間引き発熱とVRAM消費を抑制し、浮動テキストの透明度キャッシュ・空ループガード・雲と提灯の軽量パス化・お盆ハイライトのfillRect化を実施。全既存機能・保存データ13キー互換維持。
@@ -1795,8 +1839,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
             2027年（令和9年・丁未）の初日の出＆富士山・花火演出、もこもこ羊プレイヤー、開運フィーバー、新春おみくじ、Web Audio和風効果音を搭載。
           </li>
         </ul>
-        <p class="title-dex" id="logTitleDex">獲得済み実績：0 / 18</p>
-        <div class="btn-row-2">
+        <p class="title-dex" id="logTitleDex">獲得済み実績：0 / 21</p>
+        <div class="share-toast" id="diagToast" aria-live="polite" style="min-height:14px;margin-bottom:4px"></div>
+        <div class="btn-row-3">
+          <button type="button" class="btn-secondary" id="diagCopyBtn">🩺 診断コピー</button>
           <button type="button" class="btn-secondary" id="logOpenTrophyBtn">図鑑を見る</button>
           <button type="button" class="btn-primary" id="closeLogBtn">閉じる</button>
         </div>
@@ -1838,6 +1884,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const WARDROBE_KEY = 'akeome2027_wardrobe_v14';
   const DAILY_KEY = 'akeome2027_daily_v15';
   const RANK_KEY = 'akeome2027_rank_v16';
+  const RULES_KEY = 'akeome2027_rules_v17';
   const MAX_RANK_ENTRIES = 30;
   const _UA = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
   const IS_LINE = /\bLine[\/\s]/i.test(_UA);
@@ -1845,7 +1892,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.6.2';
+  const GAME_VERSION = 'v1.7';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1899,6 +1946,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     },
   };
 
+  const RULE_TYPES = {
+    classic:  { id: 'classic',  label: '通常',           short: '通常' },
+    sprint:   { id: 'sprint',   label: '30秒スプリント', short: '30秒' },
+    survival: { id: 'survival', label: 'サバイバル',     short: '耐久' },
+  };
+  const KARUTA_POOL = [
+    { min: 0,    text: '「あせらずに ひとつずつ福 拾う春」' },
+    { min: 1500, text: '「初日の出 羊の鈴音 響く空」' },
+    { min: 3500, text: '「金袋 笑顔とコンボ 積み上げる」' },
+    { min: 5500, text: '「大吉の 光まといて 駆け抜ける」' },
+  ];
+  const SAISEN_LINES = [
+    'チャリン♪ きょうの福運 +100%（気分）',
+    'いい音！ 笑顔が集まる1日になりそう',
+    '願いごと届くかも！ のびのび遊ぼう',
+    'お賽銭タントン！ 黄金羊に出会える予感',
+  ];
   const TITLE_DEFS = [
     { id: 'hatsuhinode_master', icon: '🌅', name: '初日の出マスター', desc: '換算7,500点以上を達成', test: s => (s.score / (s.scoreMul || 1)) >= 7500 },
     { id: 'hot_champion',       icon: '🔥', name: '激アツの覇者',     desc: '激アツで換算6,500点以上', test: s => s.modeId === 'hot' && (s.score / (s.scoreMul || 1)) >= 6500 },
@@ -1917,6 +1981,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     { id: 'streak_3',           icon: '🎍', name: '三が日ランナー',   desc: '累計3回プレイ', test: s => s.totalPlays >= 3 },
     { id: 'play_10',            icon: '🏅', name: 'お正月常連さん',   desc: '累計10回プレイ', test: s => s.totalPlays >= 10 },
     { id: 'total_100',          icon: '🧺', name: '縁起物コレクター', desc: '累計100個キャッチ', test: s => s.totalCaught >= 100 },
+    { id: 'sprint_runner',      icon: '🏃', name: 'スプリント完走',     desc: '30秒スプリントを完走', test: s => s.ruleType === 'sprint' && s.reason === 'time' },
+    { id: 'sprint_star',        icon: '⚡', name: '電光スプリンター',   desc: '30秒スプリントで2,500点以上', test: s => s.ruleType === 'sprint' && s.score >= 2500 },
+    { id: 'survival_60',        icon: '🛡', name: '耐久の守り神',       desc: 'サバイバルで60秒以上生存', test: s => s.ruleType === 'survival' && (s.elapsedSec || 0) >= 60 },
     { id: 'first_step',         icon: '🎊', name: '2027チャレンジャー', desc: 'まずは1回プレイしよう', test: s => s.finished === true },
   ];
 
@@ -1942,6 +2009,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const $ = id => document.getElementById(id);
   const ui = {
     score: $('scoreVal'),
+    timeLabel: $('timeLabel'),
     time: $('timeVal'),
     combo: $('comboVal'),
     life: $('lifeVal'),
@@ -1980,7 +2048,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     openRankBtn: $('openRankBtn'),
     titleKicker: $('titleKicker'),
     streakPill: $('streakPill'),
+    saisenBtn: $('saisenBtn'),
     eventCountdownNote: $('eventCountdownNote'),
+    diagCopyBtn: $('diagCopyBtn'),
+    diagToast: $('diagToast'),
     logOpenTrophyBtn: $('logOpenTrophyBtn'),
     trophyOverlay: $('trophyOverlay'),
     dexHeading: $('dexHeading'),
@@ -1995,6 +2066,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     rankImportInput: $('rankImportInput'),
     rankImportBtn: $('rankImportBtn'),
     rankMsg: $('rankMsg'),
+    rankGapBanner: $('rankGapBanner'),
     rankList: $('rankList'),
     rankCopyTopBtn: $('rankCopyTopBtn'),
     rankClearBtn: $('rankClearBtn'),
@@ -2058,6 +2130,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     titleChallengeText: $('titleChallengeText'),
     clearChallengeBtn: $('clearChallengeBtn'),
     resChallengeBanner: $('resChallengeBanner'),
+    karutaLine: $('karutaLine'),
+    pngFmtBtn: $('pngFmtBtn'),
     resVersusBox: $('resVersusBox'),
     versusMeName: $('versusMeName'),
     versusMeFill: $('versusMeFill'),
@@ -2110,10 +2184,44 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let rankClearArmed = false;
   let rankClearTimer = 0;
   let playRule = 'free'; // 'free' | 'daily' | 'challenge'
+  let ruleType = 'classic'; // 'classic' | 'sprint' | 'survival'
+  let lastRunRuleType = 'classic';
+  let lastRunElapsed = 0;
+  let pngSquare = false;
   let activeChallenge = null; // { seed, targetScore, challengerName, modeId }
   let lastRunSeed = '';
   let lastRunDate = '';
   let lastRunRule = 'free';
+  let rulesData = {
+    sprintBest: { relaxed: 0, normal: 0, hot: 0 },
+    survivalBest: { relaxed: 0, normal: 0, hot: 0 },
+    survivalSec: { relaxed: 0, normal: 0, hot: 0 },
+    saisenDate: '',
+    lastRuleType: 'classic',
+  };
+  let saisenMsgToday = '';
+  let kiteState = { active: false, x: -80, y: 80, vx: 30, cd: 8 };
+  try {
+    const rawR = JSON.parse(localStorage.getItem(RULES_KEY) || 'null');
+    if (rawR && typeof rawR === 'object') {
+      for (const m of ['relaxed', 'normal', 'hot']) {
+        const sb = Number(rawR.sprintBest && rawR.sprintBest[m]);
+        if (Number.isFinite(sb) && sb > 0) rulesData.sprintBest[m] = Math.floor(sb);
+        const ub = Number(rawR.survivalBest && rawR.survivalBest[m]);
+        if (Number.isFinite(ub) && ub > 0) rulesData.survivalBest[m] = Math.floor(ub);
+        const us = Number(rawR.survivalSec && rawR.survivalSec[m]);
+        if (Number.isFinite(us) && us > 0) rulesData.survivalSec[m] = Math.floor(us);
+      }
+      if (typeof rawR.saisenDate === 'string') rulesData.saisenDate = rawR.saisenDate.slice(0, 12);
+      if (rawR.lastRuleType === 'classic' || rawR.lastRuleType === 'sprint' || rawR.lastRuleType === 'survival') {
+        rulesData.lastRuleType = rawR.lastRuleType;
+        ruleType = rawR.lastRuleType;
+      }
+    }
+  } catch (_) {}
+  function saveRulesData() {
+    try { localStorage.setItem(RULES_KEY, JSON.stringify(rulesData)); } catch (_) {}
+  }
   let lastChallengeBeaten = false;
   let selectedMood = '';
   let spawnRng = Math.random;
@@ -2550,6 +2658,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   activeChallenge = parseChallengeParams();
   if (activeChallenge) {
     playRule = 'challenge';
+    ruleType = 'classic';
     if (activeChallenge.modeId && MODES[activeChallenge.modeId]) currentModeId = activeChallenge.modeId;
   }
   syncWardrobeCache();
@@ -2620,8 +2729,77 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.mottoInput.addEventListener('change', () => persistMotto(false));
     ui.mottoInput.addEventListener('blur', () => persistMotto(false));
   }
-  const getModeCfg = () => MODES[currentModeId] || MODES.normal;
-  const getBestScore = () => bestByMode[currentModeId] || 0;
+  const getEffectiveRuleType = (rt = ruleType) => RULE_TYPES[rt] ? rt : 'classic';
+  const getModeCfg = (rt = ruleType) => {
+    const base = MODES[currentModeId] || MODES.normal;
+    if (rt === 'sprint') {
+      return { ...base, duration: 30, speedMul: base.speedMul * 1.22, feverGainMul: base.feverGainMul * 1.25, ruleType: 'sprint' };
+    }
+    if (rt === 'survival') {
+      return { ...base, duration: 99999, maxLife: 3, ruleType: 'survival' };
+    }
+    return { ...base, ruleType: 'classic' };
+  };
+  const getBestScore = (rt = ruleType) => {
+    if (rt === 'sprint') return rulesData.sprintBest[currentModeId] || 0;
+    if (rt === 'survival') return rulesData.survivalBest[currentModeId] || 0;
+    return bestByMode[currentModeId] || 0;
+  };
+  const getActiveBestSec = () => rulesData.survivalSec[currentModeId] || 0;
+  const mtypeChips = Array.from(document.querySelectorAll('.mtype-chip'));
+  function syncRuleTypeUI() {
+    const isClassic = ruleType === 'classic';
+    for (const mc of mtypeChips) {
+      const act = mc.dataset.mtype === ruleType;
+      if (mc.classList.contains('active') !== act) mc.classList.toggle('active', act);
+      const val = String(act);
+      if (mc.getAttribute('aria-checked') !== val) mc.setAttribute('aria-checked', val);
+    }
+    if (ui.ruleDailyBtn) ui.ruleDailyBtn.disabled = !isClassic;
+    if (ui.ruleChallBtn && !isClassic && playRule === 'challenge') playRule = 'free';
+    if (!isClassic && playRule === 'daily') playRule = 'free';
+    if (ui.saisenBtn) {
+      const done = rulesData.saisenDate === getTodayStampKey();
+      ui.saisenBtn.classList.toggle('done', done);
+      ui.saisenBtn.textContent = done ? '🪙 参拝済' : '🪙 お賽銭';
+    }
+  }
+  for (const mc of mtypeChips) {
+    mc.addEventListener('click', () => {
+      const rt = mc.dataset.mtype;
+      if (!RULE_TYPES[rt]) return;
+      ruleType = rt;
+      rulesData.lastRuleType = rt;
+      saveRulesData();
+      if (rt !== 'classic') playRule = 'free';
+      syncRuleTypeUI();
+      syncRuleUI();
+      syncModeButtons();
+      if (mode === 'title') {
+        const c = getModeCfg();
+        timeLeft = rt === 'survival' ? 0 : c.duration;
+        life = c.maxLife;
+      }
+      updateHud();
+    });
+  }
+  if (ui.saisenBtn) {
+    ui.saisenBtn.addEventListener('click', () => {
+      const today = getTodayStampKey();
+      if (rulesData.saisenDate === today) {
+        saisenMsgToday = saisenMsgToday || '今日はもうお賽銭済み！いいことありますように';
+        queueToast(`🪙 ${saisenMsgToday}`);
+        return;
+      }
+      rulesData.saisenDate = today;
+      saveRulesData();
+      saisenMsgToday = SAISEN_LINES[Math.floor(Math.random() * SAISEN_LINES.length)];
+      playSfxAfterResume(() => sfx.rare());
+      queueToast(`🪙 ${saisenMsgToday}`);
+      syncRuleTypeUI();
+      syncRuleUI();
+    });
+  }
   function syncGoalChips() {
     for (const chip of goalChips) {
       const active = chip.dataset.goal === selectedGoal;
@@ -2665,9 +2843,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
     }
     if (ui.eventCountdownNote) {
-      const evTxt = `${getGreetingWord()}！ ${getEventCountdownText()}`.trim();
+      const baseEv = `${getGreetingWord()}！ ${getEventCountdownText()}`.trim();
+      const evTxt = saisenMsgToday ? `${saisenMsgToday} ｜ ${baseEv}` : baseEv;
       if (ui.eventCountdownNote.textContent !== evTxt) ui.eventCountdownNote.textContent = evTxt;
     }
+    syncRuleTypeUI();
     if (ui.titleChallengeBanner && ui.titleChallengeText) {
       if (playRule === 'challenge' && activeChallenge) {
         const mLabel = activeChallenge.modeId && MODES[activeChallenge.modeId] ? `${MODES[activeChallenge.modeId].label}・` : '';
@@ -2693,8 +2873,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const r = chip.dataset.rule;
       if (r === 'challenge' && !activeChallenge) return;
       if (r !== 'free' && r !== 'daily' && r !== 'challenge') return;
+      if (r !== 'free' && ruleType !== 'classic') {
+        ruleType = 'classic';
+        rulesData.lastRuleType = 'classic';
+        saveRulesData();
+      }
       playRule = r;
       syncRuleUI();
+      syncModeButtons();
       updateHud();
     });
   }
@@ -2744,9 +2930,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       btn.setAttribute('aria-checked', String(active));
     }
     const setTxt = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
-    setTxt(ui.bestRelaxed, `BEST ${bestByMode.relaxed.toLocaleString()}`);
-    setTxt(ui.bestNormal, `BEST ${bestByMode.normal.toLocaleString()}`);
-    setTxt(ui.bestHot, `BEST ${bestByMode.hot.toLocaleString()}`);
+    if (ruleType === 'sprint') {
+      setTxt(ui.bestRelaxed, `30秒 ${rulesData.sprintBest.relaxed.toLocaleString()}`);
+      setTxt(ui.bestNormal, `30秒 ${rulesData.sprintBest.normal.toLocaleString()}`);
+      setTxt(ui.bestHot, `30秒 ${rulesData.sprintBest.hot.toLocaleString()}`);
+    } else if (ruleType === 'survival') {
+      setTxt(ui.bestRelaxed, `${rulesData.survivalSec.relaxed}s/${rulesData.survivalBest.relaxed.toLocaleString()}`);
+      setTxt(ui.bestNormal, `${rulesData.survivalSec.normal}s/${rulesData.survivalBest.normal.toLocaleString()}`);
+      setTxt(ui.bestHot, `${rulesData.survivalSec.hot}s/${rulesData.survivalBest.hot.toLocaleString()}`);
+    } else {
+      setTxt(ui.bestRelaxed, `BEST ${bestByMode.relaxed.toLocaleString()}`);
+      setTxt(ui.bestNormal, `BEST ${bestByMode.normal.toLocaleString()}`);
+      setTxt(ui.bestHot, `BEST ${bestByMode.hot.toLocaleString()}`);
+    }
     const dexText = `${unlockedTitles.length}/${TITLE_DEFS.length}`;
     const omText = `${foundOmikujiCountCache}/${OMIKUJI_TABLE.length}`;
     setTxt(ui.openTrophyBtn, `🏆 ${dexText}`);
@@ -2767,14 +2963,30 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let toastQueue = [];
   let toastTimer = 0;
   let activeToastMsg = '';
+  let toastStartedAt = 0;
+  let toastDurationMs = 2200;
   function syncToastPos() {
-    if (ui.achieveToast) ui.achieveToast.classList.toggle('bottom-pos', mode === 'result');
+    if (!ui.achieveToast) return;
+    const wantBottom = mode === 'result';
+    const wasBottom = ui.achieveToast.classList.contains('bottom-pos');
+    if (wantBottom !== wasBottom) {
+      // R70: hide briefly during top/bottom switch to avoid visible jump
+      ui.achieveToast.classList.remove('show');
+      ui.achieveToast.classList.toggle('bottom-pos', wantBottom);
+      if (activeToastMsg) {
+        ui.achieveToast.classList.add('show');
+      }
+    }
   }
   function showNextToast() {
     if (!ui.achieveToast || toastTimer || toastQueue.length === 0) return;
     syncToastPos();
-    const msg = toastQueue.shift();
+    const item = toastQueue.shift();
+    const msg = typeof item === 'string' ? item : item.msg;
+    const dur = typeof item === 'string' ? 2200 : Math.max(450, item.remMs || 2200);
     activeToastMsg = msg;
+    toastDurationMs = dur;
+    toastStartedAt = performance.now();
     ui.achieveToast.textContent = msg;
     ui.achieveToast.classList.add('show');
     toastTimer = setTimeout(() => {
@@ -2784,7 +2996,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         toastTimer = 0;
         showNextToast();
       }, 220);
-    }, 2200);
+    }, dur);
   }
   function queueToast(msg) {
     if (toastQueue.length >= 4) return;
@@ -2799,8 +3011,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       activeToastMsg = '';
       toastQueue = [];
     } else if (activeToastMsg) {
-      // R26: preserve currently displayed toast across visibility pauses
-      toastQueue.unshift(activeToastMsg);
+      // R26 + R78: preserve remaining display time (skip if nearly finished)
+      const remMs = toastDurationMs - (performance.now() - toastStartedAt);
+      if (remMs > 450) toastQueue.unshift({ msg: activeToastMsg, remMs });
       activeToastMsg = '';
     }
   }
@@ -2994,6 +3207,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       for (const fc of rankFilterChips) {
         fc.classList.toggle('active', fc.dataset.rmode === rankFilterMode);
       }
+      if (ui.rankGapBanner) {
+        const myIdx = merged.findIndex(r => r.isMe);
+        if (myIdx === 0 && merged.length > 1) {
+          ui.rankGapBanner.hidden = false;
+          ui.rankGapBanner.textContent = `👑 現在トップ！（2位と +${(merged[0].score - merged[1].score).toLocaleString()}点差）`;
+        } else if (myIdx > 0) {
+          const above = merged[myIdx - 1];
+          const gap = Math.max(0, above.score - merged[myIdx].score);
+          ui.rankGapBanner.hidden = false;
+          ui.rankGapBanner.textContent = gap === 0
+            ? `⚡ ${above.name}さんと同点！あと1点差で抜ける！`
+            : `🔥 あと ${gap.toLocaleString()}点で ${above.name}さん超え！`;
+        } else {
+          ui.rankGapBanner.hidden = true;
+        }
+      }
       if (ui.rankList) {
         ui.rankList.textContent = '';
         if (merged.length === 0) {
@@ -3037,6 +3266,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
                 activeChallenge = { seed: row.seed, targetScore: row.score, challengerName: row.name, modeId: row.modeId };
                 if (MODES[row.modeId]) currentModeId = row.modeId;
                 playRule = 'challenge';
+                ruleType = 'classic';
                 syncRuleUI();
                 syncModeButtons();
                 closeTrophyDex();
@@ -3441,8 +3671,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       try { localStorage.setItem(LAST_MODE_KEY, id); } catch (_) {}
       syncModeButtons();
       if (mode === 'title') {
-        timeLeft = getModeCfg().duration;
-        life = getModeCfg().maxLife;
+        const mc = getModeCfg(ruleType);
+        timeLeft = ruleType === 'survival' ? 0 : mc.duration;
+        life = mc.maxLife;
       }
       updateHud();
     });
@@ -3486,6 +3717,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   ui.changelogOverlay.addEventListener('click', e => {
     if (e.target === ui.changelogOverlay) closeChangelog();
   });
+  if (ui.diagCopyBtn) {
+    ui.diagCopyBtn.addEventListener('click', () => {
+      const dprNow = Math.min(window.devicePixelRatio || 1, 3).toFixed(2);
+      const acState = audioCtx ? audioCtx.state : (audioDisabled ? 'disabled' : 'none');
+      const line = `akeome2027 ${GAME_VERSION} | tier=${getEffectiveTier()}(auto=${autoDegraded ? 1 : 0}) | dpr=${dprNow} | avgMs=${slowFrameAvgMs.toFixed(1)} | ac=${acState} | line=${IS_LINE ? 1 : 0} wv=${IS_ANDROID_WV ? 1 : 0}`;
+      const ok = () => { if (ui.diagToast) ui.diagToast.textContent = '診断1行をコピーしました'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(line).then(ok).catch(() => { if (ui.diagToast) ui.diagToast.textContent = line; });
+      } else if (ui.diagToast) {
+        ui.diagToast.textContent = line;
+      }
+    });
+  }
 
   // Sound engine (procedural Web Audio, zero external files, hardened for Android WebView)
   const PENTATONIC = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
@@ -3518,7 +3762,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const v = activeVoiceList[i];
       if (forceAll || nowMs >= v.expireMs) {
         activeVoiceList.splice(i, 1);
-        v.release();
+        v.release(forceAll);
       }
     }
   }
@@ -3576,8 +3820,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     let osc = null;
     let g = null;
     let released = false;
+    let forceStopOsc = false;
     const entry = { expireMs: 0, release: null };
-    const release = () => {
+    const release = (stopNow = false) => {
+      if (stopNow) forceStopOsc = true;
       if (released) return;
       released = true;
       activeVoices = Math.max(0, activeVoices - 1);
@@ -3585,6 +3831,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (idx >= 0) activeVoiceList.splice(idx, 1);
       if (osc) {
         try { osc.onended = null; } catch (_) {}
+        if (forceStopOsc) { try { osc.stop(); } catch (_) {} }
         try { osc.disconnect(); } catch (_) {}
         osc = null;
       }
@@ -3647,6 +3894,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       playTone(110, 0.26, 'sine', 0.15, 62, 0, true);
       const notes = ultraLite ? [880, 1567.98] : liteMode ? [587.33, 1174.66, 1567.98] : [587.33, 880, 1174.66, 1567.98];
       notes.forEach((f, i) => playTone(f, 0.34, 'triangle', 0.065, null, 0.14 + i * 0.055));
+    },
+    feverEnd() {
+      playTone(587.33, 0.24, 'triangle', 0.055, 293.66, 0, false);
     },
     hit() {
       playTone(195, 0.2, 'triangle', 0.1, 72, 0, true);
@@ -4250,18 +4500,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       hudCache.score = scoreTxt;
       ui.score.textContent = scoreTxt;
     }
-    const t = Math.max(0, Math.ceil(timeLeft));
-    const timeTxt = String(t);
+    const isSurv = (mode === 'playing' ? lastRunRuleType : ruleType) === 'survival';
+    if (ui.timeLabel) {
+      const lbl = isSurv ? '生存' : 'TIME';
+      if (ui.timeLabel.textContent !== lbl) ui.timeLabel.textContent = lbl;
+    }
+    const t = isSurv ? Math.floor(elapsed) : Math.max(0, Math.ceil(timeLeft));
+    const timeTxt = isSurv ? `${t}s` : String(t);
     if (hudCache.time !== timeTxt) {
       hudCache.time = timeTxt;
       ui.time.textContent = timeTxt;
-      if (mode === 'playing' && t >= 1 && t <= 3 && !ultraLite) {
+      if (!isSurv && mode === 'playing' && t >= 1 && t <= 3 && !ultraLite) {
         hudCache.popFlip = !hudCache.popFlip;
         ui.time.classList.remove('urgent-pop-a', 'urgent-pop-b');
         ui.time.classList.add(hudCache.popFlip ? 'urgent-pop-a' : 'urgent-pop-b');
       }
     }
-    const urgent = mode === 'playing' && t <= 10;
+    const urgent = !isSurv && mode === 'playing' && t <= 10;
     if (hudCache.urgent !== urgent) {
       hudCache.urgent = urgent;
       ui.time.classList.toggle('urgent', urgent);
@@ -4278,8 +4533,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
     const isChall = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0;
     const isDaily = playRule === 'daily';
-    const targetBest = isChall ? activeChallenge.targetScore : isDaily ? getActiveDailyBest() : getBestScore();
-    const bestKey = `${mode}:${playRule}:${currentModeId}:${targetBest}:${isDaily && mode === 'playing' ? score : 0}`;
+    const activeRT = mode === 'playing' ? lastRunRuleType : ruleType;
+    const nearBest = !isChall && !isDaily && activeRT !== 'survival' && mode === 'playing' && t <= 10;
+    const targetBest = isChall ? activeChallenge.targetScore : isDaily ? getActiveDailyBest() : getBestScore(activeRT);
+    const bestKey = `${mode}:${playRule}:${activeRT}:${currentModeId}:${targetBest}:${(isDaily || nearBest) && mode === 'playing' ? score : 0}:${nearBest ? 1 : 0}`;
     if (hudCache.bestKey !== bestKey) {
       hudCache.bestKey = bestKey;
       hudCache.bestNow = targetBest;
@@ -4293,8 +4550,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         } else {
           bestTxt = `日替 ${targetBest.toLocaleString()}`;
         }
+      } else if (nearBest && targetBest > score && (targetBest - score) <= 800) {
+        bestTxt = `あと ${(targetBest - score).toLocaleString()}点`;
       } else {
-        bestTxt = `${cfg.label} ${targetBest.toLocaleString()}`;
+        const prefix = activeRT === 'sprint' ? '30秒' : activeRT === 'survival' ? '耐久' : cfg.label;
+        bestTxt = `${prefix} ${targetBest.toLocaleString()}`;
       }
       if (hudCache.best !== bestTxt) {
         hudCache.best = bestTxt;
@@ -4552,8 +4812,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   // Item spawning
   function spawnItem() {
     if (items.length >= getMaxItems()) return;
-    const cfg = getModeCfg();
-    const progress = clamp(elapsed / cfg.duration, 0, 1);
+    const cfg = getModeCfg(lastRunRuleType);
+    const progress = clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : cfg.duration), 0, 1);
     const isFever = feverTimer > 0;
     const pad = Math.max(30, W * 0.08);
     const x = pad + spawnRng() * (W - pad * 2);
@@ -4634,6 +4894,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (runStats.feverCount >= 2) unlockAchievementLive('fever_star');
     convertYakuToGold();
     if (!skipSfx) sfx.fever();
+    if (!liteMode && ui.feverStrip) {
+      ui.feverStrip.classList.remove('pulse-once');
+      setTimeout(() => { if (ui.feverStrip && mode === 'playing' && feverTimer > 0) ui.feverStrip.classList.add('pulse-once'); }, 0);
+    }
     addText(W / 2, H * yRatio, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
     if (!ultraLite) launchFirework(W * 0.28, H * 0.26, liteMode ? 0.95 : 1.15, true);
     if (!liteMode) launchFirework(W * 0.72, H * 0.24, 1.15, true);
@@ -4684,10 +4948,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     closeChangelog();
     closeTrophyDex();
     clearHeldInputs();
-    const cfg = getModeCfg();
+    if (ruleType !== 'classic') playRule = 'free';
+    const cfg = getModeCfg(ruleType);
     mode = 'playing';
     paused = false;
-    lastRunRule = playRule;
+    lastRunRuleType = getEffectiveRuleType();
+    lastRunElapsed = 0;
+    lastRunRule = lastRunRuleType === 'classic' ? playRule : 'free';
     lastRunDate = getTodayStampKey(); // R49: anchor daily best date to startGame()
     lastChallengeBeaten = false;
     selectedMood = '';
@@ -4708,7 +4975,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     countdownFlash = 0;
     lastCountdownBell = 4;
     elapsed = 0;
-    timeLeft = cfg.duration;
+    timeLeft = lastRunRuleType === 'survival' ? 99999 : cfg.duration;
     score = 0;
     life = cfg.maxLife;
     combo = 0;
@@ -4751,7 +5018,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
     if (ui.pauseBtn) ui.pauseBtn.hidden = false;
     syncToastPos();
-    ui.bottomStatus.textContent = `【${cfg.label}】縁起物をキャッチ！厄玉だけよけよう！`;
+    const rName = lastRunRuleType === 'classic' ? cfg.label : `${RULE_TYPES[lastRunRuleType].label}・${cfg.label}`;
+    ui.bottomStatus.textContent = `【${rName}】縁起物をキャッチ！厄玉だけよけよう！`;
     updateHud();
     startLoop();
     if (!ultraLite) launchFirework(W * 0.3, H * 0.25, liteMode ? 0.85 : 1.0, true);
@@ -4765,6 +5033,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       scoreMul: cfg.scoreMul,
       maxCombo,
       modeId: currentModeId,
+      ruleType: lastRunRuleType,
+      elapsedSec: Math.floor(lastRunElapsed),
       reason,
       goalCleared,
       totalPlays: playerStats.plays,
@@ -4884,16 +5154,31 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     syncToastPos();
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
-    const cfg = getModeCfg();
+    const cfg = getModeCfg(lastRunRuleType);
+    lastRunElapsed = elapsed;
     sfx.finish();
-    const prevBest = getBestScore();
-    isNewRecord = score > prevBest && score > 0;
-    if (isNewRecord) {
-      bestByMode[currentModeId] = score;
-      try {
-        localStorage.setItem(BEST_MODES_KEY, JSON.stringify(bestByMode));
-        if (currentModeId === 'normal') localStorage.setItem(BEST_KEY, String(score));
-      } catch (_) {}
+    const prevBest = getBestScore(lastRunRuleType);
+    if (lastRunRuleType === 'sprint') {
+      isNewRecord = score > prevBest && score > 0;
+      if (isNewRecord) {
+        rulesData.sprintBest[currentModeId] = score;
+        saveRulesData();
+      }
+    } else if (lastRunRuleType === 'survival') {
+      const survived = Math.floor(elapsed);
+      isNewRecord = (score > prevBest && score > 0) || survived > (rulesData.survivalSec[currentModeId] || 0);
+      if (score > prevBest) rulesData.survivalBest[currentModeId] = score;
+      if (survived > (rulesData.survivalSec[currentModeId] || 0)) rulesData.survivalSec[currentModeId] = survived;
+      if (isNewRecord) saveRulesData();
+    } else {
+      isNewRecord = score > prevBest && score > 0;
+      if (isNewRecord) {
+        bestByMode[currentModeId] = score;
+        try {
+          localStorage.setItem(BEST_MODES_KEY, JSON.stringify(bestByMode));
+          if (currentModeId === 'normal') localStorage.setItem(BEST_KEY, String(score));
+        } catch (_) {}
+      }
     }
     playerStats.plays++;
     sessionPlays++;
@@ -4972,8 +5257,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.hatsuyumeLine.textContent = pickHatsuyumeLine();
       ui.hatsuyumeLine.hidden = false;
     }
+    if (ui.karutaLine) {
+      const kPick = [...KARUTA_POOL].reverse().find(k => score >= k.min) || KARUTA_POOL[0];
+      ui.karutaLine.textContent = `🎴 ${kPick.text}`;
+      ui.karutaLine.hidden = false;
+    }
     const normScore = score / (cfg.scoreMul || 1);
-    ui.resultKicker.textContent = `2027 新春結果 • ${cfg.label} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
+    const rkTag = lastRunRuleType === 'sprint' ? `${cfg.label}・30秒` : lastRunRuleType === 'survival' ? `${cfg.label}・${Math.floor(lastRunElapsed)}秒生存` : cfg.label;
+    ui.resultKicker.textContent = `2027 新春結果 • ${rkTag} • ${reason === 'time' ? 'タイムアップ！' : '厄に当たった！'}`;
     ui.resultHeading.textContent = normScore >= 4500 ? 'あっぱれ！福がいっぱい' : reason === 'time' ? 'いいスタートだね！' : '厄払いチャレンジ！';
     ui.newRecordBadge.hidden = !isNewRecord;
     if (ui.goalStampBadge) {
@@ -5002,7 +5293,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
     ui.resScore.textContent = score.toLocaleString();
     ui.resCombo.textContent = String(maxCombo);
-    ui.resBest.textContent = getBestScore().toLocaleString();
+    ui.resBest.textContent = getBestScore(lastRunRuleType).toLocaleString();
     ui.shareToast.textContent = '';
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.resultOverlay.hidden = false;
@@ -5032,8 +5323,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     shieldCount = 0;
     magnetTimer = 0;
     slowTimer = 0;
-    timeLeft = getModeCfg().duration;
-    life = getModeCfg().maxLife;
+    const bc = getModeCfg(ruleType);
+    timeLeft = ruleType === 'survival' ? 0 : bc.duration;
+    life = bc.maxLife;
     if (ui.pauseBtn) ui.pauseBtn.hidden = true;
     if (ui.pauseOverlay) ui.pauseOverlay.hidden = true;
     ui.resultOverlay.hidden = true;
@@ -5070,7 +5362,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const mottoLine = wardrobe.motto ? `\n今年の抱負：${wardrobe.motto}` : '';
     const styleLine = ui.styleBadge && !ui.styleBadge.hidden ? `（${ui.styleBadge.textContent}）` : '';
     const beatLine = lastChallengeBeaten && activeChallenge ? `\n${activeChallenge.challengerName}さん超え達成！` : '';
-    const text = `${head}\n${cfg.label}（${GAME_VERSION}）｜${score.toLocaleString()}点・最大${maxCombo}コンボ${styleLine}${beatLine}\n称号：${lastTitleName}／おみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦👇\n${url}`;
+    const shareRuleTag = lastRunRuleType === 'sprint' ? `${cfg.label}・30秒スプリント` : lastRunRuleType === 'survival' ? `${cfg.label}・サバイバル${Math.floor(lastRunElapsed)}秒` : cfg.label;
+    const text = `${head}\n${shareRuleTag}（${GAME_VERSION}）｜${score.toLocaleString()}点・最大${maxCombo}コンボ${styleLine}${beatLine}\n称号：${lastTitleName}／おみくじ：${rank}！${extraOm}${mottoLine}\n${summaryParts.join('・')}\nみんなも挑戦👇\n${url}`;
 
     doCopyWithFallback(text, 'コピー完了！LINEにそのまま貼り付けてね♪');
   }
@@ -5100,11 +5393,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   function copyRankCode() {
     const cfg = getModeCfg();
-    const nick = sanitizeChallengeName(ui.nickInput.value) || '友達';
+    const rawNick = sanitizeChallengeName(ui.nickInput.value);
+    const nick = rawNick || '友達';
     const seed = sanitizeSeedCode(lastRunSeed) || '';
     const code = buildRankCode(currentModeId, score, maxCombo, seed, nick);
     const text = `【あけおめ2027 順位コード】${nick}／${cfg.label}／${score.toLocaleString()}点\n${code}\nゲームの「🏅 順位」タブで取込できるよ！`;
-    doCopyWithFallback(text, '順位コードをコピー！クラスLINEで送り合おう♪');
+    const msg = rawNick
+      ? '順位コードをコピー！クラスLINEで送り合おう♪'
+      : '順位コードをコピー！（名前を入れると見分けやすいよ）';
+    doCopyWithFallback(text, msg);
   }
 
   function doCopyWithFallback(text, okMsg) {
@@ -5154,6 +5451,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   ui.shareBtn.addEventListener('click', copyShareText);
   if (ui.challengeCopyBtn) ui.challengeCopyBtn.addEventListener('click', copyChallengeUrl);
   if (ui.rankCodeCopyBtn) ui.rankCodeCopyBtn.addEventListener('click', copyRankCode);
+  if (ui.pngFmtBtn) {
+    ui.pngFmtBtn.addEventListener('click', () => {
+      pngSquare = !pngSquare;
+      ui.pngFmtBtn.textContent = pngSquare ? '正方形' : '縦長';
+      if (ui.shareToast) ui.shareToast.textContent = pngSquare ? '保存画像を正方形（1:1）にしました' : '保存画像を縦長（3:4）にしました';
+    });
+  }
   ui.saveImgBtn.addEventListener('click', saveResultImage);
 
   let savingImage = false;
@@ -5201,24 +5505,36 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         }
         return out;
       };
-      const cfg = getModeCfg();
+      const cfg = getModeCfg(lastRunRuleType);
       const nick = sanitizeNick(ui.nickInput.value) || 'ななし';
       const rank = lastOmikuji ? lastOmikuji.rank : '大吉';
       const msg = lastOmikuji ? lastOmikuji.msg : '';
       const lucky = lastOmikuji ? lastOmikuji.lucky : '';
-      const cw = 720, ch = 960;
-      const scale = liteMode ? 0.75 : 1;
+      const cw = 720, ch = pngSquare ? 720 : 960;
+      const scale = pngSquare ? (ultraLite ? 1 : 1.5) : (liteMode ? 0.75 : 1);
       c = document.createElement('canvas');
       c.width = Math.round(cw * scale); c.height = Math.round(ch * scale);
       const g = c.getContext('2d');
       if (!g) throw new Error('no-2d-ctx');
       if (scale !== 1) g.scale(scale, scale);
+      if (pngSquare) {
+        const bgOuter = g.createLinearGradient(0, 0, 0, 720);
+        bgOuter.addColorStop(0, '#181038'); bgOuter.addColorStop(0.30, '#5a1e52');
+        bgOuter.addColorStop(0.48, '#e36b55'); bgOuter.addColorStop(0.56, '#ffd182');
+        bgOuter.addColorStop(0.62, '#2d1847'); bgOuter.addColorStop(1, '#120a28');
+        g.fillStyle = bgOuter; g.fillRect(0, 0, 720, 720);
+        g.save();
+        g.translate(90, 0);
+        g.scale(0.75, 0.75);
+        g.beginPath(); g.rect(0, 0, 720, 960); g.clip();
+      }
 
-      const bg = g.createLinearGradient(0, 0, 0, ch);
+      const dh = pngSquare ? 960 : ch;
+      const bg = g.createLinearGradient(0, 0, 0, dh);
       bg.addColorStop(0, '#181038'); bg.addColorStop(0.30, '#5a1e52');
       bg.addColorStop(0.48, '#e36b55'); bg.addColorStop(0.56, '#ffd182');
       bg.addColorStop(0.62, '#2d1847'); bg.addColorStop(1, '#120a28');
-      g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = bg; g.fillRect(0, 0, cw, dh);
 
       // Stars
       g.fillStyle = 'rgba(255,249,223,0.75)';
@@ -5263,8 +5579,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
 
       // Outer gold frame
-      g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, ch - 48);
-      g.lineWidth = 2; g.strokeRect(38, 38, cw - 76, ch - 76);
+      g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, dh - 48);
+      g.lineWidth = 2; g.strokeRect(38, 38, cw - 76, dh - 76);
 
       g.textAlign = 'center';
       g.fillStyle = '#ffe39a'; g.font = '700 20px sans-serif';
@@ -5281,7 +5597,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       g.fill(); g.stroke();
 
       g.fillStyle = '#f6dfaa'; g.font = '800 24px sans-serif';
-      g.fillText(`${nick} ／ ${cfg.label}モード`, cw / 2, 446, 520);
+      const pngRuleLabel = lastRunRuleType === 'sprint' ? `${cfg.label}・30秒` : lastRunRuleType === 'survival' ? `${cfg.label}・${Math.floor(lastRunElapsed)}秒生存` : `${cfg.label}モード`;
+      g.fillText(`${nick} ／ ${pngRuleLabel}`, cw / 2, 446, 520);
       g.fillStyle = '#ffd76b'; g.font = '900 24px sans-serif';
       g.fillText(`称号：${lastTitleName}`, cw / 2, 482, 520);
 
@@ -5313,7 +5630,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const dirTxt = lastOmikuji && lastOmikuji.direction ? ` ／ 吉方角：${lastOmikuji.direction}` : '';
       g.fillText(`ラッキー：${lucky}${dirTxt}`, cw / 2, 662, 456);
 
-      [['SCORE', score.toLocaleString()], ['MAX COMBO', String(maxCombo)], ['BEST', getBestScore().toLocaleString()]].forEach(([k, v], i) => {
+      [['SCORE', score.toLocaleString()], ['MAX COMBO', String(maxCombo)], ['BEST', getBestScore(lastRunRuleType).toLocaleString()]].forEach(([k, v], i) => {
         const cx = 185 + i * 175;
         g.fillStyle = '#cfbfea'; g.font = '700 16px sans-serif'; g.fillText(k, cx, 728);
         g.fillStyle = '#ffd76b'; g.font = '900 34px sans-serif'; g.fillText(v, cx, 768, 150);
@@ -5415,8 +5732,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       g.fillText('2027年も最高の一年にしよう！', cw / 2 + 16, 886, 460);
       g.fillStyle = 'rgba(255,244,214,0.88)'; g.font = '700 15px sans-serif';
       g.fillText('あけおめ！2027 初日の出キャッチャー', cw / 2 + 16, 912, 460);
+      if (pngSquare) g.restore();
 
-      const fileName = `akeome-2027-${currentModeId}-${score}.png`;
+      const fileName = `akeome-2027-${currentModeId}${pngSquare ? '-sq' : ''}-${score}.png`;
       const deliverUrl = (url, isBlob) => {
         if (IS_INAPP && ui.imgOverlay && ui.imgPreview) {
           if (mode !== 'result') {
@@ -5497,6 +5815,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
     bgClock += dt;
 
+    // #74 Occasional high-altitude Japanese kite (disabled in ultraLite)
+    if (!ultraLite) {
+      if (kiteState.active) {
+        kiteState.x += kiteState.vx * dt;
+        if (kiteState.x > W + 60) { kiteState.active = false; kiteState.cd = 12 + Math.random() * 10; }
+      } else {
+        kiteState.cd -= dt;
+        if (kiteState.cd <= 0) {
+          kiteState.active = true;
+          kiteState.x = -50;
+          kiteState.y = H * (0.13 + Math.random() * 0.14);
+          kiteState.vx = 28 + Math.random() * 18;
+        }
+      }
+    }
+
     // Ambient fireworks
     fireworkTimer -= dt;
     if (fireworkTimer <= 0) {
@@ -5565,8 +5899,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
 
     elapsed += dt;
-    timeLeft -= dt;
-    if (timeLeft > 0 && timeLeft <= 3.0) {
+    if (lastRunRuleType !== 'survival') {
+      timeLeft -= dt;
+    }
+    if (lastRunRuleType !== 'survival' && timeLeft > 0 && timeLeft <= 3.0) {
       const secCeil = Math.ceil(timeLeft);
       if (secCeil >= 1 && secCeil <= 3 && secCeil < lastCountdownBell) {
         lastCountdownBell = secCeil;
@@ -5582,7 +5918,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (feverTimer > 0) {
       feverTimer = Math.max(0, feverTimer - dt);
       if (feverTimer === 0) {
-        ui.bottomStatus.textContent = `【${getModeCfg().label}】縁起物をキャッチ！厄玉だけよけよう！`;
+        sfx.feverEnd(); // #70 quiet descending tone
+        ui.bottomStatus.textContent = `【${getModeCfg(lastRunRuleType).label}】縁起物をキャッチ！厄玉だけよけよう！`;
       }
     }
 
@@ -5607,8 +5944,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     // Spawn items
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
-      const cfg = getModeCfg();
-      const progress = clamp(elapsed / cfg.duration, 0, 1);
+      const cfg = getModeCfg(lastRunRuleType);
+      const progress = clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : cfg.duration), 0, 1);
       spawnItem();
       if (feverTimer > 0 && !ultraLite && items.length < getMaxItems() && spawnRng() < 0.28) spawnItem();
       spawnTimer = feverTimer > 0
@@ -5805,7 +6142,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
     }
 
-    if (timeLeft <= 0) {
+    if (lastRunRuleType !== 'survival' && timeLeft <= 0) {
       timeLeft = 0;
       updateHud();
       finishGame('time');
@@ -5826,7 +6163,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   function drawSkyAndScenery() {
     // Dawn progress: 0 = midnight New Year, 1 = glorious Hatsuhinode sunrise
-    const rawProg = mode === 'playing' ? clamp(elapsed / getModeCfg().duration, 0, 1) : mode === 'result' ? 0.92 : 0.35 + Math.sin(bgClock * 0.25) * 0.12;
+    const rawProg = mode === 'playing' ? clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : getModeCfg(lastRunRuleType).duration), 0, 1) : mode === 'result' ? 0.92 : 0.35 + Math.sin(bgClock * 0.25) * 0.12;
     const isFever = mode === 'playing' && feverTimer > 0;
 
     // Sky gradient colors (quantized cache to avoid per-frame gradient allocations)
@@ -5948,7 +6285,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (ultraLite) {
         ctx.fillRect(cx, cy, cw, ch);
         ctx.strokeRect(cx, cy, cw, ch);
-        ctx.fillRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch);
+        ctx.fillRect(cx + cw * 0.18, cy - 7, cw * 0.56, 7);
       } else {
         roundRect(cx, cy, cw, ch, 8);
         ctx.fill();
@@ -5956,6 +6293,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         roundRect(cx + cw * 0.18, cy - 7, cw * 0.56, ch, 8);
         ctx.fill();
       }
+    }
+
+    // #74 Tiny distant Japanese kite (normal/lite only)
+    if (!ultraLite && kiteState.active) {
+      const kx = kiteState.x, ky = kiteState.y + Math.sin(bgClock * 2.5) * 4;
+      ctx.fillStyle = '#e63946';
+      ctx.beginPath();
+      ctx.moveTo(kx, ky - 8); ctx.lineTo(kx + 7, ky); ctx.lineTo(kx, ky + 8); ctx.lineTo(kx - 7, ky);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,230,160,0.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(kx - 5, ky + 6); ctx.lineTo(kx - 14, ky + 14); ctx.stroke();
     }
 
     // Mt. Fuji silhouette with snow cap
@@ -6552,7 +6900,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
         const halfW = Math.min(W * 0.45, t.textHalf);
         const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
-        if (!liteMode) ctx.strokeText(t.text, tx, t.y);
+        if (!liteMode) {
+          ctx.strokeText(t.text, tx, t.y);
+        } else {
+          // R72: lightweight 1px dark shadow for contrast over bright sun/gold bg
+          ctx.fillStyle = 'rgba(18,8,30,0.85)';
+          ctx.fillText(t.text, tx + 1, t.y + 1);
+        }
         ctx.fillStyle = t.color;
         ctx.fillText(t.text, tx, t.y);
       }
@@ -6621,13 +6975,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         syncLiteBtn();
         trimPools();
         clearGlowSprites();
-        initPetals();
-        initStars();
-        resize(true);
         queueToast('🛡 安定動作のため超軽量モードへ切替');
+        // R77: defer pool/canvas resize work to next tick to avoid a double stall
+        setTimeout(() => {
+          initPetals();
+          initStars();
+          resize(true);
+        }, 0);
       }
     }
-    const dt = Math.min(0.05, Math.max(0.001, elapsedMs / 1000));
+    const maxDt = (ultraLite && mode !== 'playing') ? 0.06 : 0.05; // R74
+    const dt = Math.min(maxDt, Math.max(0.001, elapsedMs / 1000));
     lastTime = now;
     update(dt);
     render();
@@ -6682,12 +7040,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearCaches();
   });
   window.addEventListener('pageshow', () => {
+    lastResumeAttempt = 0; // R76: allow immediate audio resume after bfcache restore
     if (!document.hidden) {
       resize();
       if (mode === 'title') syncRuleUI();
       else if (mode === 'result') syncRedrawBtnState();
       if (paused) render();
       else startLoop();
+      showNextToast(); // R76: resume queued toast after bfcache restore
     }
   });
 
@@ -6699,8 +7059,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   else window.addEventListener('resize', scheduleResize);
   syncLiteBtn();
   resize();
-  timeLeft = getModeCfg().duration;
-  life = getModeCfg().maxLife;
+  { const ic = getModeCfg(ruleType); timeLeft = ruleType === 'survival' ? 0 : ic.duration; life = ic.maxLife; }
   syncModeButtons();
   updateHud();
   launchFirework(W * 0.28, H * 0.26, 1.05, true);
