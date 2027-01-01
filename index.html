@@ -1478,6 +1478,27 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 .rule-guide-line{
   margin:2px 0 4px;font-size:10.5px;color:#f4dfba;opacity:.92;text-align:center;line-height:1.25;
 }
+.bg-theme-row{
+  display:flex;gap:5px;margin:4px 0 6px;flex-wrap:nowrap;
+}
+.bg-theme-chip{
+  flex:1 1 0;min-width:0;min-height:36px;padding:4px 5px;border-radius:10px;
+  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.06);
+  color:#f4dfba;font-size:10.5px;font-weight:800;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;
+}
+.bg-theme-chip.active{
+  background:linear-gradient(135deg,rgba(255,215,107,.28),rgba(255,140,80,.26));
+  border-color:#ffd76b;color:#fff7d6;box-shadow:0 0 0 1px rgba(255,215,107,.35);
+}
+.result-highlight-line{
+  margin:5px 0 0;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;
+  background:linear-gradient(90deg,rgba(255,215,107,.16),rgba(255,120,150,.14));
+  border:1px solid rgba(255,215,107,.42);color:#fff2bd;text-align:center;
+}
+.date-warn-note{
+  margin:2px 0 0;font-size:10px;color:#ffb4a2;text-align:center;font-weight:700;
+}
 @media(max-width:420px){
   .rule-chip{font-size:11.5px;padding:8px 4px;gap:3px;min-height:40px}
   .challenge-banner{font-size:10.5px;padding:4px 8px}
@@ -1489,6 +1510,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 @media(max-height:480px) and (orientation:landscape){
   .rule-row{margin:4px 0;gap:5px}
   .rule-chip{min-height:36px;padding:6px 10px;font-size:11px}
+  .bg-theme-row{margin:3px 0 4px;gap:4px}
+  .bg-theme-chip{min-height:36px;font-size:10px}
 }
 </style>
 </head>
@@ -1503,7 +1526,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.8.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.9</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1546,9 +1569,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.8.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.9</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
-        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
+        <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
         <div class="mode-picker" role="radiogroup" aria-label="難易度モード選択">
           <button type="button" class="mode-btn" data-mode="relaxed" role="radio" aria-checked="false">
@@ -1570,7 +1593,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="mtype-chip" data-mtype="sprint" role="radio" aria-checked="false">⚡ 30秒スプリント</button>
           <button type="button" class="mtype-chip" data-mtype="survival" role="radio" aria-checked="false">🛡 サバイバル</button>
         </div>
-        <div class="rule-guide-line" id="ruleGuideLine">通常：バランス45秒（デイリー・挑戦状対応）</div>
+        <div class="rule-guide-line" id="ruleGuideLine">通常：45秒・18秒でラッシュ！ / 大厄＝回避+150点・被弾-1♥</div>
+        <div class="bg-theme-row" role="radiogroup" aria-label="背景テーマ切替">
+          <button type="button" class="bg-theme-chip active" data-bg="sunrise" role="radio" aria-checked="true">🌅 初日の出</button>
+          <button type="button" class="bg-theme-chip" data-bg="night" role="radio" aria-checked="false">🌙 夜初詣</button>
+          <button type="button" class="bg-theme-chip" data-bg="snow" role="radio" aria-checked="false">❄️ 雪富士</button>
+          <button type="button" class="bg-theme-chip" data-bg="shrine" role="radio" aria-checked="false">⛩ 黄金神社</button>
+        </div>
         <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
           <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
           <button type="button" class="rule-chip" id="ruleDailyBtn" data-rule="daily" role="radio" aria-checked="false">📅 きょうの挑戦</button>
@@ -1624,6 +1653,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         </div>
         <p class="tiny-hint" id="titleDexHint">スマホ：左右ドラッグ ／ PC：マウス or ← → キー</p>
         <p class="event-mini-note" id="eventCountdownNote"></p>
+        <p class="date-warn-note" id="dateWarnNote" hidden></p>
       </div>
     </div>
 
@@ -1666,6 +1696,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           </div>
         </div>
         <div class="hatsuyume-line" id="hatsuyumeLine" hidden></div>
+        <div class="result-highlight-line" id="resultHighlightLine" hidden></div>
         <div class="karuta-line" id="karutaLine" hidden></div>
         <div class="break-memo" id="breakMemo" hidden></div>
 
@@ -1708,7 +1739,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.8.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.9</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1792,9 +1823,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.8.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.9</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.9（第9弾・背景テーマ4種＆花火バリエーション強化＋レビューR90-R98全修正）</strong>
+            タイトル画面から1タップで切替できる背景テーマ4種（「初日の出」「夜の初詣」「雪の富士山」「黄金神社」）と、テーマ別配色＆3種類（菊・二重咲・柳）の花火演出を追加！結果PNGも同4テーマと連動し、夜花火紺の月光リムライン（#83）・1:1左右金霞装飾（#84）・画像生成中フィードバック（#85）・端末日付ズレ案内（#88）・今回のハイライト1行（#89）・ラッシュ突入秒＆大厄回避ガイド（#90/R98）を搭載。さらにR90-R98（PNG金枠クリッピング、夜花火の重なり解消、超軽量時の大厄玉角付きシルエット、非表示時PNGキャンセル、iOS音リトライタイマー管理、URL断片末尾記号除去、超軽量ラッシュ格差縮小、黄金羊確率バランス調整）を全件反映。既存保存データ14キー完全互換・超軽量ガード維持。
+          </li>
           <li class="log-item">
             <strong>v1.8.1（大厄玉マグネットバグ修正＆WebViewメモリ/描画安定化パッチ）</strong>
             招福マグネット発動中や親切トレイアシストで大厄玉（ooyaku）がトレイに吸い付いて被弾する＆紫ビームが伸びる不具合（3箇所）を修正。あわせて結果PNG保存のtoBlob待機タイマー/オフスクリーンCanvasをゲーム開始・離脱時に即時解放して低メモリWebViewでのバッファ残留・再保存待ちを解消、フィーバー開始パルス用タイマー管理・多重発火防止、ラッシュ×フィーバー中の不要なtextBaseline/globalAlpha切替を削減。全既存機能・保存データ14キー互換維持。
@@ -1921,7 +1956,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.8.1';
+  const GAME_VERSION = 'v1.9';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1932,6 +1967,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let autoDegradePending = false;
   let autoDegradeTimer = 0;
   let feverPulseTimer = 0;
+  let audioRetryTimer = 0;
   let hasSavedLitePref = false;
   let startedFromAutoDegradeMem = false;
   let slowFrameStreak = 0;
@@ -2167,6 +2203,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearChallengeBtn: $('clearChallengeBtn'),
     resChallengeBanner: $('resChallengeBanner'),
     karutaLine: $('karutaLine'),
+    resultHighlightLine: $('resultHighlightLine'),
+    dateWarnNote: $('dateWarnNote'),
     pngFmtBtn: $('pngFmtBtn'),
     pngThemeBtn: $('pngThemeBtn'),
     ruleGuideLine: $('ruleGuideLine'),
@@ -2226,6 +2264,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let lastRunRuleType = 'classic';
   let lastRunElapsed = 0;
   let pngSquare = false;
+  const BG_THEME_IDS = ['sunrise', 'night', 'snow', 'shrine'];
+  const BG_THEME_META = {
+    sunrise: { label: '🌅 初日の出', pngId: 'gold',   pngLabel: '🌅 朝焼け金' },
+    night:   { label: '🌙 夜初詣',   pngId: 'night',  pngLabel: '🌌 夜花火紺' },
+    snow:    { label: '❄️ 雪富士',   pngId: 'snow',   pngLabel: '❄️ 雪の富士' },
+    shrine:  { label: '⛩ 黄金神社', pngId: 'shrine', pngLabel: '⛩ 黄金神社' },
+  };
+  const PNG_THEME_CYCLE = ['gold', 'night', 'snow', 'shrine'];
+  const PNG_THEME_LABELS = { gold: '🌅 朝焼け金', night: '🌌 夜花火紺', snow: '❄️ 雪の富士', shrine: '⛩ 黄金神社' };
+  let bgTheme = 'sunrise';
   let pngTheme = 'gold';
   let rushTimer = 0;
   let rushCount = 0;
@@ -2243,6 +2291,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     saisenMsg: '',
     autoDegradedOnce: false,
     lastRuleType: 'classic',
+    bgTheme: 'sunrise',
   };
   let saisenMsgToday = '';
   let kiteState = { active: false, x: -80, y: 80, vx: 30, cd: 8 };
@@ -2274,6 +2323,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (rawR.lastRuleType === 'classic' || rawR.lastRuleType === 'sprint' || rawR.lastRuleType === 'survival') {
         rulesData.lastRuleType = rawR.lastRuleType;
         ruleType = rawR.lastRuleType;
+      }
+      if (BG_THEME_IDS.includes(rawR.bgTheme)) {
+        rulesData.bgTheme = rawR.bgTheme;
+        bgTheme = rawR.bgTheme;
+        pngTheme = BG_THEME_META[bgTheme].pngId;
       }
     }
     if (!hasSavedLitePref && rulesData.autoDegradedOnce && perfTier < 2) {
@@ -2342,7 +2396,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
     return out;
   }
-  function getDailySeedCode() {
+  function getDailySeedCode(dateKey) {
+    if (typeof dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey.replace(/-/g, '');
     const d = new Date();
     return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   }
@@ -2420,7 +2475,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     // Try challenge URL pasted from LINE
     const mUrl = text.match(/https?:\/\/[^\s]+/);
     const cleanUrl = mUrl ? mUrl[0].replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
-    const urlStr = cleanUrl || (text.includes('seed=') ? `https://x.local/?${text.replace(/^\?/, '')}` : '');
+    const cleanFrag = text.includes('seed=') ? text.replace(/^\?/, '').replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
+    const urlStr = cleanUrl || (cleanFrag ? `https://x.local/?${cleanFrag}` : '');
     if (urlStr) {
       try {
         const u = new URL(urlStr);
@@ -2811,6 +2867,42 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   };
   const getActiveBestSec = () => rulesData.survivalSec[currentModeId] || 0;
   const mtypeChips = Array.from(document.querySelectorAll('.mtype-chip'));
+  const bgThemeChips = Array.from(document.querySelectorAll('.bg-theme-chip'));
+  function syncBgThemeUI() {
+    for (const bc of bgThemeChips) {
+      const act = bc.dataset.bg === bgTheme;
+      if (bc.classList.contains('active') !== act) bc.classList.toggle('active', act);
+      const val = String(act);
+      if (bc.getAttribute('aria-checked') !== val) bc.setAttribute('aria-checked', val);
+    }
+    if (ui.pngThemeBtn) {
+      const lbl = PNG_THEME_LABELS[pngTheme] || PNG_THEME_LABELS.gold;
+      if (ui.pngThemeBtn.textContent !== lbl) ui.pngThemeBtn.textContent = lbl;
+    }
+  }
+  function applyBgTheme(id) {
+    if (!BG_THEME_IDS.includes(id) || bgTheme === id) return;
+    bgTheme = id;
+    rulesData.bgTheme = id;
+    pngTheme = BG_THEME_META[id].pngId;
+    saveRulesData();
+    if (sunDiscCache) { sunDiscCache.width = 0; sunDiscCache.height = 0; sunDiscCache = null; }
+    cachedSkyGrad = null; cachedSkyKey = '';
+    cachedWaterGrad = null; cachedWaterKey = '';
+    if (typeof rebuildSceneryCache === 'function') rebuildSceneryCache();
+    syncBgThemeUI();
+    if (mode !== 'playing' || paused) render();
+  }
+  for (const bc of bgThemeChips) {
+    bc.addEventListener('click', () => applyBgTheme(bc.dataset.bg));
+  }
+  function syncDateWarnNote() {
+    if (!ui.dateWarnNote) return;
+    const yr = new Date().getFullYear();
+    const bad = yr < 2027 || yr > 2028;
+    ui.dateWarnNote.hidden = !bad;
+    if (bad) ui.dateWarnNote.textContent = '※ 端末の日付を確認してね';
+  }
   function syncRuleTypeUI() {
     const isClassic = ruleType === 'classic';
     for (const mc of mtypeChips) {
@@ -2824,12 +2916,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (!isClassic && playRule === 'daily') playRule = 'free';
     if (ui.ruleGuideLine) {
       const gText = ruleType === 'sprint'
-        ? '30秒：スピード＆高火力・ラッシュ早め！'
+        ? '30秒：12秒でラッシュ！ / 大厄＝回避+150点・被弾-1♥'
         : ruleType === 'survival'
-          ? '耐久：ライフ3でどこまで耐えられるか勝負！'
-          : '通常：バランス45秒（デイリー・挑戦状対応）';
+          ? '耐久：20秒でラッシュ！ / 大厄＝回避+150点・被弾-1♥'
+          : '通常：45秒・18秒でラッシュ！ / 大厄＝回避+150点・被弾-1♥';
       if (ui.ruleGuideLine.textContent !== gText) ui.ruleGuideLine.textContent = gText;
     }
+    syncBgThemeUI();
     if (ui.saisenBtn) {
       const today = getTodayStampKey();
       const done = rulesData.saisenDate === today;
@@ -2927,6 +3020,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const evTxt = saisenMsgToday ? `${saisenMsgToday} ｜ ${baseEv}` : baseEv;
       if (ui.eventCountdownNote.textContent !== evTxt) ui.eventCountdownNote.textContent = evTxt;
     }
+    syncDateWarnNote();
     syncRuleTypeUI();
     if (ui.titleChallengeBanner && ui.titleChallengeText) {
       if (playRule === 'challenge' && activeChallenge) {
@@ -3848,6 +3942,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
 
   function releaseAudioNodes() {
+    if (audioRetryTimer) { clearTimeout(audioRetryTimer); audioRetryTimer = 0; }
     reapVoices(true);
     activeVoices = 0;
     try { if (masterGain) masterGain.disconnect(); } catch (_) {}
@@ -4038,7 +4133,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         if (!soundOn || audioDisabled) return;
         if (ac.state === 'running') { fn(); return; }
         if (wasInterrupted && audioCtx === ac && !document.hidden) {
-          setTimeout(() => {
+          if (audioRetryTimer) clearTimeout(audioRetryTimer);
+          audioRetryTimer = setTimeout(() => {
+            audioRetryTimer = 0;
             if (!soundOn || audioDisabled || audioCtx !== ac || document.hidden) return;
             ac.resume().then(() => { if (soundOn && !audioDisabled && ac.state === 'running') fn(); }).catch(() => {});
           }, 120);
@@ -4200,9 +4297,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const og = oc.getContext('2d');
     if (!og) return null;
     const g = og.createLinearGradient(0, 0, 0, sz);
-    g.addColorStop(0, '#fff4b8');
-    g.addColorStop(0.55, '#ffaa44');
-    g.addColorStop(1, '#ff5940');
+    if (bgTheme === 'night') {
+      g.addColorStop(0, '#fffbe6');
+      g.addColorStop(0.6, '#ffeaa0');
+      g.addColorStop(1, '#c9d7ff');
+    } else if (bgTheme === 'snow') {
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.55, '#d8f3ff');
+      g.addColorStop(1, '#8ecae6');
+    } else if (bgTheme === 'shrine') {
+      g.addColorStop(0, '#fff8c4');
+      g.addColorStop(0.5, '#ffd452');
+      g.addColorStop(1, '#e88b1e');
+    } else {
+      g.addColorStop(0, '#fff4b8');
+      g.addColorStop(0.55, '#ffaa44');
+      g.addColorStop(1, '#ff5940');
+    }
     og.fillStyle = g;
     og.beginPath(); og.arc(sz / 2, sz / 2, sz / 2 - 2, 0, Math.PI * 2); og.fill();
     sunDiscCache = oc;
@@ -4230,9 +4341,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const fy = horizonY + 1;
 
     const fujiGrad = sg.createLinearGradient(fx, fy - fujiH, fx, fy);
-    fujiGrad.addColorStop(0, '#363b78');
-    fujiGrad.addColorStop(0.55, '#251d4c');
-    fujiGrad.addColorStop(1, '#171033');
+    if (bgTheme === 'night') {
+      fujiGrad.addColorStop(0, '#1e2c5c');
+      fujiGrad.addColorStop(0.55, '#12183a');
+      fujiGrad.addColorStop(1, '#080b20');
+    } else if (bgTheme === 'snow') {
+      fujiGrad.addColorStop(0, '#7293b8');
+      fujiGrad.addColorStop(0.55, '#466185');
+      fujiGrad.addColorStop(1, '#263854');
+    } else if (bgTheme === 'shrine') {
+      fujiGrad.addColorStop(0, '#6e3a28');
+      fujiGrad.addColorStop(0.55, '#451d1a');
+      fujiGrad.addColorStop(1, '#240f12');
+    } else {
+      fujiGrad.addColorStop(0, '#363b78');
+      fujiGrad.addColorStop(0.55, '#251d4c');
+      fujiGrad.addColorStop(1, '#171033');
+    }
     sg.fillStyle = fujiGrad;
     sg.beginPath();
     sg.moveTo(fx - fujiW * 0.5, fy);
@@ -4258,9 +4383,20 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     sg.lineTo(fx - fujiW * 0.165, fy - fujiH + snowH);
     sg.closePath();
     sg.fill();
+    // #83 Moonlight / ridge rim highlight on night & snow Fuji
+    if (bgTheme === 'night' || bgTheme === 'snow') {
+      sg.strokeStyle = bgTheme === 'night' ? 'rgba(186,220,255,0.68)' : 'rgba(255,255,255,0.75)';
+      sg.lineWidth = 1.5;
+      sg.beginPath();
+      sg.moveTo(fx - fujiW * 0.5, fy);
+      sg.quadraticCurveTo(fx - fujiW * 0.18, fy - fujiH * 0.25, fx - fujiW * 0.085, fy - fujiH);
+      sg.lineTo(fx + fujiW * 0.085, fy - fujiH);
+      sg.quadraticCurveTo(fx + fujiW * 0.18, fy - fujiH * 0.25, fx + fujiW * 0.5, fy);
+      sg.stroke();
+    }
 
     // Side pine hills
-    sg.fillStyle = '#120a29';
+    sg.fillStyle = bgTheme === 'snow' ? '#e8f4fc' : bgTheme === 'shrine' ? '#2c1610' : bgTheme === 'night' ? '#090f24' : '#120a29';
     sg.beginPath();
     sg.moveTo(0, fy); sg.quadraticCurveTo(W * 0.12, fy - 38, W * 0.28, fy); sg.closePath(); sg.fill();
     sg.beginPath();
@@ -4275,8 +4411,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     sg.fillRect(-16, -34, 4.5, 34); sg.fillRect(11.5, -34, 4.5, 34); sg.fillRect(-20, -25, 40, 3.5);
     sg.beginPath(); sg.moveTo(-25, -35); sg.quadraticCurveTo(0, -30, 25, -35);
     sg.lineTo(24, -39); sg.quadraticCurveTo(0, -34, -24, -39); sg.closePath(); sg.fill();
-    sg.fillStyle = '#201028'; sg.fillRect(-24, -40, 48, 2.5);
+    sg.fillStyle = bgTheme === 'shrine' ? '#ffd76b' : '#201028'; sg.fillRect(-24, -40, 48, 2.5);
+    if (bgTheme === 'night') {
+      sg.fillStyle = '#ffe58f';
+      sg.beginPath(); sg.arc(-20, -18, 2.4, 0, Math.PI * 2); sg.arc(20, -18, 2.4, 0, Math.PI * 2); sg.fill();
+    }
     sg.restore();
+    // Twin golden-trimmed torii on shrine theme
+    if (bgTheme === 'shrine') {
+      sg.save();
+      sg.translate(W * 0.88, fy); sg.scale(ts, ts);
+      sg.fillStyle = '#b91c1c';
+      sg.fillRect(-16, -34, 4.5, 34); sg.fillRect(11.5, -34, 4.5, 34); sg.fillRect(-20, -25, 40, 3.5);
+      sg.beginPath(); sg.moveTo(-25, -35); sg.quadraticCurveTo(0, -30, 25, -35);
+      sg.lineTo(24, -39); sg.quadraticCurveTo(0, -34, -24, -39); sg.closePath(); sg.fill();
+      sg.fillStyle = '#ffd76b'; sg.fillRect(-24, -40, 48, 2.5);
+      sg.restore();
+    }
   }
 
   function resize(force = false) {
@@ -4846,31 +4997,52 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ['#72efdd', '#ffd76b', '#a8dadc'],
     ['#ff8c42', '#fff3b0', '#ff4d6d'],
   ];
+  const FW_THEME_PALETTES = {
+    sunrise: FW_PALETTES,
+    night: [
+      ['#8ce8ff', '#ffd76b', '#ffffff'],
+      ['#ff8aa1', '#a8dadc', '#fff3b0'],
+      ['#ffe066', '#c084fc', '#e0f2fe'],
+    ],
+    snow: [
+      ['#e0f7ff', '#90e0ef', '#ffffff'],
+      ['#caf0f8', '#ffd76b', '#ade8f4'],
+    ],
+    shrine: [
+      ['#ffd76b', '#ff9f1c', '#fff3b0'],
+      ['#ff595e', '#ffd76b', '#fff8d6'],
+    ],
+  };
+  let fwStyleIdx = 0;
 
   function launchFirework(x, y, power = 1, silent = false) {
-    const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+    const palSet = FW_THEME_PALETTES[bgTheme] || FW_PALETTES;
+    const palette = palSet[Math.floor(Math.random() * palSet.length)];
+    const style = ['ring', 'double', 'willow'][fwStyleIdx++ % 3];
     const maxP = getMaxParticles();
     const maxF = getMaxFireworks();
     const budget = maxP - particles.length;
     const baseCount = ultraLite ? 6 : liteMode ? 10 : 18;
     const count = Math.max(0, Math.min(Math.round(baseCount * power), budget));
     const ring = {
-      x, y, r: 2, maxR: 38 * power, alpha: 0.7, color: palette[0],
+      x, y, r: 2, maxR: 38 * power, alpha: 0.72, color: palette[0],
+      ring2Color: (style === 'double' && !ultraLite) ? palette[1] : null,
     };
     if (fireworks.length >= maxF) fireworks.shift();
     fireworks.push(ring);
+    const isWillow = style === 'willow';
     for (let i = 0; i < count; i++) {
       const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
-      const spd = (55 + Math.random() * 115) * power;
+      const spd = (isWillow ? 48 + Math.random() * 88 : (style === 'double' && i % 2 === 1) ? 40 + Math.random() * 44 : 55 + Math.random() * 115) * power;
       particles.push({
         x, y,
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
-        drag: 0.96,
-        grav: 62,
-        life: 0.7 + Math.random() * 0.55,
-        maxLife: 1.25,
-        size: 1.8 + Math.random() * 2.4,
+        drag: isWillow ? 0.945 : 0.96,
+        grav: isWillow ? 92 : 62,
+        life: (isWillow ? 0.92 : 0.7) + Math.random() * 0.5,
+        maxLife: isWillow ? 1.45 : 1.25,
+        size: isWillow ? 2.1 + Math.random() * 1.9 : 1.8 + Math.random() * 2.4,
         color: palette[i % palette.length],
         spark: true,
       });
@@ -4936,9 +5108,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       else type = 'kagami';
     } else if (isRush) {
       if (r < 0.08) type = 'yaku';
-      else if (r < 0.42) type = 'goldDaruma';
-      else if (r < 0.72) type = 'goldBag';
-      else if (r < 0.88) type = 'daruma';
+      else if (r < 0.45) type = 'goldDaruma';
+      else if (r < 0.75) type = 'goldBag';
+      else if (r < 0.93) type = 'daruma';
       else type = 'sheep';
     } else {
       const badChance = cfg.badBase + progress * cfg.badGrow;
@@ -5091,7 +5263,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     syncMoodChips();
     playSfxAfterResume(() => { if (mode === 'playing') sfx.start(); }); // R52
     if (playRule === 'daily') {
-      lastRunSeed = getDailySeedCode();
+      lastRunSeed = getDailySeedCode(lastRunDate);
       spawnRng = createSeededRng(`${lastRunSeed}-${currentModeId}`);
     } else if (playRule === 'challenge' && activeChallenge) {
       lastRunSeed = activeChallenge.seed;
@@ -5431,6 +5603,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.nextGoalHint.hidden = false;
       ui.nextGoalHint.textContent = buildNextGoalHint();
     }
+    if (ui.resultHighlightLine) {
+      let hl = '';
+      if ((runStats.ooyakuDodged || 0) >= 1) hl = `🌀 ハイライト：大厄ギリ回避 ×${runStats.ooyakuDodged}回！`;
+      else if ((runStats.goldDarumaCaught || 0) >= 1) hl = `🏮 ハイライト：金ダルマ ×${runStats.goldDarumaCaught}個キャッチ！`;
+      else if (rushCount >= 1) hl = `✨ ハイライト：新春ラッシュ ×${rushCount}回突入！`;
+      else if (maxCombo >= 5) hl = `🔥 ハイライト：最大コンボ ${maxCombo}達成！`;
+      ui.resultHighlightLine.hidden = !hl;
+      if (hl) ui.resultHighlightLine.textContent = hl;
+    }
     if (ui.breakMemo) {
       const bm = getBreakMemoText();
       ui.breakMemo.hidden = !bm;
@@ -5605,9 +5786,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   if (ui.pngThemeBtn) {
     ui.pngThemeBtn.addEventListener('click', () => {
-      pngTheme = pngTheme === 'gold' ? 'night' : 'gold';
-      ui.pngThemeBtn.textContent = pngTheme === 'night' ? '🌌 夜花火紺' : '🌅 朝焼け金';
-      if (ui.shareToast) ui.shareToast.textContent = pngTheme === 'night' ? '背景を「夜花火紺」に設定' : '背景を「朝焼け金」に設定';
+      const idx = PNG_THEME_CYCLE.indexOf(pngTheme);
+      pngTheme = PNG_THEME_CYCLE[(idx + 1) % PNG_THEME_CYCLE.length];
+      const lbl = PNG_THEME_LABELS[pngTheme] || PNG_THEME_LABELS.gold;
+      ui.pngThemeBtn.textContent = lbl;
+      if (ui.shareToast) ui.shareToast.textContent = `背景を「${lbl.replace(/^\S+\s/, '')}」に設定`;
     });
   }
   ui.saveImgBtn.addEventListener('click', saveResultImage);
@@ -5638,6 +5821,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function saveResultImage() {
     if (savingImage) return;
     savingImage = true;
+    if (ui.saveImgBtn) ui.saveImgBtn.disabled = true;
+    if (ui.shareToast) ui.shareToast.textContent = '画像を生成中…';
     let c = null;
     try {
       const wrapLines = (text, maxW, maxLines) => {
@@ -5682,6 +5867,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           gr.addColorStop(0, '#070b24'); gr.addColorStop(0.32, '#10204d');
           gr.addColorStop(0.54, '#24306e'); gr.addColorStop(0.68, '#171a42');
           gr.addColorStop(1, '#08091c');
+        } else if (pngTheme === 'snow') {
+          gr.addColorStop(0, '#1e3a5f'); gr.addColorStop(0.34, '#3b6ea5');
+          gr.addColorStop(0.56, '#90c8e8'); gr.addColorStop(0.72, '#3a5f82');
+          gr.addColorStop(1, '#16273d');
+        } else if (pngTheme === 'shrine') {
+          gr.addColorStop(0, '#2a0e10'); gr.addColorStop(0.32, '#6b2217');
+          gr.addColorStop(0.52, '#d98a22'); gr.addColorStop(0.66, '#4d1e12');
+          gr.addColorStop(1, '#1c0b09');
         } else {
           gr.addColorStop(0, '#181038'); gr.addColorStop(0.30, '#5a1e52');
           gr.addColorStop(0.48, '#e36b55'); gr.addColorStop(0.56, '#ffd182');
@@ -5692,6 +5885,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         const bgOuter = g.createLinearGradient(0, 0, 0, 720);
         applyBgStops(bgOuter);
         g.fillStyle = bgOuter; g.fillRect(0, 0, 720, 720);
+        // #84 Subtle diamond & gold-mist border ornaments in 90px square side margins
+        g.save();
+        g.strokeStyle = 'rgba(255,215,107,0.22)';
+        g.fillStyle = 'rgba(255,215,107,0.08)';
+        g.lineWidth = 1.5;
+        for (const ox of [45, 675]) {
+          for (let oy = 96; oy <= 624; oy += 88) {
+            g.beginPath();
+            g.moveTo(ox, oy - 22); g.lineTo(ox + 16, oy); g.lineTo(ox, oy + 22); g.lineTo(ox - 16, oy);
+            g.closePath(); g.fill(); g.stroke();
+          }
+        }
+        g.restore();
         g.save();
         g.translate(90, 0);
         g.scale(0.75, 0.75);
@@ -5701,14 +5907,20 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const bg = g.createLinearGradient(0, 0, 0, dh);
       applyBgStops(bg);
       g.fillStyle = bg; g.fillRect(0, 0, cw, dh);
+
+      // R90: Clip background Mt. Fuji, sun, reflection, and fireworks inside inner gold frame
+      g.save();
+      g.beginPath(); g.rect(38, 38, cw - 76, dh - 76); g.clip();
+
       if (pngTheme === 'night') {
         g.save();
-        for (const [fx, fy, fr, fc] of [[104, 152, 48, '#ffd76b'], [616, 146, 54, '#ff8aa1'], [118, 250, 32, '#8ce8ff'], [602, 244, 34, '#ffe066']]) {
-          g.strokeStyle = fc; g.globalAlpha = 0.55; g.lineWidth = 2;
+        // R91: Keep upper ray bursts separated from lower dotted fireworks
+        for (const [fx, fy, fr, fc] of [[104, 118, 42, '#ffd76b'], [616, 114, 46, '#ff8aa1']]) {
+          g.strokeStyle = fc; g.globalAlpha = 0.58; g.lineWidth = 2;
           for (let ray = 0; ray < 10; ray++) {
             const ang = (Math.PI * 2 * ray) / 10;
             g.beginPath();
-            g.moveTo(fx + Math.cos(ang) * 12, fy + Math.sin(ang) * 12);
+            g.moveTo(fx + Math.cos(ang) * 11, fy + Math.sin(ang) * 11);
             g.lineTo(fx + Math.cos(ang) * fr, fy + Math.sin(ang) * fr);
             g.stroke();
           }
@@ -5717,23 +5929,28 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
 
       // Stars
-      g.fillStyle = 'rgba(255,249,223,0.75)';
+      g.fillStyle = pngTheme === 'snow' ? 'rgba(235,248,255,0.85)' : 'rgba(255,249,223,0.75)';
       for (let i = 0; i < 28; i++) {
         g.beginPath();
         g.arc((i * 173 + 57) % (cw - 80) + 40, (i * 97 + 44) % 210 + 36, 1.2 + (i % 3) * 0.7, 0, Math.PI * 2);
         g.fill();
       }
 
-      // Hatsuhinode clearly visible above the card
+      // Hatsuhinode / moon disc clearly visible above the card
       const sun = g.createRadialGradient(cw / 2, 266, 20, cw / 2, 266, 185);
-      sun.addColorStop(0, 'rgba(255,244,175,0.95)');
-      sun.addColorStop(0.45, 'rgba(255,165,70,0.52)');
-      sun.addColorStop(1, 'rgba(255,120,60,0)');
+      if (pngTheme === 'night') {
+        sun.addColorStop(0, 'rgba(255,250,214,0.9)'); sun.addColorStop(0.45, 'rgba(180,210,255,0.38)'); sun.addColorStop(1, 'rgba(120,160,255,0)');
+      } else if (pngTheme === 'snow') {
+        sun.addColorStop(0, 'rgba(255,255,255,0.92)'); sun.addColorStop(0.45, 'rgba(160,224,255,0.45)'); sun.addColorStop(1, 'rgba(120,190,235,0)');
+      } else {
+        sun.addColorStop(0, 'rgba(255,244,175,0.95)'); sun.addColorStop(0.45, 'rgba(255,165,70,0.52)'); sun.addColorStop(1, 'rgba(255,120,60,0)');
+      }
       g.fillStyle = sun; g.beginPath(); g.arc(cw / 2, 266, 185, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#ffcb5c'; g.beginPath(); g.arc(cw / 2, 266, 68, 0, Math.PI * 2); g.fill();
+      g.fillStyle = pngTheme === 'night' ? '#fff3b8' : pngTheme === 'snow' ? '#e8f7ff' : pngTheme === 'shrine' ? '#ffd95e' : '#ffcb5c';
+      g.beginPath(); g.arc(cw / 2, 266, 68, 0, Math.PI * 2); g.fill();
 
       // Mt. Fuji & snow cap visible between title and card
-      g.fillStyle = '#201644';
+      g.fillStyle = pngTheme === 'night' ? '#121a3d' : pngTheme === 'snow' ? '#3f5f82' : pngTheme === 'shrine' ? '#4a1f18' : '#201644';
       g.beginPath(); g.moveTo(0, 354); g.quadraticCurveTo(210, 304, 316, 224);
       g.lineTo(404, 224); g.quadraticCurveTo(510, 304, cw, 354);
       g.lineTo(cw, 404); g.lineTo(0, 404); g.closePath(); g.fill();
@@ -5741,22 +5958,31 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       g.beginPath(); g.moveTo(316, 224); g.lineTo(404, 224);
       g.lineTo(438, 268); g.lineTo(394, 258); g.lineTo(360, 274); g.lineTo(326, 258); g.lineTo(282, 268);
       g.closePath(); g.fill();
+      // #83 Moonlight rim line on night / snow Fuji
+      if (pngTheme === 'night' || pngTheme === 'snow') {
+        g.strokeStyle = pngTheme === 'night' ? 'rgba(186,220,255,0.72)' : 'rgba(255,255,255,0.78)';
+        g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(38, 344); g.quadraticCurveTo(210, 304, 316, 224);
+        g.lineTo(404, 224); g.quadraticCurveTo(510, 304, cw - 38, 344);
+        g.stroke();
+      }
 
       // Subtle reflection bars clearly visible above the card
-      g.fillStyle = 'rgba(255,215,107,0.42)';
+      g.fillStyle = pngTheme === 'snow' ? 'rgba(220,245,255,0.48)' : 'rgba(255,215,107,0.42)';
       for (let i = 0; i < 4; i++) {
         const rw = 170 - i * 26;
         g.fillRect(cw / 2 - rw / 2, 362 + i * 9, rw, 3);
       }
 
-      // Tiny festive fireworks
-      for (const [fx, fy, col] of [[104, 198, '#ffd76b'], [614, 206, '#ff99c8'], [152, 236, '#72efdd'], [568, 232, '#ffe66d']]) {
+      // Tiny festive fireworks (R91: spaced cleanly below upper rays)
+      for (const [fx, fy, col] of [[116, 232, pngTheme === 'snow' ? '#caf0f8' : '#ffd76b'], [604, 232, pngTheme === 'shrine' ? '#ff9f1c' : '#ff99c8'], [184, 268, '#72efdd'], [536, 268, '#ffe66d']]) {
         for (let i = 0; i < 14; i++) {
           const a = (Math.PI * 2 * i) / 14;
           g.fillStyle = col; g.beginPath();
-          g.arc(fx + Math.cos(a) * 28, fy + Math.sin(a) * 28, 3.0, 0, Math.PI * 2); g.fill();
+          g.arc(fx + Math.cos(a) * 26, fy + Math.sin(a) * 26, 2.8, 0, Math.PI * 2); g.fill();
         }
       }
+      g.restore(); // end R90 inner-gold-frame clip
 
       // Outer gold frame
       g.strokeStyle = '#ffd76b'; g.lineWidth = 8; g.strokeRect(24, 24, cw - 48, dh - 48);
@@ -5938,6 +6164,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const releaseCanvas = () => {
         if (c) { c.width = 0; c.height = 0; c = null; }
         savingImage = false;
+        if (ui.saveImgBtn) ui.saveImgBtn.disabled = false;
       };
       if (c.toBlob) {
         const refCanvas = c;
@@ -5954,7 +6181,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           settled = true;
           activePngCancel = null;
           try {
-            if (mode !== 'result') return; // R50: skip wasted toDataURL after leaving result
+            if (document.hidden || mode !== 'result') return; // R50/R93: skip wasted toDataURL while hidden or away
             deliverUrl(refCanvas.toDataURL('image/png'), false);
           } catch (_) {
             ui.shareToast.textContent = '画像保存がタイムアウトしました。もう一度お試しください。';
@@ -5969,7 +6196,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           activePngCancel = null;
           clearTimeout(blobTimeout);
           try {
-            if (mode !== 'result') return; // R50: skip wasted conversion/overlay after leaving result
+            if (document.hidden || mode !== 'result') return; // R50/R93: skip wasted conversion while hidden or away
             if (blob && blob.size > 0 && typeof URL !== 'undefined' && URL.createObjectURL) {
               deliverUrl(URL.createObjectURL(blob), true);
             } else {
@@ -5989,6 +6216,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.shareToast.textContent = '画像保存に失敗しました。コピー機能をお試しください。';
       if (c) { c.width = 0; c.height = 0; c = null; }
       savingImage = false;
+      if (ui.saveImgBtn) ui.saveImgBtn.disabled = false;
     }
   }
 
@@ -6166,11 +6394,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const cfg = getModeCfg(lastRunRuleType);
       const progress = clamp(elapsed / (lastRunRuleType === 'survival' ? 60 : cfg.duration), 0, 1);
       spawnItem();
-      if ((feverTimer > 0 || rushTimer > 0) && !ultraLite && items.length < getMaxItems() && spawnRng() < 0.28) spawnItem();
+      if ((feverTimer > 0 || rushTimer > 0) && items.length < getMaxItems() && spawnRng() < (ultraLite ? 0.16 : 0.26)) spawnItem();
       spawnTimer = feverTimer > 0
-        ? (ultraLite ? 0.36 : 0.29) + spawnRng() * 0.18
+        ? (ultraLite ? 0.33 : 0.29) + spawnRng() * 0.16
         : rushTimer > 0
-          ? (ultraLite ? 0.38 : 0.31) + spawnRng() * 0.16
+          ? (ultraLite ? 0.35 : 0.31) + spawnRng() * 0.15
           : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + spawnRng() * 0.16;
     }
 
@@ -6411,18 +6639,31 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
     // Sky gradient colors (quantized cache to avoid per-frame gradient allocations)
     const progStep = Math.round(rawProg * 20) / 20;
-    const skyKey = `${isFever ? 1 : 0}:${progStep}:${Math.round(horizonY)}`;
+    const skyKey = `${bgTheme}:${isFever ? 1 : 0}:${progStep}:${Math.round(horizonY)}`;
     if (!cachedSkyGrad || cachedSkyKey !== skyKey) {
       cachedSkyKey = skyKey;
-      const topCol = isFever
-        ? lerpColor([108, 22, 62], [186, 62, 48], 0.5)
-        : lerpColor([15, 11, 45], [58, 42, 110], progStep);
-      const midCol = isFever
-        ? lerpColor([196, 56, 70], [238, 128, 56], 0.5)
-        : lerpColor([44, 21, 78], [202, 74, 88], progStep);
-      const botCol = isFever
-        ? '#ffd76b'
-        : lerpColor([92, 30, 82], [255, 188, 92], progStep);
+      let topCol, midCol, botCol;
+      if (isFever) {
+        topCol = lerpColor([108, 22, 62], [186, 62, 48], 0.5);
+        midCol = lerpColor([196, 56, 70], [238, 128, 56], 0.5);
+        botCol = '#ffd76b';
+      } else if (bgTheme === 'night') {
+        topCol = lerpColor([5, 9, 28], [14, 24, 62], progStep);
+        midCol = lerpColor([12, 22, 60], [32, 48, 108], progStep);
+        botCol = lerpColor([24, 34, 84], [64, 78, 148], progStep);
+      } else if (bgTheme === 'snow') {
+        topCol = lerpColor([24, 52, 92], [58, 106, 158], progStep);
+        midCol = lerpColor([56, 102, 148], [134, 188, 226], progStep);
+        botCol = lerpColor([126, 174, 210], [220, 240, 252], progStep);
+      } else if (bgTheme === 'shrine') {
+        topCol = lerpColor([38, 14, 16], [88, 30, 20], progStep);
+        midCol = lerpColor([94, 32, 24], [198, 92, 32], progStep);
+        botCol = lerpColor([164, 72, 28], [255, 206, 98], progStep);
+      } else {
+        topCol = lerpColor([15, 11, 45], [58, 42, 110], progStep);
+        midCol = lerpColor([44, 21, 78], [202, 74, 88], progStep);
+        botCol = lerpColor([92, 30, 82], [255, 188, 92], progStep);
+      }
       cachedSkyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
       cachedSkyGrad.addColorStop(0, topCol);
       cachedSkyGrad.addColorStop(0.62, midCol);
@@ -6512,6 +6753,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         ctx.beginPath();
         ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
         ctx.stroke();
+        if (fw.ring2Color && fw.r > 8) {
+          ctx.strokeStyle = fw.ring2Color;
+          ctx.beginPath();
+          ctx.arc(fw.x, fw.y, fw.r * 0.58, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
       if (lastFwAlpha !== 1) ctx.globalAlpha = 1;
     }
@@ -6553,13 +6800,31 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (sceneryCache) ctx.drawImage(sceneryCache, 0, 0, W, Math.ceil(horizonY + 4));
 
     // Lake / ground reflection (quantized cache)
-    const waterKey = `${isFever ? 1 : 0}:${progStep}:${Math.round(horizonY)}:${Math.round(H)}`;
+    const waterKey = `${bgTheme}:${isFever ? 1 : 0}:${progStep}:${Math.round(horizonY)}:${Math.round(H)}`;
     if (!cachedWaterGrad || cachedWaterKey !== waterKey) {
       cachedWaterKey = waterKey;
       cachedWaterGrad = ctx.createLinearGradient(0, horizonY, 0, H);
-      cachedWaterGrad.addColorStop(0, isFever ? '#d4624c' : lerpColor([48, 22, 68], [162, 68, 72], progStep));
-      cachedWaterGrad.addColorStop(0.55, '#1d1239');
-      cachedWaterGrad.addColorStop(1, '#0e0820');
+      if (isFever) {
+        cachedWaterGrad.addColorStop(0, '#d4624c');
+        cachedWaterGrad.addColorStop(0.55, '#1d1239');
+        cachedWaterGrad.addColorStop(1, '#0e0820');
+      } else if (bgTheme === 'night') {
+        cachedWaterGrad.addColorStop(0, lerpColor([18, 28, 66], [36, 52, 108], progStep));
+        cachedWaterGrad.addColorStop(0.55, '#0c1330');
+        cachedWaterGrad.addColorStop(1, '#050817');
+      } else if (bgTheme === 'snow') {
+        cachedWaterGrad.addColorStop(0, lerpColor([72, 118, 158], [150, 200, 232], progStep));
+        cachedWaterGrad.addColorStop(0.55, '#274463');
+        cachedWaterGrad.addColorStop(1, '#132438');
+      } else if (bgTheme === 'shrine') {
+        cachedWaterGrad.addColorStop(0, lerpColor([96, 42, 22], [196, 112, 34], progStep));
+        cachedWaterGrad.addColorStop(0.55, '#3b1810');
+        cachedWaterGrad.addColorStop(1, '#1b0b08');
+      } else {
+        cachedWaterGrad.addColorStop(0, lerpColor([48, 22, 68], [162, 68, 72], progStep));
+        cachedWaterGrad.addColorStop(0.55, '#1d1239');
+        cachedWaterGrad.addColorStop(1, '#0e0820');
+      }
     }
     ctx.fillStyle = cachedWaterGrad;
     ctx.fillRect(0, horizonY, W, H - horizonY);
@@ -7030,15 +7295,23 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.font = '900 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#b91c34';
       ctx.fillText('遅', 0, 7);
     } else if (it.type === 'ooyaku') {
-      if (!ultraLite) {
-        ctx.strokeStyle = 'rgba(255,80,120,0.45)';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
-      }
+      // R92: Distinctive 4-horn + dashed warning ring silhouette even in ultraLite
+      ctx.strokeStyle = ultraLite ? 'rgba(255,95,135,0.72)' : 'rgba(255,80,120,0.52)';
+      ctx.lineWidth = ultraLite ? 2 : 3;
+      if (ctx.setLineDash) ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+      if (ctx.setLineDash) ctx.setLineDash([]);
       ctx.fillStyle = '#1d0924';
       ctx.strokeStyle = '#ff3b6b';
       ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      for (let hi = 0; hi < 8; hi++) {
+        const ang = (Math.PI * hi) / 4 - Math.PI / 2;
+        const rr = hi % 2 === 0 ? 23.5 : 19;
+        if (hi === 0) ctx.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+        else ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#ffd6e0';
       ctx.font = '900 13px sans-serif';
       ctx.textAlign = 'center';
@@ -7323,6 +7596,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       autoDegradeTimer = 0;
       clearTimeout(feverPulseTimer);
       feverPulseTimer = 0;
+      clearTimeout(audioRetryTimer);
+      audioRetryTimer = 0;
+      cancelPendingPngBlob();
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
       reapVoices(true);
@@ -7354,6 +7630,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     autoDegradeTimer = 0;
     clearTimeout(feverPulseTimer);
     feverPulseTimer = 0;
+    clearTimeout(audioRetryTimer);
+    audioRetryTimer = 0;
     cancelPendingPngBlob();
     closeImgPreview();
     clearToast(true);
