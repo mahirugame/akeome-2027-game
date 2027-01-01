@@ -324,7 +324,7 @@ html.ultra-lite .fever-strip.active .fever-fill{background:#ffe066}
   font-weight:900;
   white-space:nowrap;
 }
-.card-kicker{
+.card-kicker{flex-wrap:wrap;justify-content:center;row-gap:4px;
   display:inline-flex;
   align-items:center;
   gap:6px;
@@ -1410,7 +1410,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   margin-left:5px;padding:1px 7px;border-radius:999px;
   background:rgba(234,88,12,.28);border:1px solid rgba(251,146,60,.6);
   color:#ffedd5;font-size:10px;font-weight:800;
-}
+;white-space:nowrap}
 .rank-import-row{display:flex;gap:5px;margin:6px 0}
 .rank-import-input{
   flex:1;min-width:0;padding:7px 8px;border-radius:10px;
@@ -1460,7 +1460,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:1px 7px;border-radius:999px;
   background:rgba(255,215,107,.16);border:1px solid rgba(255,215,107,.5);
   color:#fff3c4;font-size:10px;font-weight:800;cursor:pointer;vertical-align:middle;
-}
+;white-space:nowrap}
 .saisen-btn.done{opacity:.65}
 .rank-gap-banner{
   margin:4px 0 6px;padding:4px 8px;border-radius:9px;font-size:10.5px;font-weight:800;
@@ -1499,6 +1499,84 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 .date-warn-note{
   margin:2px 0 0;font-size:10px;color:#ffb4a2;text-align:center;font-weight:700;
 }
+.mission-strip{
+  margin:4px 0 6px;padding:6px 8px;border-radius:11px;
+  background:rgba(255,215,107,.07);border:1px solid rgba(255,215,107,.24);
+  display:flex;flex-direction:column;gap:4px;
+}
+.mission-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.coin-chip{
+  font-size:11px;font-weight:900;color:#ffe58f;white-space:nowrap;
+}
+.reward-open-btn{
+  min-height:36px;padding:4px 10px;border-radius:9px;
+  border:1px solid rgba(255,215,107,.48);background:rgba(255,193,7,.16);
+  color:#fff3c4;font-size:11px;font-weight:800;cursor:pointer;
+  touch-action:manipulation;white-space:nowrap;
+}
+.reward-open-btn:active{transform:scale(.96)}
+.mission-list{
+  display:flex;gap:4px;flex-wrap:wrap;
+}
+.mission-pill{
+  flex:1 1 30%;min-width:92px;padding:3px 5px;border-radius:7px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  font-size:9.8px;line-height:1.25;color:#e8def8;text-align:center;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.mission-pill.done{
+  background:rgba(61,213,152,.18);border-color:rgba(61,213,152,.5);color:#c7ffe5;font-weight:800;
+}
+.mission-result-line{
+  margin:4px 0 0;padding:4px 8px;border-radius:8px;font-size:10.8px;font-weight:800;
+  background:rgba(255,193,7,.13);border:1px solid rgba(255,215,107,.35);
+  color:#ffe9a8;text-align:center;
+}
+.reward-list{
+  display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;text-align:left;
+}
+.reward-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,215,107,.24);
+}
+.reward-info{min-width:0;flex:1}
+.reward-info strong{display:block;font-size:12.5px;color:#fff6dd}
+.reward-info small{display:block;font-size:10.5px;color:#d6c8eb;margin-top:2px;line-height:1.3}
+.reward-action-btn{
+  min-height:36px;padding:6px 11px;border-radius:10px;font-size:11px;font-weight:800;
+  border:1px solid rgba(255,215,107,.5);background:rgba(255,215,107,.16);color:#fff2bd;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
+}
+.reward-action-btn.owned{background:rgba(120,210,180,.14);border-color:rgba(120,210,180,.45);color:#c7ffe5}
+.reward-action-btn.equipped{background:linear-gradient(135deg,#ffd76b,#ff9f1c);color:#2b1236;border-color:#fff2b2}
+.reward-action-btn:disabled{opacity:.48;cursor:not-allowed}
+.shot-mode-row{display:flex;justify-content:center;margin:4px 0 2px}
+.shot-mode-btn{
+  min-height:36px;padding:4px 12px;border-radius:9px;font-size:10.5px;font-weight:800;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e6dcfa;
+  cursor:pointer;touch-action:manipulation;
+}
+body.shot-mode #resultOverlay .btn-primary,
+body.shot-mode #resultOverlay .btn-row-3,
+body.shot-mode #resultOverlay .challenge-actions-row,
+body.shot-mode #resultOverlay .png-opts-row,
+body.shot-mode #resultOverlay .mood-row,
+body.shot-mode #resultOverlay .nick-row,
+body.shot-mode #resultOverlay .share-toast,
+body.shot-mode #resultOverlay .copy-fallback-box,
+body.shot-mode #resultOverlay .shot-mode-row,
+body.shot-mode #achieveToast{
+  display:none !important;
+}
+.shot-restore-hint{
+  margin-top:8px;padding:5px 10px;border-radius:8px;font-size:10.5px;font-weight:800;
+  color:#ffe9a8;background:rgba(255,215,107,.12);border:1px dashed rgba(255,215,107,.4);
+  text-align:center;cursor:pointer;
+}
+body:not(.shot-mode) .shot-restore-hint{display:none !important}
 @media(max-width:420px){
   .rule-chip{font-size:11.5px;padding:8px 4px;gap:3px;min-height:40px}
   .challenge-banner{font-size:10.5px;padding:4px 8px}
@@ -1512,6 +1590,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   .rule-chip{min-height:36px;padding:6px 10px;font-size:11px}
   .bg-theme-row{margin:3px 0 4px;gap:4px}
   .bg-theme-chip{min-height:36px;font-size:10px}
+  .mission-strip{padding:4px 6px;gap:3px}
+  .reward-open-btn{min-height:36px;font-size:10px}
+  .mission-pill{font-size:9.2px;padding:2px 4px}
 }
 </style>
 </head>
@@ -1526,7 +1607,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.9.1</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.10</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1569,7 +1650,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.9.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.10</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績23種・おみくじ7種・装い13種</strong>・背景4種！</p>
 
@@ -1599,6 +1680,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="bg-theme-chip" data-bg="night" role="radio" aria-checked="false">🌙 夜初詣</button>
           <button type="button" class="bg-theme-chip" data-bg="snow" role="radio" aria-checked="false">❄️ 雪富士</button>
           <button type="button" class="bg-theme-chip" data-bg="shrine" role="radio" aria-checked="false">⛩ 黄金神社</button>
+        </div>
+        <div class="mission-strip" id="missionStrip" aria-label="本日のミニミッションと福コイン">
+          <div class="mission-head">
+            <span class="coin-chip" id="coinBalanceText">🪙 福コイン 0枚</span>
+            <button type="button" class="reward-open-btn" id="openRewardBtn">🎁 ごほうび交換</button>
+          </div>
+          <div class="mission-list" id="missionList"></div>
         </div>
         <div class="rule-row" role="radiogroup" aria-label="対戦ルール選択">
           <button type="button" class="rule-chip active" id="ruleFreeBtn" data-rule="free" role="radio" aria-checked="true">🎲 フリー</button>
@@ -1697,6 +1785,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         </div>
         <div class="hatsuyume-line" id="hatsuyumeLine" hidden></div>
         <div class="result-highlight-line" id="resultHighlightLine" hidden></div>
+        <div class="mission-result-line" id="missionResultLine" hidden></div>
         <div class="karuta-line" id="karutaLine" hidden></div>
         <div class="break-memo" id="breakMemo" hidden></div>
 
@@ -1731,6 +1820,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           <button type="button" class="png-fmt-btn" id="pngFmtBtn" aria-label="保存画像の比率切替">🖼 縦長 (3:4)</button>
           <button type="button" class="png-fmt-btn" id="pngThemeBtn" aria-label="保存画像の背景テーマ切替">🌅 朝焼け金</button>
         </div>
+        <div class="shot-mode-row">
+          <button type="button" class="shot-mode-btn" id="shotModeBtn" aria-label="スクショ用にボタンを一時非表示">📸 スクショ用にボタンを隠す</button>
+        </div>
+        <div class="shot-restore-hint" id="shotRestoreHint" role="button" tabindex="0">画面をタップしてボタンを戻す</div>
         <div class="share-toast" id="shareToast" aria-live="polite"></div>
         <textarea id="copyFallbackBox" class="copy-fallback-box" rows="3" readonly hidden aria-label="コピー用テキスト"></textarea>
       </div>
@@ -1739,7 +1832,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.9.1</div>
+        <div class="card-kicker">COLLECTION DEX • v1.10</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1823,9 +1916,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.9.1</div>
+        <div class="card-kicker">UPDATE LOG • v1.10</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.10（第10弾・ミニミッション3枠＆福コインごほうび交換＋レビューR99-R104全修正）</strong>
+            本日の同時ミニミッション3枠と、ゲーム内で貯まる「福コイン」（課金なし・外部送信ゼロ・既存14キー内保存）を追加！達成報酬＆スコア換算コインで「金紙吹雪シャワー」「虹いろ柳花火」「福満・金箔ハンコ」の3種のごほうび演出を自由交換できます。あわせて連続ログイン節目祝福（#91）・自己ベスト差のハイライト追記（#92）・背景テーマ連動のPNGハンコ色（#95）・柳花火の余韻1音（#96）・スクショ用ボタン一時隠し（#97）を搭載。さらにR99-R104（ハイライト強さ順、日付警告2029+誤発防止、LINE複数行?seed=断片抽出、PNG富士月光リム完全密着、rankClearTimer解放、pagehide直後PNG保存保護）を全件反映。
+          </li>
           <li class="log-item">
             <strong>v1.9.1（低メモリキャッシュ解放・PNG解放タイマー管理＆描画GC削減パッチ）</strong>
             軽量切替時および自動超軽量降格時に太陽ディスクキャッシュ（sunDiscCache）を確実に解放するよう修正（超軽量時の不要バッファ残留と通常復帰時の解像度不整合を解消）。あわせて外部ブラウザPNG保存時のURL.revokeObjectURLタイマー/URLを単一スロット管理化して連続保存・離脱時に即時解放、マグネット/大厄玉の破線配列（setLineDash）と大厄玉4角頂点を事前計算定数化して毎フレームのGC・三角関数演算を削減、挑戦状URLフォールバックの0時またぎ日付参照を統一。全既存機能・保存データ14キー互換維持。
@@ -1917,6 +2014,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
 
+    <!-- Free In-Game Coin Reward Overlay (No billing / No ads) -->
+    <div class="overlay" id="rewardOverlay" hidden>
+      <div class="card">
+        <div class="card-kicker">REWARD SHOP • v1.10</div>
+        <h1>福コインごほうび交換</h1>
+        <p class="lead" id="rewardCoinHeader">🪙 所持福コイン：0枚（課金なし・遊ぶだけで貯まる！）</p>
+        <div class="reward-list" id="rewardList"></div>
+        <p class="tiny-hint">※ すべてゲーム内プレイ報酬のみで解放・外部送信や課金はありません</p>
+        <button type="button" class="btn-primary" id="closeRewardBtn">閉じる</button>
+      </div>
+    </div>
     <!-- Result Image Preview Overlay (LINE WebView safe long-press save) -->
     <div class="overlay" id="imgOverlay" hidden>
       <div class="card">
@@ -1960,7 +2068,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.9.1';
+  const GAME_VERSION = 'v1.10';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -2208,6 +2316,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     resChallengeBanner: $('resChallengeBanner'),
     karutaLine: $('karutaLine'),
     resultHighlightLine: $('resultHighlightLine'),
+    missionResultLine: $('missionResultLine'),
+    missionStrip: $('missionStrip'),
+    coinBalanceText: $('coinBalanceText'),
+    openRewardBtn: $('openRewardBtn'),
+    missionList: $('missionList'),
+    rewardOverlay: $('rewardOverlay'),
+    rewardCoinHeader: $('rewardCoinHeader'),
+    rewardList: $('rewardList'),
+    closeRewardBtn: $('closeRewardBtn'),
+    shotModeBtn: $('shotModeBtn'),
+    shotRestoreHint: $('shotRestoreHint'),
     dateWarnNote: $('dateWarnNote'),
     pngFmtBtn: $('pngFmtBtn'),
     pngThemeBtn: $('pngThemeBtn'),
@@ -2296,6 +2415,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     autoDegradedOnce: false,
     lastRuleType: 'classic',
     bgTheme: 'sunrise',
+    coins: 0,
+    missionsDate: '',
+    missionDone: {},
+    rewardsUnlocked: [],
+    rewardsActive: { confetti: true, rainbow_willow: true, fukuman_seal: true },
   };
   let saisenMsgToday = '';
   let kiteState = { active: false, x: -80, y: 80, vx: 30, cd: 8 };
@@ -2332,6 +2456,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         rulesData.bgTheme = rawR.bgTheme;
         bgTheme = rawR.bgTheme;
         pngTheme = BG_THEME_META[bgTheme].pngId;
+      }
+      const rc = Number(rawR.coins);
+      if (Number.isFinite(rc) && rc >= 0) rulesData.coins = Math.min(999999, Math.floor(rc));
+      if (typeof rawR.missionsDate === 'string') rulesData.missionsDate = rawR.missionsDate.slice(0, 12);
+      if (rawR.missionDone && typeof rawR.missionDone === 'object') {
+        for (const k of Object.keys(rawR.missionDone)) {
+          if (/^[a-z0-9_]{1,20}$/.test(k) && rawR.missionDone[k] === true) rulesData.missionDone[k] = true;
+        }
+      }
+      if (Array.isArray(rawR.rewardsUnlocked)) {
+        rulesData.rewardsUnlocked = rawR.rewardsUnlocked.filter(x => x === 'confetti' || x === 'rainbow_willow' || x === 'fukuman_seal');
+      }
+      if (rawR.rewardsActive && typeof rawR.rewardsActive === 'object') {
+        for (const rk of ['confetti', 'rainbow_willow', 'fukuman_seal']) {
+          if (typeof rawR.rewardsActive[rk] === 'boolean') rulesData.rewardsActive[rk] = rawR.rewardsActive[rk];
+        }
       }
     }
     if (!hasSavedLitePref && rulesData.autoDegradedOnce && perfTier < 2) {
@@ -2479,7 +2619,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     // Try challenge URL pasted from LINE
     const mUrl = text.match(/https?:\/\/[^\s]+/);
     const cleanUrl = mUrl ? mUrl[0].replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
-    const cleanFrag = text.includes('seed=') ? text.replace(/^\?/, '').replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
+    const mFrag = text.match(/\??seed=[^\s]+/);
+    const cleanFrag = mFrag ? mFrag[0].replace(/^\?/, '').replace(/[））」】》〕。、.,!！？?)\]]+$/u, '') : '';
     const urlStr = cleanUrl || (cleanFrag ? `https://x.local/?${cleanFrag}` : '');
     if (urlStr) {
       try {
@@ -2903,7 +3044,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function syncDateWarnNote() {
     if (!ui.dateWarnNote) return;
     const yr = new Date().getFullYear();
-    const bad = yr < 2027 || yr > 2028;
+    const bad = yr < 2026;
     ui.dateWarnNote.hidden = !bad;
     if (bad) ui.dateWarnNote.textContent = '※ 端末の日付を確認してね';
   }
@@ -3015,12 +3156,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const hideSt = st < 1;
       if (ui.streakPill.hidden !== hideSt) ui.streakPill.hidden = hideSt;
       if (!hideSt) {
-        const stTxt = `🔥 ${st}日連続`;
+        const stTxt = st >= 7 ? `🎉 ${st}日連続！` : st >= 3 ? `🔥 ${st}日連続✨` : `🔥 ${st}日連続`;
         if (ui.streakPill.textContent !== stTxt) ui.streakPill.textContent = stTxt;
       }
     }
     if (ui.eventCountdownNote) {
-      const baseEv = `${getGreetingWord()}！ ${getEventCountdownText()}`.trim();
+      const stN = playerStats.streakDays || 0;
+      const stBless = stN >= 7 ? '🎊7日連続おめでとう！ ' : stN >= 3 ? `✨${stN}日連続プレイ感謝！ ` : '';
+      const baseEv = `${stBless}${getGreetingWord()}！ ${getEventCountdownText()}`.trim();
       const evTxt = saisenMsgToday ? `${saisenMsgToday} ｜ ${baseEv}` : baseEv;
       if (ui.eventCountdownNote.textContent !== evTxt) ui.eventCountdownNote.textContent = evTxt;
     }
@@ -4112,6 +4255,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       lastFwSfx = now;
       playTone(150 + Math.random() * 60, 0.18, 'sine', 0.022, 45);
     },
+    willowSparkle() {
+      const now = performance.now();
+      if (ultraLite || feverTimer > 0 || now - lastFwSfx < 350) return;
+      lastFwSfx = now;
+      playTone(1318.51, 0.14, 'sine', 0.018, 987.77);
+    },
     powerup() {
       (ultraLite ? [659.25, 1318.51] : [659.25, 880, 1318.51]).forEach((f, i) => playTone(f, 0.18, 'sine', 0.07, null, i * 0.045));
     },
@@ -5003,6 +5152,162 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     });
   }
 
+  // === v1.10 Daily Mini-Missions & Free In-Game Coin Reward Shop (14-key compatible) ===
+  const MISSION_POOL = [
+    { id: 'catch15',   label: '15個キャッチ',   reward: 30, test: r => r.caught >= 15 },
+    { id: 'combo10',   label: 'コンボ10達成',   reward: 35, test: r => r.combo >= 10 },
+    { id: 'gold2',     label: '金ダルマ2個',    reward: 40, test: r => r.gold >= 2 },
+    { id: 'score2500', label: '2,500点達成',    reward: 30, test: r => r.score >= 2500 },
+    { id: 'dodge1',    label: '大厄1回回避',    reward: 45, test: r => r.dodged >= 1 },
+    { id: 'rush1',     label: 'ラッシュ突入',   reward: 25, test: r => r.rush >= 1 },
+  ];
+  const REWARD_DEFS = [
+    { id: 'confetti',       name: '🎊 金紙吹雪シャワー', cost: 50,  desc: 'ラッシュ＆結果画面で金と紅白の紙吹雪が舞う（超軽量対応）' },
+    { id: 'rainbow_willow', name: '🌈 虹いろ柳花火',     cost: 80,  desc: '「柳」花火が7色レインボーのきらめき配色に変化' },
+    { id: 'fukuman_seal',   name: '🏅 「福満」金箔ハンコ', cost: 120, desc: '結果PNG右下の印が特別金箔の「福満」角印になる' },
+  ];
+  const RAINBOW_WILLOW_PALETTE = ['#ff6b6b', '#ffd76b', '#72efdd', '#90e0ef', '#c084fc', '#ff99c8', '#fff8d6'];
+  function ensureTodayMissions() {
+    const today = getTodayStampKey();
+    if (rulesData.missionsDate !== today) {
+      rulesData.missionsDate = today;
+      rulesData.missionDone = {};
+      saveRulesData();
+    }
+  }
+  function getTodayMissions() {
+    ensureTodayMissions();
+    const seedNum = Number(getDailySeedCode(rulesData.missionsDate)) || 20270101;
+    const start = seedNum % MISSION_POOL.length;
+    return [
+      MISSION_POOL[start],
+      MISSION_POOL[(start + 2) % MISSION_POOL.length],
+      MISSION_POOL[(start + 4) % MISSION_POOL.length],
+    ];
+  }
+  function hasRewardActive(id) {
+    return rulesData.rewardsUnlocked.includes(id) && rulesData.rewardsActive[id] !== false;
+  }
+  function spawnRewardConfetti(originX, originY) {
+    if (!hasRewardActive('confetti')) return;
+    const count = ultraLite ? 6 : liteMode ? 10 : 16;
+    spawnBurst(originX, originY, '#ffd76b', Math.ceil(count * 0.5), 145);
+    spawnBurst(originX, originY, '#ff6b6b', Math.ceil(count * 0.25), 130);
+    spawnBurst(originX, originY, '#fff8eb', Math.max(2, Math.floor(count * 0.25)), 125);
+  }
+  function syncMissionUI() {
+    const list = getTodayMissions();
+    if (ui.coinBalanceText) {
+      ui.coinBalanceText.textContent = `🪙 福コイン ${rulesData.coins.toLocaleString()}枚`;
+    }
+    if (ui.missionList) {
+      ui.missionList.textContent = '';
+      for (const m of list) {
+        const done = Boolean(rulesData.missionDone[m.id]);
+        const pill = document.createElement('span');
+        pill.className = done ? 'mission-pill done' : 'mission-pill';
+        pill.textContent = done ? `✓ ${m.label}` : `${m.label} +${m.reward}`;
+        ui.missionList.appendChild(pill);
+      }
+    }
+  }
+  function evaluateRunMissionsAndCoins() {
+    const list = getTodayMissions();
+    const snap = {
+      caught: caughtCount,
+      combo: maxCombo,
+      gold: runStats.goldDarumaCaught || 0,
+      score,
+      dodged: runStats.ooyakuDodged || 0,
+      rush: rushCount,
+    };
+    let earned = Math.min(20, Math.floor(Math.max(0, score) / 1000));
+    const clearedNow = [];
+    for (const m of list) {
+      if (!rulesData.missionDone[m.id] && m.test(snap)) {
+        rulesData.missionDone[m.id] = true;
+        earned += m.reward;
+        clearedNow.push(m.label);
+      }
+    }
+    rulesData.coins = Math.min(999999, (rulesData.coins || 0) + earned);
+    saveRulesData();
+    syncMissionUI();
+    return { earned, clearedNow };
+  }
+  function renderRewardShop() {
+    if (!ui.rewardCoinHeader || !ui.rewardList) return;
+    ui.rewardCoinHeader.textContent = `🪙 所持福コイン：${rulesData.coins.toLocaleString()}枚（課金なし・遊ぶだけで貯まる！）`;
+    ui.rewardList.textContent = '';
+    for (const r of REWARD_DEFS) {
+      const row = document.createElement('div');
+      row.className = 'reward-item';
+      const info = document.createElement('div');
+      info.className = 'reward-info';
+      const title = document.createElement('strong');
+      title.textContent = r.name;
+      const desc = document.createElement('small');
+      desc.textContent = r.desc;
+      info.appendChild(title);
+      info.appendChild(desc);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const unlocked = rulesData.rewardsUnlocked.includes(r.id);
+      const equipped = unlocked && rulesData.rewardsActive[r.id] !== false;
+      if (unlocked) {
+        btn.className = equipped ? 'reward-action-btn equipped' : 'reward-action-btn owned';
+        btn.textContent = equipped ? '適用中' : 'OFF→ON';
+        btn.addEventListener('click', () => {
+          rulesData.rewardsActive[r.id] = !equipped;
+          saveRulesData();
+          renderRewardShop();
+        });
+      } else {
+        btn.className = 'reward-action-btn';
+        btn.textContent = `交換 ${r.cost}枚`;
+        btn.disabled = rulesData.coins < r.cost;
+        btn.addEventListener('click', () => {
+          if (rulesData.coins < r.cost || rulesData.rewardsUnlocked.includes(r.id)) return;
+          rulesData.coins -= r.cost;
+          rulesData.rewardsUnlocked.push(r.id);
+          rulesData.rewardsActive[r.id] = true;
+          saveRulesData();
+          syncMissionUI();
+          renderRewardShop();
+          queueToast(`🎁 ${r.name} を解放しました！`);
+          sfx.powerup();
+        });
+      }
+      row.appendChild(info);
+      row.appendChild(btn);
+      ui.rewardList.appendChild(row);
+    }
+  }
+  function openRewardShop() {
+    if (!ui.rewardOverlay) return;
+    closeChangelog();
+    closeTrophyDex();
+    renderRewardShop();
+    ui.rewardOverlay.hidden = false;
+  }
+  function closeRewardShop() {
+    if (ui.rewardOverlay) ui.rewardOverlay.hidden = true;
+  }
+  if (ui.openRewardBtn) ui.openRewardBtn.addEventListener('click', openRewardShop);
+  if (ui.closeRewardBtn) ui.closeRewardBtn.addEventListener('click', closeRewardShop);
+  if (ui.rewardOverlay) {
+    ui.rewardOverlay.addEventListener('click', e => {
+      if (e.target === ui.rewardOverlay) closeRewardShop();
+    });
+  }
+  // #97 Shot-mode (hide result buttons cleanly for OS screenshots; zero PNG memory)
+  function setShotMode(on) {
+    document.body.classList.toggle('shot-mode', Boolean(on));
+  }
+  if (ui.shotModeBtn) ui.shotModeBtn.addEventListener('click', () => setShotMode(true));
+  if (ui.shotRestoreHint) ui.shotRestoreHint.addEventListener('click', () => setShotMode(false));
+  syncMissionUI();
+
   // Particles & fireworks
   const FW_PALETTES = [
     ['#ffd76b', '#ff6b6b', '#fff6d6'],
@@ -5030,8 +5335,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   function launchFirework(x, y, power = 1, silent = false) {
     const palSet = FW_THEME_PALETTES[bgTheme] || FW_PALETTES;
-    const palette = palSet[Math.floor(Math.random() * palSet.length)];
     const style = ['ring', 'double', 'willow'][fwStyleIdx++ % 3];
+    const palette = (style === 'willow' && hasRewardActive('rainbow_willow'))
+      ? RAINBOW_WILLOW_PALETTE
+      : palSet[Math.floor(Math.random() * palSet.length)];
     const maxP = getMaxParticles();
     const maxF = getMaxFireworks();
     const budget = maxP - particles.length;
@@ -5060,7 +5367,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         spark: true,
       });
     }
-    if (!silent && mode === 'playing') sfx.firework();
+    if (!silent && mode === 'playing') { if (isWillow) sfx.willowSparkle(); else sfx.firework(); }
   }
 
   function spawnBurst(x, y, color, count = 14, speed = 130) {
@@ -5262,6 +5569,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function startGame() {
     closeChangelog();
     closeTrophyDex();
+    closeRewardShop();
+    setShotMode(false);
     clearHeldInputs();
     if (ruleType !== 'classic') playRule = 'free';
     const cfg = getModeCfg(ruleType);
@@ -5616,12 +5925,30 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ui.nextGoalHint.hidden = false;
       ui.nextGoalHint.textContent = buildNextGoalHint();
     }
+    const mRes = evaluateRunMissionsAndCoins();
+    if (ui.missionResultLine) {
+      const mParts = [`🪙 福コイン +${mRes.earned}枚`];
+      if (mRes.clearedNow.length > 0) mParts.push(`ミッション達成：${mRes.clearedNow.join('・')}`);
+      mParts.push(`合計 ${rulesData.coins.toLocaleString()}枚`);
+      ui.missionResultLine.textContent = mParts.join(' ／ ');
+      ui.missionResultLine.hidden = false;
+    }
+    spawnRewardConfetti(W * 0.5, H * 0.30);
     if (ui.resultHighlightLine) {
       let hl = '';
-      if ((runStats.ooyakuDodged || 0) >= 1) hl = `🌀 ハイライト：大厄ギリ回避 ×${runStats.ooyakuDodged}回！`;
+      if (maxCombo >= 20) hl = `🔥 ハイライト：最大コンボ ${maxCombo}達成！`;
+      else if ((runStats.goldDarumaCaught || 0) >= 5) hl = `🏮 ハイライト：金ダルマ ×${runStats.goldDarumaCaught}個キャッチ！`;
+      else if ((runStats.ooyakuDodged || 0) >= 2) hl = `🌀 ハイライト：大厄ギリ回避 ×${runStats.ooyakuDodged}回！`;
+      else if (rushCount >= 1 && maxCombo >= 10) hl = `✨ ハイライト：ラッシュ突入＆コンボ${maxCombo}！`;
+      else if ((runStats.ooyakuDodged || 0) >= 1) hl = `🌀 ハイライト：大厄ギリ回避 ×${runStats.ooyakuDodged}回！`;
       else if ((runStats.goldDarumaCaught || 0) >= 1) hl = `🏮 ハイライト：金ダルマ ×${runStats.goldDarumaCaught}個キャッチ！`;
       else if (rushCount >= 1) hl = `✨ ハイライト：新春ラッシュ ×${rushCount}回突入！`;
       else if (maxCombo >= 5) hl = `🔥 ハイライト：最大コンボ ${maxCombo}達成！`;
+      if (isNewRecord && prevBest > 0 && score > prevBest) {
+        hl = hl ? `${hl}（自己ベスト+${(score - prevBest).toLocaleString()}点！）` : `🏆 自己ベスト+${(score - prevBest).toLocaleString()}点更新！`;
+      } else if (isNewRecord && prevBest === 0 && score > 0) {
+        hl = hl ? `${hl}（初記録樹立！）` : '🏆 初記録樹立！';
+      }
       ui.resultHighlightLine.hidden = !hl;
       if (hl) ui.resultHighlightLine.textContent = hl;
     }
@@ -5646,8 +5973,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   function backToTitle() {
     clearHeldInputs();
+    setShotMode(false);
+    closeRewardShop();
     mode = 'title';
     paused = false;
+    syncMissionUI();
     syncToastPos();
     hitstopTimer = 0;
     zoomPunch = 0;
@@ -5813,14 +6143,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let activePngCancel = null;
   let pendingRevokeTimer = 0;
   let pendingRevokeUrl = '';
-  function flushPendingRevoke() {
+  let pendingRevokeStartedAt = 0;
+  function flushPendingRevoke(force = true) {
     if (pendingRevokeTimer) {
       clearTimeout(pendingRevokeTimer);
       pendingRevokeTimer = 0;
     }
-    if (pendingRevokeUrl) {
+    if (pendingRevokeUrl && (force || Date.now() - pendingRevokeStartedAt >= 1500)) {
       try { URL.revokeObjectURL(pendingRevokeUrl); } catch (_) {}
       pendingRevokeUrl = '';
+      pendingRevokeStartedAt = 0;
     }
   }
   function cancelPendingPngBlob() {
@@ -5983,12 +6315,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       g.beginPath(); g.moveTo(316, 224); g.lineTo(404, 224);
       g.lineTo(438, 268); g.lineTo(394, 258); g.lineTo(360, 274); g.lineTo(326, 258); g.lineTo(282, 268);
       g.closePath(); g.fill();
-      // #83 Moonlight rim line on night / snow Fuji
+      // #83 / R102 Moonlight rim line matches exact mountain contour (already clipped inside inner gold frame)
       if (pngTheme === 'night' || pngTheme === 'snow') {
-        g.strokeStyle = pngTheme === 'night' ? 'rgba(186,220,255,0.72)' : 'rgba(255,255,255,0.78)';
-        g.lineWidth = 1.6;
-        g.beginPath(); g.moveTo(38, 344); g.quadraticCurveTo(210, 304, 316, 224);
-        g.lineTo(404, 224); g.quadraticCurveTo(510, 304, cw - 38, 344);
+        g.strokeStyle = pngTheme === 'night' ? 'rgba(186,220,255,0.78)' : 'rgba(255,255,255,0.82)';
+        g.lineWidth = 1.8;
+        g.beginPath(); g.moveTo(0, 354); g.quadraticCurveTo(210, 304, 316, 224);
+        g.lineTo(404, 224); g.quadraticCurveTo(510, 304, cw, 354);
         g.stroke();
       }
 
@@ -6139,21 +6471,33 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         g.restore();
       }
       // #58 / R56: Tilted vermilion zodiac hanko stamp at bottom-right (includes 厄 branch + sans-serif fallback)
-      const hankoChar = (lastOmikuji && lastOmikuji.rare) ? '神'
+      const isFukumanSeal = hasRewardActive('fukuman_seal');
+      const hankoChar = isFukumanSeal ? '福満'
+        : (lastOmikuji && lastOmikuji.rare) ? '神'
         : isKyou ? '厄'
         : (lastChallengeBeaten || score >= 5200) ? '福'
         : score >= 1500 ? '吉' : '未';
+      // #95 theme-aware hanko colors (gold foil seal if reward equipped)
+      const hankoColor = isFukumanSeal ? '#ffe066'
+        : pngTheme === 'snow' ? '#58a6ff'
+        : pngTheme === 'shrine' ? '#e63946'
+        : pngTheme === 'night' ? '#ff6b6b'
+        : '#d62839';
+      const hankoBg = isFukumanSeal ? 'rgba(255,215,107,0.22)'
+        : pngTheme === 'snow' ? 'rgba(42,111,151,0.18)'
+        : pngTheme === 'shrine' ? 'rgba(181,23,46,0.20)'
+        : 'rgba(201,42,62,0.12)';
       g.save();
       g.translate(cw - 92, 892);
       g.rotate(-0.14);
-      g.fillStyle = 'rgba(201,42,62,0.12)';
-      g.strokeStyle = '#d62839';
-      g.lineWidth = 3.5;
+      g.fillStyle = hankoBg;
+      g.strokeStyle = isFukumanSeal || pngTheme === 'shrine' ? '#ffd76b' : hankoColor;
+      g.lineWidth = isFukumanSeal ? 4 : 3.5;
       g.beginPath();
-      if (g.roundRect) g.roundRect(-24, -24, 48, 48, 6); else g.rect(-24, -24, 48, 48);
+      if (g.roundRect) g.roundRect(-26, -26, 52, 52, 7); else g.rect(-26, -26, 52, 52);
       g.fill(); g.stroke();
-      g.fillStyle = '#d62839';
-      g.font = '900 28px "Hiragino Sans","Noto Sans JP",sans-serif';
+      g.fillStyle = hankoColor;
+      g.font = isFukumanSeal ? '900 20px "Hiragino Sans","Noto Sans JP",sans-serif' : '900 28px "Hiragino Sans","Noto Sans JP",sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText(hankoChar, 0, 1);
@@ -6184,13 +6528,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         a.download = fileName;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         if (isBlob) {
-          flushPendingRevoke();
+          flushPendingRevoke(true);
           pendingRevokeUrl = url;
+          pendingRevokeStartedAt = Date.now();
           pendingRevokeTimer = setTimeout(() => {
             pendingRevokeTimer = 0;
             if (pendingRevokeUrl) {
               try { URL.revokeObjectURL(pendingRevokeUrl); } catch (_) {}
               pendingRevokeUrl = '';
+              pendingRevokeStartedAt = 0;
             }
           }, 10000);
         }
@@ -6391,6 +6737,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       rushCount++;
       nextRushAt += 30;
       sfx.powerup();
+      spawnRewardConfetti(W * 0.5, H * 0.34);
       queueToast('🏮 金ダルマラッシュ！金ダルマ＆金袋が増量！');
       addText(W / 2, H * 0.26, '金ダルマラッシュ！', '#ffe066', 25);
       ui.bottomStatus.textContent = '🏮 金ダルマラッシュ開催中！フィーバー中は2.5倍！';
@@ -7633,6 +7980,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       feverPulseTimer = 0;
       clearTimeout(audioRetryTimer);
       audioRetryTimer = 0;
+      clearTimeout(rankClearTimer);
+      rankClearTimer = 0;
+      if (rankClearArmed) {
+        rankClearArmed = false;
+        if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
+      }
       cancelPendingPngBlob();
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
@@ -7667,8 +8020,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     feverPulseTimer = 0;
     clearTimeout(audioRetryTimer);
     audioRetryTimer = 0;
+    clearTimeout(rankClearTimer);
+    rankClearTimer = 0;
+    if (rankClearArmed) {
+      rankClearArmed = false;
+      if (ui.rankClearBtn) ui.rankClearBtn.textContent = '🗑 友達記録を消去';
+    }
     cancelPendingPngBlob();
-    flushPendingRevoke();
+    flushPendingRevoke(false);
     closeImgPreview();
     clearToast(true);
     releaseAudioNodes();
