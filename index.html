@@ -1317,13 +1317,16 @@ html.lite-mode .achieve-toast{box-shadow:none}
 }
 /* v1.5 Daily & Challenge URL, Mood Chips, Random Coord, Set Indicator */
 .rule-row{
-  display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;
-  margin:0 0 8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;
+  margin:7px 0 8px;
 }
 .rule-chip{
-  border:1px solid rgba(255,215,107,.28);background:rgba(255,255,255,.06);
-  color:#ffe3a8;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;
-  cursor:pointer;line-height:1.25;transition:background .15s,border-color .15s;
+  flex:1 1 0;max-width:170px;min-width:0;min-height:40px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,215,107,.32);background:rgba(255,255,255,.07);
+  color:#ffe3a8;border-radius:999px;padding:8px 10px;font-size:12.5px;font-weight:800;
+  cursor:pointer;line-height:1.2;white-space:nowrap;touch-action:manipulation;
+  transition:background .15s,border-color .15s;
 }
 .rule-chip.active{
   background:linear-gradient(135deg,#c92a3e,#f59e0b);
@@ -1444,7 +1447,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 .rank-empty{font-size:11px;color:#cbb8df;padding:14px 6px;text-align:center}
 .event-mini-note{margin:3px 0 0;font-size:10px;color:#f3dec0;opacity:.9}
 .mode-type-row{
-  display:flex;gap:5px;justify-content:center;margin:5px 0 2px;flex-wrap:wrap;
+  display:flex;gap:6px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap;
 }
 .mtype-chip{
   border:1px solid rgba(255,215,107,.32);background:rgba(255,255,255,.06);
@@ -1470,12 +1473,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   color:#ffe9a8;border-radius:9px;padding:5px 8px;font-size:10.5px;font-weight:800;cursor:pointer;flex:0 0 auto;
 }
 @media(max-width:420px){
-  .rule-chip{font-size:10.5px;padding:4px 8px}
+  .rule-chip{font-size:11.5px;padding:8px 4px;gap:3px;min-height:40px}
   .challenge-banner{font-size:10.5px;padding:4px 8px}
   .mood-chip{font-size:10px;padding:3px 7px}
   .dex-tab{font-size:10px;padding:5px 2px}
   .title-actions-row{gap:4px}
   .title-actions-row .btn-secondary{padding:7px 2px;font-size:10.5px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .rule-row{margin:4px 0;gap:5px}
+  .rule-chip{min-height:28px;padding:3px 8px;font-size:10.5px}
 }
 </style>
 </head>
@@ -1490,7 +1497,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.7</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.7.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1533,7 +1540,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.7</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.7.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span><button type="button" class="saisen-btn" id="saisenBtn" aria-label="1日1回のお賽銭タントン">🪙 お賽銭</button></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績21種・おみくじ7種・装い13種</strong>・新ルール3種！</p>
 
@@ -1691,7 +1698,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.7</div>
+        <div class="card-kicker">COLLECTION DEX • v1.7.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1775,9 +1782,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.7</div>
+        <div class="card-kicker">UPDATE LOG • v1.7.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.7.1（スマホ操作性R79改善＆軽量描画/安全性パッチ）</strong>
+            タイトル画面の「フリー」「きょうの挑戦」ボタンのタップ領域を拡大（最小高さ40px・横幅拡大・上下余白拡大）しスマホでの誤タップを解消（R79）。あわせて軽量・超軽量時の浮動テキスト暗色1px影を2パス描画化してfillStyle切替を削減、自動超軽量降格の遅延タイマーを管理・停止時クリアしてバックグラウンド復帰時の競合を防止。全既存機能・保存データ14キー互換維持。
+          </li>
           <li class="log-item">
             <strong>v1.7（第7弾・新ルール「30秒スプリント＆サバイバル」＋レビュー全修正）</strong>
             通常・⚡30秒スプリント・🛡サバイバル（ライフ3耐久・経過時間記録）の3形式を追加し、専用ベスト（<code>akeome2027_rules_v17</code>）と専用称号3種（全21種）を搭載！あわせて順位表の直上あと◯点表示（#67）、1日1回のお賽銭タントン（#68）、PNG正方形1080×1080切替（#69／超軽量時は720×720）、フィーバー終了音＆通常時ワンショット金枠パルス（#70）、動作診断1行コピー（#71）、残り10秒ベスト射程表示（#72）、新春かるた風1句（#73）、高空のときどき和凧（#74・超軽量OFF）を追加。さらにR70-R78（トーストsafe-area＆切替飛び防止、順位コード未入力案内、軽量浮動テキスト暗色1px影、超軽量雲重なり修正、20fps時dt整合、reapVoicesのosc.stop、pageshow復帰リセット、自動降格処理の次フレーム分散、非表示トースト残時間管理）を全件反映。
@@ -1892,7 +1903,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
   const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAME_VERSION = 'v1.7';
+  const GAME_VERSION = 'v1.7.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
@@ -1900,6 +1911,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   // 0 = normal, 1 = lite, 2 = ultra-lite (saved in LITE_KEY as '0'/'1'/'2' for full compatibility)
   let perfTier = (IS_LINE || IS_ANDROID_WV) ? 2 : (IS_INAPP || LOW_MEM_DEVICE || PREFERS_REDUCED_MOTION) ? 1 : 0;
   let autoDegraded = false;
+  let autoDegradeTimer = 0;
   let slowFrameStreak = 0;
   let slowFrameAvgMs = 16;
   try {
@@ -4028,6 +4040,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   if (ui.liteBtn) {
     ui.liteBtn.addEventListener('click', () => {
       autoDegraded = false;
+      clearTimeout(autoDegradeTimer);
+      autoDegradeTimer = 0;
       slowFrameStreak = 0;
       perfTier = (perfTier + 1) % 3;
       try { localStorage.setItem(LITE_KEY, String(perfTier)); } catch (_) {}
@@ -6886,6 +6900,21 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
       let lastFontSize = -1;
       let lastTextAlpha = 1;
+      let lastTextColor = '';
+      if (liteMode) {
+        // R72 2-pass shadow: set dark shadow fillStyle once to minimize WebView state churn
+        ctx.fillStyle = 'rgba(18,8,30,0.85)';
+        for (const t of floatingTexts) {
+          const rawA = clamp(t.life / t.maxLife, 0, 1);
+          const a = rawA < 0.4 ? 0.45 : rawA < 0.75 ? 0.8 : 1;
+          if (lastTextAlpha !== a) { lastTextAlpha = a; ctx.globalAlpha = a; }
+          if (lastFontSize !== t.size) { lastFontSize = t.size; ctx.font = `900 ${t.size}px sans-serif`; }
+          if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
+          const halfW = Math.min(W * 0.45, t.textHalf);
+          const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
+          ctx.fillText(t.text, tx + 1, t.y + 1);
+        }
+      }
       for (const t of floatingTexts) {
         const rawA = clamp(t.life / t.maxLife, 0, 1);
         const a = rawA < 0.4 ? 0.45 : rawA < 0.75 ? 0.8 : 1;
@@ -6902,12 +6931,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
         if (!liteMode) {
           ctx.strokeText(t.text, tx, t.y);
-        } else {
-          // R72: lightweight 1px dark shadow for contrast over bright sun/gold bg
-          ctx.fillStyle = 'rgba(18,8,30,0.85)';
-          ctx.fillText(t.text, tx + 1, t.y + 1);
         }
-        ctx.fillStyle = t.color;
+        if (lastTextColor !== t.color) {
+          lastTextColor = t.color;
+          ctx.fillStyle = t.color;
+        }
         ctx.fillText(t.text, tx, t.y);
       }
       if (lastTextAlpha !== 1) ctx.globalAlpha = 1;
@@ -6977,7 +7005,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         clearGlowSprites();
         queueToast('🛡 安定動作のため超軽量モードへ切替');
         // R77: defer pool/canvas resize work to next tick to avoid a double stall
-        setTimeout(() => {
+        clearTimeout(autoDegradeTimer);
+        autoDegradeTimer = setTimeout(() => {
+          autoDegradeTimer = 0;
+          if (document.hidden || ctxLost) return;
           initPetals();
           initStars();
           resize(true);
@@ -7010,6 +7041,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       flushTitles();
       clearTimeout(resizeDebounceTimer);
       resizeDebounceTimer = 0;
+      clearTimeout(autoDegradeTimer);
+      autoDegradeTimer = 0;
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
       reapVoices(true);
@@ -7030,6 +7063,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     flushTitles();
     clearTimeout(resizeDebounceTimer);
     resizeDebounceTimer = 0;
+    clearTimeout(autoDegradeTimer);
+    autoDegradeTimer = 0;
     closeImgPreview();
     clearToast(true);
     releaseAudioNodes();
