@@ -161,9 +161,11 @@ body{
 }
 #scoreVal{color:var(--gold)}
 #timeVal.urgent{color:#ff7b7b;animation:pulse 0.55s ease-in-out infinite alternate}
-#timeVal.urgent-pop{animation:timeBounce 0.36s ease-out}
+#timeVal.urgent-pop-a{animation:timeBounceA 0.36s ease-out}
+#timeVal.urgent-pop-b{animation:timeBounceB 0.36s ease-out}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
-@keyframes timeBounce{0%{transform:scale(1.38)}100%{transform:scale(1)}}
+@keyframes timeBounceA{0%{transform:scale(1.36)}100%{transform:scale(1)}}
+@keyframes timeBounceB{0%{transform:scale(1.36)}100%{transform:scale(1)}}
 
 /* Fever bar */
 .fever-strip{
@@ -194,22 +196,21 @@ body{
 }
 .fever-fill{
   height:100%;
-  width:0%;
+  width:100%;
   border-radius:999px;
   background:linear-gradient(90deg,#f59e0b,#ffd76b,#ff5e78);
   box-shadow:0 0 12px rgba(255,215,107,0.65);
-  transition:width 0.12s ease-out;
+  transform-origin:left center;
+  transform:scaleX(0);
 }
 .fever-strip.active .fever-fill{
-  background:linear-gradient(90deg,#fff3a1,#ff5e78,#ffd76b,#fff3a1);
-  background-size:200% 100%;
-  animation:shimmer 0.6s linear infinite;
+  background:linear-gradient(90deg,#fff3a1,#ff7b7b,#ffd76b);
+  animation:none;
 }
 .fever-strip.active .fever-label{
   color:#fff2a8;
   text-shadow:0 0 10px rgba(255,190,60,0.9);
 }
-@keyframes shimmer{from{background-position:0 0}to{background-position:200% 0}}
 .best-mini{
   flex:0 0 auto;
   font-size:10px;
@@ -232,6 +233,7 @@ body{
   display:block;
   width:100%;
   height:100%;
+  contain:layout paint;
 }
 
 /* Overlay */
@@ -274,8 +276,19 @@ html.lite-mode .card{
   -webkit-user-select:auto;
 }
 html.lite-mode .fever-fill{box-shadow:none}
+html.lite-mode .fever-strip.active .fever-fill{animation:none;background:#ffd76b;background-size:100% 100%}
 html.lite-mode .fever-strip.active .fever-label{text-shadow:none}
+html.lite-mode #timeVal.urgent{animation:none}
+html.lite-mode .btn-primary,html.lite-mode .mode-btn.active,html.lite-mode .brand-badge{box-shadow:none}
+html.lite-mode .btn-primary:hover{filter:none}
 html.lite-mode .card h1{text-shadow:0 2px 0 #8d1a38}
+html.ultra-lite .overlay{background:rgba(10,6,24,0.82)}
+html.ultra-lite .card{background:#181030;box-shadow:none}
+html.ultra-lite .card h1{text-shadow:none}
+html.ultra-lite #timeVal.urgent-pop-a,html.ultra-lite #timeVal.urgent-pop-b{animation:none}
+html.ultra-lite .omikuji-slip.pulse{animation:none}
+html.ultra-lite .fever-fill{background:#f59e0b}
+html.ultra-lite .fever-strip.active .fever-fill{background:#ffe066}
 .lite-btn{
   padding:4px 8px;
   font-size:10.5px;
@@ -922,9 +935,10 @@ html.lite-mode .achieve-toast{box-shadow:none}
 }
 .best-progress-fill{
   height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#ffd76b,#ff9f43);
-  transition:width 0.14s linear;
+  width:100%;
+  background:#ffd76b;
+  transform-origin:left center;
+  transform:scaleX(0);
 }
 .best-progress-wrap.surpassed .best-progress-fill{
   background:linear-gradient(90deg,#ffe66d,#ff6b6b,#72efdd);
@@ -1436,7 +1450,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6</button>
+      <button type="button" class="icon-btn ver-btn" id="changelogBtn" aria-label="更新履歴を表示">v1.6.1</button>
       <button type="button" class="icon-btn lite-btn" id="liteBtn" aria-pressed="false" aria-label="軽量モード切替">軽OFF</button>
       <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="サウンド切替">
         <span id="soundIcon">🔊</span><span id="soundText" class="sound-label">音ON</span>
@@ -1479,7 +1493,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Title Overlay -->
     <div class="overlay" id="titleOverlay">
       <div class="card">
-        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
+        <div class="card-kicker" id="titleKicker">2027 • 令和9年 • 丁未 <span class="mode-pill">v1.6.1</span><span class="streak-pill" id="streakPill" hidden>🔥 1日連続</span></div>
         <h1>あけおめ！<em>初日の出</em><br>キャッチャー</h1>
         <p class="lead">もこもこ羊をきせかえて縁起物キャッチ！<br><strong>実績18種・おみくじ7種・装い13種</strong>を集めよう。</p>
 
@@ -1630,7 +1644,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Trophy / Achievement Dex Overlay -->
     <div class="overlay" id="trophyOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">COLLECTION DEX • v1.6</div>
+        <div class="card-kicker">COLLECTION DEX • v1.6.1</div>
         <h1 id="dexHeading">実績図鑑＆スタンプ帳</h1>
         <div class="dex-tabs" role="tablist" aria-label="図鑑切替">
           <button type="button" class="dex-tab active" id="tabTrophyBtn" role="tab" aria-selected="true">🏆 実績</button>
@@ -1713,9 +1727,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     <!-- Changelog Overlay -->
     <div class="overlay" id="changelogOverlay" hidden>
       <div class="card">
-        <div class="card-kicker">UPDATE LOG • v1.6</div>
+        <div class="card-kicker">UPDATE LOG • v1.6.1</div>
         <h1>更新履歴</h1>
         <ul class="log-list">
+          <li class="log-item">
+            <strong>v1.6.1（実機クラッシュ対策・超軽量モードパッチ）</strong>
+            Android WebView（LINE含む）でのプレイ中・フィーバー中クラッシュを徹底対策！3段階の品質切替（軽OFF/軽ON/超軽）と汎用WebView・低メモリ端末の自動軽量判定、フレーム遅延時の自動安全降格を導入。フィーバーゲージのscaleX化・非コンポジタshimmer廃止・強制リフロー廃止・毎フレームnew Date()/toLocaleString()削減、アイテム上限・オフスクリーンCanvas nullガード・VRAM削減・Web Audio masterGain統合/resume連打防止/個別setTimeout廃止/フィーバー中発音抑制、実績解除のまとめ保存を実施。全既存機能・保存データ13キー互換維持。
+          </li>
           <li class="log-item">
             <strong>v1.6（第6弾・クラス順位表＆挑戦状フェア化）</strong>
             端末内完結の「ローカル順位表（第4タブ）」を追加！結果画面の「順位コードコピー」（または挑戦状URL貼付）で友達の記録を取り込み、難易度別の比較・上位5件コピー・ワンタップ再挑戦ができます（外部送信ゼロ・XSS完全対策）。あわせて挑戦状クリア時の紅白金紙吹雪＆PNG「勝」リボン（#59）、同条件で再挑戦（#61）、本日ベスト差HUD（#62）、連続プレイ日数（#63）、日付別あいさつ＆行事カウントダウン（#52/#64）、「自分 vs 相手」比較バー（#65）、挑戦状専用ひと言挑発チップ（#66）を追加。さらにR47-R59（挑戦状URLに難易度m付与で公平化、日替ベスト難易度別化、0時またぎ開始日基準保存、PNG離脱ガード＆拍木SE/羊輪郭/落款厄分岐/括弧2連解消/気分チップPNG反映）を全件反映。
@@ -1809,23 +1827,44 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const DAILY_KEY = 'akeome2027_daily_v15';
   const RANK_KEY = 'akeome2027_rank_v16';
   const MAX_RANK_ENTRIES = 30;
-  const IS_LINE = /Line\//i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const IS_INAPP = /Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
-  const GAME_VERSION = 'v1.6';
+  const _UA = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  const IS_LINE = /\bLine[\/\s]/i.test(_UA);
+  const IS_ANDROID_WV = /Android/i.test(_UA) && (/;\s*wv\b|\bwv\b|Version\/\d+\.\d+.*Chrome\//i.test(_UA));
+  const IS_INAPP = IS_LINE || IS_ANDROID_WV || /Instagram|FBAN|FBAV|Twitter|MicroMessenger|\bwv\b/i.test(_UA);
+  const LOW_MEM_DEVICE = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+  const PREFERS_REDUCED_MOTION = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAME_VERSION = 'v1.6.1';
   const FEVER_GOAL = 100;
   const FEVER_DURATION = 7.0;
   const MAGNET_DURATION = 6.0;
   const SLOW_DURATION = 5.0;
-  let liteMode = IS_LINE;
+  // 0 = normal, 1 = lite, 2 = ultra-lite (saved in LITE_KEY as '0'/'1'/'2' for full compatibility)
+  let perfTier = (IS_LINE || IS_ANDROID_WV) ? 2 : (IS_INAPP || LOW_MEM_DEVICE || PREFERS_REDUCED_MOTION) ? 1 : 0;
+  let autoDegraded = false;
+  let slowFrameStreak = 0;
+  let slowFrameAvgMs = 16;
   try {
     const savedLite = localStorage.getItem(LITE_KEY);
-    if (savedLite === '1') liteMode = true;
-    else if (savedLite === '0') liteMode = false;
+    if (savedLite === '2') perfTier = 2;
+    else if (savedLite === '1') perfTier = 1;
+    else if (savedLite === '0') perfTier = 0;
   } catch (_) {}
-  const getMaxParticles = () => (liteMode ? 70 : 180);
-  const getMaxFireworks = () => (liteMode ? 4 : 10);
-  const getMaxTexts = () => (liteMode ? 10 : 16);
-  const getMaxVoices = () => (liteMode ? 6 : 12);
+  const getEffectiveTier = () => (autoDegraded ? 2 : perfTier);
+  let liteMode = getEffectiveTier() >= 1;
+  let ultraLite = getEffectiveTier() >= 2;
+  const refreshTierFlags = () => {
+    const t = getEffectiveTier();
+    liteMode = t >= 1;
+    ultraLite = t >= 2;
+  };
+  const getMaxParticles = () => (ultraLite ? 26 : liteMode ? 48 : 120);
+  const getMaxFireworks = () => (ultraLite ? 2 : liteMode ? 3 : 8);
+  const getMaxTexts = () => (ultraLite ? 5 : liteMode ? 8 : 14);
+  const getMaxItems = () => (ultraLite ? 12 : liteMode ? 18 : 28);
+  const getMaxVoices = (inFever = false) => {
+    const base = ultraLite ? 3 : liteMode ? 4 : 8;
+    return inFever ? Math.max(2, base - (liteMode ? 1 : 2)) : base;
+  };
 
   const MODES = {
     relaxed: {
@@ -1870,7 +1909,22 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   ];
 
   const canvas = document.getElementById('gameCanvas');
-  const ctx = canvas.getContext('2d');
+  let ctx = null;
+  let ctxLost = false;
+  try { ctx = canvas.getContext('2d', { alpha: false }); } catch (_) {}
+  if (!ctx) ctx = canvas.getContext('2d');
+  canvas.addEventListener('contextlost', e => {
+    e.preventDefault();
+    ctxLost = true;
+    clearCaches();
+    stopLoop();
+  });
+  canvas.addEventListener('contextrestored', () => {
+    ctxLost = false;
+    try { ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d'); } catch (_) {}
+    resize();
+    if (!paused && !document.hidden) startLoop();
+  });
   const arena = document.getElementById('arena');
 
   const $ = id => document.getElementById(id);
@@ -2015,6 +2069,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let bestByMode = { relaxed: 0, normal: 0, hot: 0 };
   let currentModeId = 'normal';
   let unlockedTitles = [];
+  let titlesDirty = false;
+  function flushTitles(force = false) {
+    if (!force && !titlesDirty) return;
+    titlesDirty = false;
+    try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
+  }
   let savedNick = '';
   let selectedGoal = 'none';
   let playerStats = {
@@ -2494,12 +2554,18 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function saveStats() {
     try { localStorage.setItem(STATS_KEY, JSON.stringify(playerStats)); } catch (_) {}
   }
-  function getTodayStampKey() {
-    const now = new Date();
+  let _cachedDayKey = '';
+  let _cachedDayTs = 0;
+  function getTodayStampKey(forceFresh = false) {
+    const nowMs = Date.now();
+    if (!forceFresh && _cachedDayKey && nowMs - _cachedDayTs < 10000) return _cachedDayKey;
+    const now = new Date(nowMs);
     const y = now.getFullYear();
     const m = String(now.getMonth() + 1).padStart(2, '0');
     const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    _cachedDayKey = `${y}-${m}-${d}`;
+    _cachedDayTs = nowMs;
+    return _cachedDayKey;
   }
   function recordDailyStamp() {
     const key = getTodayStampKey();
@@ -3345,8 +3411,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const def = TITLE_DEFS.find(d => d.id === id);
     if (!def) return false;
     unlockedTitles.push(id);
+    titlesDirty = true;
     syncWardrobeCache();
-    try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
     queueToast(`${def.icon} 実績解除！ ${def.name}`);
     sfx.achievement();
     return true;
@@ -3405,13 +3471,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (e.target === ui.changelogOverlay) closeChangelog();
   });
 
-  // Sound engine (procedural Web Audio, zero external files)
+  // Sound engine (procedural Web Audio, zero external files, hardened for Android WebView)
   const PENTATONIC = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
   let audioCtx = null;
+  let masterGain = null;
+  let audioDisabled = false;
+  let audioFailCount = 0;
   let soundOn = true;
   let activeVoices = 0;
+  const activeVoiceList = [];
+  let lastResumeAttempt = 0;
   let lastCatchSfx = 0;
   let lastFwSfx = 0;
+  let lastAchieveSfx = 0;
   try {
     const savedSound = localStorage.getItem(SOUND_KEY);
     if (savedSound === '0') soundOn = false;
@@ -3423,48 +3495,97 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   syncSoundBtn();
 
-  function ensureAudio() {
-    if (!soundOn) return null;
+  function reapVoices(forceAll = false) {
+    if (!activeVoiceList.length) return;
+    const nowMs = performance.now();
+    for (let i = activeVoiceList.length - 1; i >= 0; i--) {
+      const v = activeVoiceList[i];
+      if (forceAll || nowMs >= v.expireMs) {
+        activeVoiceList.splice(i, 1);
+        v.release();
+      }
+    }
+  }
+
+  function releaseAudioNodes() {
+    reapVoices(true);
+    activeVoices = 0;
+    try { if (masterGain) masterGain.disconnect(); } catch (_) {}
+    masterGain = null;
+  }
+
+  function ensureAudio(allowResume = false) {
+    if (!soundOn || audioDisabled) return null;
     try {
       if (!audioCtx || audioCtx.state === 'closed') {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          audioCtx = new AC();
-          activeVoices = 0;
-        }
+        if (!AC) return null;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.9;
+        masterGain.connect(audioCtx.destination);
+        activeVoices = 0;
+        activeVoiceList.length = 0;
+        audioCtx.onstatechange = () => {
+          if (!audioCtx || audioCtx.state !== 'running') {
+            reapVoices(true);
+            activeVoices = 0;
+          }
+        };
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+      if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+        const nowMs = performance.now();
+        if (allowResume && nowMs - lastResumeAttempt > 1500) {
+          lastResumeAttempt = nowMs;
+          audioCtx.resume().catch(() => {});
+        }
       }
       return audioCtx;
     } catch (_) {
+      audioFailCount++;
+      if (audioFailCount >= 3) audioDisabled = true;
       return null;
     }
   }
 
   function playTone(freq, dur, type = 'triangle', gainPeak = 0.09, slideTo = null, delay = 0, priority = 0) {
-    const ac = ensureAudio();
-    const boost = priority === true ? 1 : (Number(priority) || 0);
-    const limit = getMaxVoices() + boost;
-    if (!ac || ac.state !== 'running' || activeVoices >= limit) return;
+    if (!soundOn || audioDisabled) return;
+    const ac = audioCtx;
+    if (!ac || ac.state !== 'running' || !masterGain) return;
+    const inFever = mode === 'playing' && feverTimer > 0;
+    const boost = Math.min(1, priority === true ? 1 : (Number(priority) || 0));
+    const limit = getMaxVoices(inFever) + boost;
+    reapVoices(false);
+    if (activeVoices >= limit) return;
     let osc = null;
     let g = null;
-    let safetyTimer = 0;
     let released = false;
+    const entry = { expireMs: 0, release: null };
     const release = () => {
       if (released) return;
       released = true;
-      clearTimeout(safetyTimer);
       activeVoices = Math.max(0, activeVoices - 1);
-      try { if (osc) osc.disconnect(); } catch (_) {}
-      try { if (g) g.disconnect(); } catch (_) {}
+      const idx = activeVoiceList.indexOf(entry);
+      if (idx >= 0) activeVoiceList.splice(idx, 1);
+      if (osc) {
+        try { osc.onended = null; } catch (_) {}
+        try { osc.disconnect(); } catch (_) {}
+        osc = null;
+      }
+      if (g) {
+        try { g.disconnect(); } catch (_) {}
+        g = null;
+      }
     };
+    entry.release = release;
     try {
       const safeDelay = delay === 0 ? 0.005 : delay;
       const now = ac.currentTime + safeDelay;
+      entry.expireMs = performance.now() + Math.ceil((safeDelay + dur + 0.35) * 1000);
       osc = ac.createOscillator();
       g = ac.createGain();
       activeVoices++;
+      activeVoiceList.push(entry);
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
       if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
@@ -3472,12 +3593,13 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       g.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
       g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(g);
-      g.connect(ac.destination);
+      g.connect(masterGain);
       osc.onended = release;
-      safetyTimer = setTimeout(release, Math.ceil((safeDelay + dur + 0.25) * 1000));
       osc.start(now);
       osc.stop(now + dur + 0.03);
     } catch (_) {
+      audioFailCount++;
+      if (audioFailCount >= 3) audioDisabled = true;
       release();
     }
   }
@@ -3485,84 +3607,87 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   const sfx = {
     catch(combo) {
       const now = performance.now();
-      if (now - lastCatchSfx < 38) return;
+      const cd = ultraLite ? 100 : liteMode ? 70 : 45;
+      if (now - lastCatchSfx < cd) return;
       lastCatchSfx = now;
       const f = PENTATONIC[Math.min(combo, PENTATONIC.length - 1)];
-      playTone(f, 0.19, 'triangle', 0.09);
-      if (!liteMode) playTone(f * 2, 0.14, 'sine', 0.035, null, 0.01);
+      playTone(f, 0.17, 'triangle', 0.09);
+      if (!liteMode && feverTimer <= 0) playTone(f * 2, 0.12, 'sine', 0.032, null, 0.01);
     },
     rare() {
-      [587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
-        playTone(f, 0.28, 'sine', 0.075, null, i * 0.045);
-      });
+      const notes = liteMode ? [587.33, 987.77, 1567.98] : [587.33, 783.99, 987.77, 1174.66, 1567.98];
+      notes.forEach((f, i) => playTone(f, 0.25, 'sine', 0.075, null, i * 0.05));
     },
     sheep() {
-      // Single 5-note festive jingle (avoids overlap with fever SFX)
-      playTone(130.81, 0.26, 'sine', 0.14, 65, 0);
-      [587.33, 783.99, 1174.66, 1567.98].forEach((f, i) => {
-        playTone(f, 0.34, 'triangle', 0.075, null, 0.04 + i * 0.055);
-      });
+      playTone(130.81, 0.24, 'sine', 0.13, 65, 0);
+      const notes = ultraLite ? [783.99, 1567.98] : liteMode ? [587.33, 1174.66, 1567.98] : [587.33, 783.99, 1174.66, 1567.98];
+      notes.forEach((f, i) => playTone(f, 0.3, 'triangle', 0.07, null, 0.045 + i * 0.06));
     },
     heal() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.07, null, i * 0.055));
+      const notes = ultraLite ? [523.25, 1046.5] : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => playTone(f, 0.2, 'triangle', 0.07, null, i * 0.055));
     },
     fever() {
-      playTone(110, 0.28, 'sine', 0.16, 62, 0);
-      playTone(135, 0.34, 'sine', 0.18, 68, 0.12);
-      [587.33, 880, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.065, null, 0.18 + i * 0.05));
+      playTone(110, 0.26, 'sine', 0.15, 62, 0, true);
+      const notes = ultraLite ? [880, 1567.98] : liteMode ? [587.33, 1174.66, 1567.98] : [587.33, 880, 1174.66, 1567.98];
+      notes.forEach((f, i) => playTone(f, 0.34, 'triangle', 0.065, null, 0.14 + i * 0.055));
     },
     hit() {
-      playTone(195, 0.22, 'triangle', 0.1, 72, 0);
-      playTone(108, 0.28, 'sine', 0.12, 48, 0.03);
+      playTone(195, 0.2, 'triangle', 0.1, 72, 0, true);
+      if (!ultraLite) playTone(108, 0.24, 'sine', 0.11, 48, 0.03);
     },
     nearMiss() {
-      playTone(987.77, 0.1, 'sine', 0.055, 1318.51, 0, true);
+      playTone(987.77, 0.09, 'sine', 0.052, 1318.51, 0, true);
     },
     countdownBell(n) {
-      // R31/R32: resolve final bell to D4 (293.66Hz) with extra priority headroom for harmonics
       const base = n === 1 ? 293.66 : 220.0;
-      playTone(base, 0.55, 'sine', 0.09, base * 0.99, 0, 2);
-      playTone(base * 2.02, 0.34, 'triangle', 0.032, null, 0.01, 2);
+      playTone(base, 0.48, 'sine', 0.09, base * 0.99, 0, 1);
+      if (!ultraLite) playTone(base * 2.02, 0.3, 'triangle', 0.03, null, 0.01, 1);
     },
     redraw() {
-      [587.33, 880, 1174.66].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.065, null, i * 0.05));
+      (ultraLite ? [587.33, 1174.66] : [587.33, 880, 1174.66]).forEach((f, i) => playTone(f, 0.22, 'triangle', 0.065, null, i * 0.055));
     },
     achievement() {
-      [783.99, 1046.5, 1318.51].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.065, null, i * 0.055));
+      if (ultraLite) return;
+      const now = performance.now();
+      if (now - lastAchieveSfx < 1200) return;
+      lastAchieveSfx = now;
+      (liteMode ? [783.99, 1318.51] : [783.99, 1046.5, 1318.51]).forEach((f, i) => playTone(f, 0.2, 'triangle', 0.06, null, i * 0.06));
     },
     start() {
-      [587.33, 783.99, 1174.66].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.08, null, i * 0.06));
+      (ultraLite ? [587.33, 1174.66] : [587.33, 783.99, 1174.66]).forEach((f, i) => playTone(f, 0.22, 'triangle', 0.08, null, i * 0.06));
     },
     finish() {
-      [587.33, 659.25, 783.99, 880.0, 1174.66].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.075, null, i * 0.07));
+      const notes = ultraLite ? [587.33, 880, 1174.66] : liteMode ? [587.33, 783.99, 1174.66] : [587.33, 659.25, 783.99, 880.0, 1174.66];
+      notes.forEach((f, i) => playTone(f, 0.36, 'triangle', 0.072, null, i * 0.075));
     },
     firework() {
       const now = performance.now();
-      if (liteMode || now - lastFwSfx < 200) return;
+      if (liteMode || feverTimer > 0 || now - lastFwSfx < 350) return;
       lastFwSfx = now;
-      playTone(150 + Math.random() * 60, 0.2, 'sine', 0.025, 45);
+      playTone(150 + Math.random() * 60, 0.18, 'sine', 0.022, 45);
     },
     powerup() {
-      [659.25, 880, 1318.51].forEach((f, i) => playTone(f, 0.2, 'sine', 0.075, null, i * 0.04));
+      (ultraLite ? [659.25, 1318.51] : [659.25, 880, 1318.51]).forEach((f, i) => playTone(f, 0.18, 'sine', 0.07, null, i * 0.045));
     },
     block() {
-      [523.25, 1046.5].forEach((f, i) => playTone(f, 0.16, 'triangle', 0.085, 780, i * 0.03));
+      playTone(523.25, 0.14, 'triangle', 0.08, 780, 0, true);
+      if (!ultraLite) playTone(1046.5, 0.14, 'triangle', 0.06, 780, 0.03);
     },
     comboBurst() {
-      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.065, null, i * 0.035));
+      const notes = ultraLite ? [987.77, 1567.98] : liteMode ? [783.99, 1174.66] : [783.99, 987.77, 1174.66, 1567.98];
+      notes.forEach((f, i) => playTone(f, 0.2, 'triangle', 0.06, null, i * 0.04));
     },
     setComplete() {
-      // R46/R55: softer crisp 2-beat wooden clapper in triangle waveform
       playTone(880, 0.055, 'triangle', 0.04, 720, 0, true);
-      playTone(1046.5, 0.065, 'triangle', 0.045, 840, 0.095, true);
+      if (!ultraLite) playTone(1046.5, 0.065, 'triangle', 0.045, 840, 0.095, true);
     },
   };
   function playSfxAfterResume(fn) {
-    // R37/R51: wait for suspended AudioContext resume (activeVoices reset only in ensureAudio)
-    const ac = ensureAudio();
-    if (!soundOn || !ac) return;
-    if (ac.state === 'suspended') {
-      ac.resume().then(() => { if (!soundOn) return; fn(); }).catch(() => {});
+    const ac = ensureAudio(true);
+    if (!soundOn || !ac || audioDisabled) return;
+    if (ac.state === 'suspended' || ac.state === 'interrupted') {
+      ac.resume().then(() => { if (!soundOn || audioDisabled) return; fn(); }).catch(() => {});
     } else {
       fn();
     }
@@ -3573,16 +3698,19 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (_) {}
     syncSoundBtn();
     if (soundOn) {
-      const ac = ensureAudio();
-      if (ac && ac.state === 'suspended') {
+      audioDisabled = false;
+      audioFailCount = 0;
+      const ac = ensureAudio(true);
+      if (ac && (ac.state === 'suspended' || ac.state === 'interrupted')) {
         ac.resume().then(() => {
-          if (!soundOn) return;
-          activeVoices = 0;
+          if (!soundOn || audioDisabled) return;
           sfx.catch(2);
         }).catch(() => {});
       } else {
         sfx.catch(2);
       }
+    } else {
+      releaseAudioNodes();
     }
   });
 
@@ -3597,9 +3725,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
   }
   const extUrl = buildExternalBrowserUrl();
-  if (IS_LINE && ui.lineBanner) {
+  if ((IS_LINE || IS_ANDROID_WV) && ui.lineBanner) {
     ui.lineBanner.hidden = false;
-    if (extUrl && ui.openExtLink) {
+    if (extUrl && ui.openExtLink && IS_LINE) {
       ui.openExtLink.href = extUrl;
     } else if (ui.openExtLink) {
       ui.openExtLink.hidden = true;
@@ -3607,32 +3735,43 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
 
   function syncLiteBtn() {
+    refreshTierFlags();
     document.documentElement.classList.toggle('lite-mode', liteMode);
+    document.documentElement.classList.toggle('ultra-lite', ultraLite);
     if (ui.liteBtn) {
       ui.liteBtn.setAttribute('aria-pressed', String(liteMode));
-      ui.liteBtn.textContent = liteMode ? '軽ON' : '軽OFF';
+      ui.liteBtn.textContent = ultraLite ? '超軽' : liteMode ? '軽ON' : '軽OFF';
+      ui.liteBtn.title = autoDegraded ? '負荷検知により自動で超軽量動作中' : 'タップで通常 / 軽量 / 超軽量を切替';
     }
-    if (IS_LINE && ui.lineBanner) {
+    if ((IS_LINE || IS_ANDROID_WV) && ui.lineBanner) {
       const msg = ui.lineBanner.querySelector('span');
-      if (msg) msg.textContent = liteMode ? '軽量ON・外部へはLINEメニューからも可' : '通常モード・重い時は軽ONへ';
+      if (msg) {
+        msg.textContent = ultraLite
+          ? (autoDegraded ? '超軽量(自動保護)・外部ブラウザ推奨' : '超軽量ON・外部ブラウザでも快適')
+          : liteMode ? '軽量ON・重い時は「超軽」へ' : '通常モード・重い時は「超軽」へ';
+      }
     }
   }
   function trimPools() {
-    const mp = getMaxParticles(), mf = getMaxFireworks(), mt = getMaxTexts();
+    const mp = getMaxParticles(), mf = getMaxFireworks(), mt = getMaxTexts(), mi = getMaxItems();
     if (particles.length > mp) particles.splice(0, particles.length - mp);
     if (fireworks.length > mf) fireworks.splice(0, fireworks.length - mf);
     if (floatingTexts.length > mt) floatingTexts.splice(0, floatingTexts.length - mt);
+    if (items.length > mi) items.splice(0, items.length - mi);
   }
   if (ui.liteBtn) {
     ui.liteBtn.addEventListener('click', () => {
-      liteMode = !liteMode;
-      try { localStorage.setItem(LITE_KEY, liteMode ? '1' : '0'); } catch (_) {}
+      autoDegraded = false;
+      slowFrameStreak = 0;
+      perfTier = (perfTier + 1) % 3;
+      try { localStorage.setItem(LITE_KEY, String(perfTier)); } catch (_) {}
       syncLiteBtn();
       trimPools();
+      if (ultraLite) clearGlowSprites();
       initPetals();
       initStars();
-      resize();
-      if (!loopActive && !document.hidden) render();
+      resize(true);
+      if (!loopActive && !document.hidden && !ctxLost) render();
     });
   }
 
@@ -3656,18 +3795,27 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let sunDiscCache = null;
 
   function getGlowSprite(key, radius, stops) {
+    if (ultraLite && key !== 'sunHalo') return null;
     const hit = glowCache[key];
     if (hit) return hit;
     const size = Math.ceil(radius * 2);
     const oc = document.createElement('canvas');
     oc.width = size; oc.height = size;
     const og = oc.getContext('2d');
+    if (!og) return null;
     const g = og.createRadialGradient(radius, radius, stops[0][0], radius, radius, radius);
     for (const [, offset, col] of stops) g.addColorStop(offset, col);
     og.fillStyle = g;
     og.beginPath(); og.arc(radius, radius, radius, 0, Math.PI * 2); og.fill();
     glowCache[key] = oc;
     return oc;
+  }
+  function clearGlowSprites() {
+    for (const k of Object.keys(glowCache)) {
+      if (k === 'sunHalo') continue;
+      glowCache[k].width = 0; glowCache[k].height = 0;
+      delete glowCache[k];
+    }
   }
   function clearCaches() {
     if (sceneryCache) { sceneryCache.width = 0; sceneryCache.height = 0; sceneryCache = null; }
@@ -3683,10 +3831,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   function getSunDiscSprite() {
     if (sunDiscCache) return sunDiscCache;
-    const sz = 200;
+    const sz = ultraLite ? 128 : 200;
     const oc = document.createElement('canvas');
     oc.width = sz; oc.height = sz;
     const og = oc.getContext('2d');
+    if (!og) return null;
     const g = og.createLinearGradient(0, 0, 0, sz);
     g.addColorStop(0, '#fff4b8');
     g.addColorStop(0.55, '#ffaa44');
@@ -3699,16 +3848,18 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   function rebuildSceneryCache() {
     if (W <= 0 || H <= 0) return;
     if (!sceneryCache) sceneryCache = document.createElement('canvas');
+    const scLogicalH = Math.ceil(horizonY + 4);
     const cw = Math.max(1, Math.round(W * DPR));
-    const ch = Math.max(1, Math.round(H * DPR));
+    const ch = Math.max(1, Math.round(scLogicalH * DPR));
     if (sceneryW !== cw || sceneryH !== ch) {
       sceneryCache.width = cw;
       sceneryCache.height = ch;
       sceneryW = cw; sceneryH = ch;
     }
     const sg = sceneryCache.getContext('2d');
+    if (!sg) { sceneryCache = null; sceneryW = 0; sceneryH = 0; return; }
     sg.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sg.clearRect(0, 0, W, H);
+    sg.clearRect(0, 0, W, scLogicalH);
 
     const fujiW = Math.min(W * 0.88, 660);
     const fujiH = Math.min(horizonY * 0.54, 175);
@@ -3765,16 +3916,24 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     sg.restore();
   }
 
-  function resize() {
+  function resize(force = false) {
+    if (document.hidden || ctxLost || !ctx) return;
     const r = arena.getBoundingClientRect();
     const newW = Math.max(1, r.width);
     const newH = Math.max(1, r.height);
     const rawDpr = window.devicePixelRatio || 1;
-    const dprCap = liteMode ? 1.0 : 1.5;
-    const newDpr = Math.min(rawDpr, dprCap);
-    const newCw = Math.round(newW * newDpr);
-    const newCh = Math.round(newH * newDpr);
-    if (newCw === lastCanvasW && newCh === lastCanvasH && newDpr === lastCanvasDpr && sceneryCache) {
+    const dprCap = ultraLite ? 0.85 : liteMode ? 1.0 : 1.5;
+    let newDpr = Math.min(rawDpr, dprCap);
+    if (ultraLite) {
+      const px = newW * newH * newDpr * newDpr;
+      if (px > 260000) newDpr = Math.max(0.65, Math.sqrt(260000 / Math.max(1, newW * newH)));
+    }
+    const newCw = Math.max(1, Math.round(newW * newDpr));
+    const newCh = Math.max(1, Math.round(newH * newDpr));
+    if (!force && newCw === lastCanvasW && newCh === lastCanvasH && newDpr === lastCanvasDpr && sceneryCache) {
+      return;
+    }
+    if (!force && mode === 'playing' && lastCanvasW > 0 && Math.abs(newW - W) < 2 && Math.abs(newH - H) < 12 && newDpr === lastCanvasDpr) {
       return;
     }
     W = newW; H = newH; DPR = newDpr;
@@ -3795,7 +3954,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     cachedSkyGrad = null; cachedSkyKey = '';
     cachedWaterGrad = null; cachedWaterKey = '';
     rebuildSceneryCache();
-    if (!loopActive && !document.hidden && sceneryCache) render();
+    if (!loopActive && !document.hidden && sceneryCache && !ctxLost) render();
   }
 
   function clamp(v, min, max) {
@@ -3806,7 +3965,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let stars = [];
   const starBuckets = [[], [], []];
   function initStars() {
-    const count = liteMode ? 30 : 60;
+    const count = ultraLite ? 18 : liteMode ? 28 : 60;
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * W,
       y: Math.random() * (horizonY * 0.85),
@@ -3864,7 +4023,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (badgeTapCount === 7) {
         crownUnlocked = true;
         badgeTapCount = 0;
-        ensureAudio();
+        ensureAudio(true);
         sfx.rare();
         for (let i = 0; i < 4; i++) {
           launchFirework(W * (0.2 + i * 0.2), H * (0.18 + (i % 2) * 0.08), 1.3, true);
@@ -3908,7 +4067,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   let petals = [];
 
   function initPetals() {
-    const count = liteMode ? 8 : 16;
+    const count = ultraLite ? 4 : liteMode ? 8 : 16;
     petals = Array.from({ length: count }, () => ({
       x: Math.random() * 800,
       y: Math.random() * 600,
@@ -4057,16 +4216,21 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   // UI update
   const hudCache = {
-    score: '', time: '', urgent: null, combo: '', life: '', best: '',
+    scoreNum: -1, score: '', time: '', urgent: null, popFlip: false, combo: '', life: '',
+    bestKey: '', best: '', bestNow: -1,
     shield: null, magnet: null, magnetTxt: '', slow: null, slowTxt: '',
     setHide: null, setO: null, setK: null, setD: null, setDone: null,
-    fever: null, feverLabel: '', feverWidth: '',
+    fever: null, feverLabel: '', feverScale: -1,
     bestHide: null, bestPct: -1, bestOver: null,
   };
+  function clearUrgentPop() {
+    ui.time.classList.remove('urgent-pop-a', 'urgent-pop-b');
+  }
   function updateHud() {
     const cfg = getModeCfg();
-    const scoreTxt = score.toLocaleString();
-    if (hudCache.score !== scoreTxt) {
+    if (hudCache.scoreNum !== score) {
+      hudCache.scoreNum = score;
+      const scoreTxt = score.toLocaleString();
       hudCache.score = scoreTxt;
       ui.score.textContent = scoreTxt;
     }
@@ -4075,10 +4239,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (hudCache.time !== timeTxt) {
       hudCache.time = timeTxt;
       ui.time.textContent = timeTxt;
-      if (mode === 'playing' && t >= 1 && t <= 3) {
-        ui.time.classList.remove('urgent-pop');
-        void ui.time.offsetWidth;
-        ui.time.classList.add('urgent-pop');
+      if (mode === 'playing' && t >= 1 && t <= 3 && !ultraLite) {
+        hudCache.popFlip = !hudCache.popFlip;
+        ui.time.classList.remove('urgent-pop-a', 'urgent-pop-b');
+        ui.time.classList.add(hudCache.popFlip ? 'urgent-pop-a' : 'urgent-pop-b');
       }
     }
     const urgent = mode === 'playing' && t <= 10;
@@ -4096,23 +4260,30 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       hudCache.life = lifeTxt;
       ui.life.textContent = lifeTxt;
     }
-    const dailyBestNow = getActiveDailyBest();
-    let bestTxt;
-    if (playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0) {
-      bestTxt = `目標 ${activeChallenge.targetScore.toLocaleString()}`;
-    } else if (playRule === 'daily') {
-      if (mode === 'playing' && dailyBestNow > 0) {
-        const diff = score - dailyBestNow;
-        bestTxt = diff >= 0 ? `日替 +${diff.toLocaleString()}` : `あと ${(-diff).toLocaleString()}`;
+    const isChall = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0;
+    const isDaily = playRule === 'daily';
+    const targetBest = isChall ? activeChallenge.targetScore : isDaily ? getActiveDailyBest() : getBestScore();
+    const bestKey = `${mode}:${playRule}:${currentModeId}:${targetBest}:${isDaily && mode === 'playing' ? score : 0}`;
+    if (hudCache.bestKey !== bestKey) {
+      hudCache.bestKey = bestKey;
+      hudCache.bestNow = targetBest;
+      let bestTxt;
+      if (isChall) {
+        bestTxt = `目標 ${targetBest.toLocaleString()}`;
+      } else if (isDaily) {
+        if (mode === 'playing' && targetBest > 0) {
+          const diff = score - targetBest;
+          bestTxt = diff >= 0 ? `日替 +${diff.toLocaleString()}` : `あと ${(-diff).toLocaleString()}`;
+        } else {
+          bestTxt = `日替 ${targetBest.toLocaleString()}`;
+        }
       } else {
-        bestTxt = `日替 ${dailyBestNow.toLocaleString()}`;
+        bestTxt = `${cfg.label} ${targetBest.toLocaleString()}`;
       }
-    } else {
-      bestTxt = `${cfg.label} ${getBestScore().toLocaleString()}`;
-    }
-    if (hudCache.best !== bestTxt) {
-      hudCache.best = bestTxt;
-      ui.bestMini.textContent = bestTxt;
+      if (hudCache.best !== bestTxt) {
+        hudCache.best = bestTxt;
+        ui.bestMini.textContent = bestTxt;
+      }
     }
 
     const hideShield = !(mode === 'playing' && shieldCount > 0);
@@ -4165,28 +4336,25 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       hudCache.feverLabel = fLabel;
       ui.feverLabel.textContent = fLabel;
     }
-    const pct = isFever ? (feverTimer / FEVER_DURATION) * 100 : (feverCharge / FEVER_GOAL) * 100;
-    const fWidth = `${Math.round(clamp(pct, 0, 100) * 10) / 10}%`;
-    if (hudCache.feverWidth !== fWidth) {
-      hudCache.feverWidth = fWidth;
-      ui.feverFill.style.width = fWidth;
+    const frac = isFever ? (feverTimer / FEVER_DURATION) : (feverCharge / FEVER_GOAL);
+    const fScale = Math.round(clamp(frac, 0, 1) * 50) / 50; // 2% steps, compositor-only scaleX
+    if (hudCache.feverScale !== fScale) {
+      hudCache.feverScale = fScale;
+      ui.feverFill.style.transform = `scaleX(${fScale})`;
     }
     if (ui.bestProgressWrap && ui.bestProgressFill) {
-      const bestNow = playRule === 'challenge' && activeChallenge && activeChallenge.targetScore > 0
-        ? activeChallenge.targetScore
-        : playRule === 'daily' ? getActiveDailyBest() : getBestScore();
-      const hideBest = mode !== 'playing' || bestNow <= 0;
+      const hideBest = mode !== 'playing' || targetBest <= 0;
       if (hudCache.bestHide !== hideBest) {
         hudCache.bestHide = hideBest;
         ui.bestProgressWrap.hidden = hideBest;
       }
       if (!hideBest) {
-        const bp = Math.min(100, Math.floor((score / bestNow) * 100));
+        const bp = Math.min(100, Math.floor((score / targetBest) * 100));
         if (hudCache.bestPct !== bp) {
           hudCache.bestPct = bp;
-          ui.bestProgressFill.style.width = `${bp}%`;
+          ui.bestProgressFill.style.transform = `scaleX(${(bp / 100).toFixed(2)})`;
         }
-        const over = score > bestNow;
+        const over = score > targetBest;
         if (hudCache.bestOver !== over) {
           hudCache.bestOver = over;
           ui.bestProgressWrap.classList.toggle('surpassed', over);
@@ -4259,10 +4427,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     if (ui.omikujiSlip) {
       ui.omikujiSlip.classList.toggle('rare-god', Boolean(fortune.rare));
       ui.omikujiSlip.classList.toggle('is-kyou', Boolean(fortune.kyou));
-      if (pulse) {
+      if (pulse && !ultraLite) {
         ui.omikujiSlip.classList.remove('pulse');
-        void ui.omikujiSlip.offsetWidth;
-        ui.omikujiSlip.classList.add('pulse');
+        requestAnimationFrame(() => { if (ui.omikujiSlip) ui.omikujiSlip.classList.add('pulse'); });
       }
     }
     syncRedrawBtnState();
@@ -4301,7 +4468,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const maxP = getMaxParticles();
     const maxF = getMaxFireworks();
     const budget = maxP - particles.length;
-    const baseCount = liteMode ? 12 : 24;
+    const baseCount = ultraLite ? 6 : liteMode ? 10 : 18;
     const count = Math.max(0, Math.min(Math.round(baseCount * power), budget));
     const ring = {
       x, y, r: 2, maxR: 38 * power, alpha: 0.7, color: palette[0],
@@ -4329,7 +4496,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   function spawnBurst(x, y, color, count = 14, speed = 130) {
     const maxP = getMaxParticles();
-    const targetCount = liteMode ? Math.max(4, Math.round(count * 0.5)) : count;
+    const targetCount = ultraLite ? Math.max(3, Math.round(count * 0.3)) : liteMode ? Math.max(4, Math.round(count * 0.5)) : count;
     const room = maxP - particles.length;
     if (room < targetCount) particles.splice(0, Math.min(particles.length, targetCount - room));
     for (let i = 0; i < targetCount && particles.length < maxP; i++) {
@@ -4368,6 +4535,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   // Item spawning
   function spawnItem() {
+    if (items.length >= getMaxItems()) return;
     const cfg = getModeCfg();
     const progress = clamp(elapsed / cfg.duration, 0, 1);
     const isFever = feverTimer > 0;
@@ -4427,13 +4595,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
 
   function convertYakuToGold() {
+    let bursts = 0;
+    const maxBursts = ultraLite ? 2 : liteMode ? 3 : 5;
     for (const it of items) {
       if (it.type === 'yaku') {
         it.type = 'goldBag';
         it.pts = 300;
-        // Keep small fever value so converted gold bags caught just after fever ends charge the gauge
         it.fever = 8;
-        spawnBurst(it.x, it.y, '#ffd76b', 10, 95);
+        if (bursts < maxBursts) {
+          bursts++;
+          spawnBurst(it.x, it.y, '#ffd76b', ultraLite ? 3 : 4, 90);
+        }
       }
     }
   }
@@ -4447,9 +4619,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     convertYakuToGold();
     if (!skipSfx) sfx.fever();
     addText(W / 2, H * yRatio, already ? 'フィーバー延長!!' : '開運フィーバー!!', '#fff3a1', 30);
-    launchFirework(W * 0.28, H * 0.26, 1.2, true);
-    launchFirework(W * 0.72, H * 0.24, 1.2, true);
-    ui.bottomStatus.innerHTML = '<b>★ フィーバー中！</b> スコア2倍＆厄玉ゼロ！';
+    if (!ultraLite) launchFirework(W * 0.28, H * 0.26, liteMode ? 0.95 : 1.15, true);
+    if (!liteMode) launchFirework(W * 0.72, H * 0.24, 1.15, true);
+    ui.bottomStatus.textContent = '★ フィーバー中！ スコア2倍＆厄玉ゼロ！';
   }
 
   function pauseGame() {
@@ -4457,11 +4629,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     paused = true;
     countdownFlash = 0;
     clearHeldInputs();
+    flushTitles();
     ui.pauseOverlay.hidden = false;
     ui.pauseBtn.hidden = true;
     ui.bottomStatus.textContent = '一時停止中：「ゲームを再開」で安全に戻れます。';
     stopLoop();
-    render();
+    if (!document.hidden && !ctxLost) render();
   }
   function resumeGame() {
     if (mode !== 'playing' || !paused) return;
@@ -4544,6 +4717,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     };
     items = [];
     floatingTexts = [];
+    particles.length = 0;
+    fireworks.length = 0;
+    slowFrameStreak = 0;
     player.x = W / 2;
     player.targetX = W / 2;
     player.vx = 0;
@@ -4551,7 +4727,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     player.happyTimer = 0;
     player.hurtTimer = 0;
     player.usingPointer = false;
-    ui.time.classList.remove('urgent-pop');
+    clearUrgentPop();
     ui.shareToast.textContent = '';
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = true;
@@ -4561,8 +4737,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.bottomStatus.textContent = `【${cfg.label}】縁起物をキャッチ！厄玉だけよけよう！`;
     updateHud();
     startLoop();
-    launchFirework(W * 0.3, H * 0.25, 1.0, true);
-    launchFirework(W * 0.7, H * 0.28, 1.0, true);
+    if (!ultraLite) launchFirework(W * 0.3, H * 0.25, liteMode ? 0.85 : 1.0, true);
+    if (!liteMode) launchFirework(W * 0.7, H * 0.28, 1.0, true);
   }
 
   function evaluateTitles(reason, goalCleared) {
@@ -4589,7 +4765,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       }
     }
     if (newlyUnlocked.length > 0) {
-      try { localStorage.setItem(TITLES_KEY, JSON.stringify(unlockedTitles)); } catch (_) {}
+      titlesDirty = true;
       for (const m of newlyUnlocked.slice(0, 2)) {
         queueToast(`${m.icon} 実績解除！ ${m.name}`);
       }
@@ -4709,9 +4885,10 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     saveStats();
     const goalCleared = activeGoalTarget > 0 && score >= activeGoalTarget;
     lastTitleName = evaluateTitles(reason, goalCleared);
+    flushTitles();
     lastOmikuji = drawOmikuji(score, false);
     recordOmikuji(lastOmikuji);
-    ui.time.classList.remove('urgent-pop');
+    clearUrgentPop();
     // R48/R49: Update daily challenge best per mode anchored to startGame() date
     const runDayKey = lastRunDate || getTodayStampKey();
     if (lastRunRule === 'daily') {
@@ -4811,12 +4988,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.shareToast.textContent = '';
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.resultOverlay.hidden = false;
-    ui.bottomStatus.innerHTML = '結果をシェアしてみんなと<b>2027年の運勢</b>を比べよう！';
+    ui.bottomStatus.textContent = '結果をシェアしてみんなと2027年の運勢を比べよう！';
     syncModeButtons();
     updateHud();
-    launchFirework(W * 0.25, H * 0.22, 1.35, true);
-    launchFirework(W * 0.5, H * 0.18, 1.45, true);
-    launchFirework(W * 0.75, H * 0.22, 1.35, true);
+    if (!ultraLite) launchFirework(W * 0.25, H * 0.22, liteMode ? 1.0 : 1.35, true);
+    launchFirework(W * 0.5, H * 0.18, ultraLite ? 0.95 : liteMode ? 1.1 : 1.45, true);
+    if (!liteMode) launchFirework(W * 0.75, H * 0.22, 1.35, true);
   }
 
   function backToTitle() {
@@ -4827,8 +5004,11 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     zoomPunch = 0;
     countdownFlash = 0;
     lastCountdownBell = 4;
-    ui.time.classList.remove('urgent-pop');
+    clearUrgentPop();
+    flushTitles();
     items = [];
+    particles.length = 0;
+    fireworks.length = 0;
     feverTimer = 0;
     shieldCount = 0;
     magnetTimer = 0;
@@ -4840,7 +5020,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ui.resultOverlay.hidden = true;
     if (ui.copyFallbackBox) { ui.copyFallbackBox.hidden = true; ui.copyFallbackBox.value = ''; }
     ui.titleOverlay.hidden = false;
-    ui.bottomStatus.innerHTML = 'ドラッグ・マウス・<b>← →</b>キーで羊を動かそう！';
+    ui.bottomStatus.textContent = 'ドラッグ・マウス・← →キーで羊を動かそう！';
     syncModeButtons();
     updateHud();
     startLoop();
@@ -5012,6 +5192,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       c = document.createElement('canvas');
       c.width = Math.round(cw * scale); c.height = Math.round(ch * scale);
       const g = c.getContext('2d');
+      if (!g) throw new Error('no-2d-ctx');
       if (scale !== 1) g.scale(scale, scale);
 
       const bg = g.createLinearGradient(0, 0, 0, ch);
@@ -5287,6 +5468,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   // Update simulation
   function update(dt) {
     if (paused) return;
+    reapVoices(false);
     if (zoomPunch > 0) zoomPunch = Math.max(0, zoomPunch - dt * 5.2);
     if (countdownFlash > 0) countdownFlash = Math.max(0, countdownFlash - dt * 2.1);
     if (hitstopTimer > 0) {
@@ -5304,8 +5486,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const x = W * (0.14 + Math.random() * 0.72);
       const y = H * (0.14 + Math.random() * 0.30);
       launchFirework(x, y, inFever ? (liteMode ? 1.0 : 1.25) : 0.9, inTitle);
-      const baseInt = inFever ? 0.52 : inTitle ? 1.35 : 1.7;
-      fireworkTimer = (baseInt + Math.random() * (inFever ? 0.4 : 1.1)) * (liteMode ? 1.9 : 1);
+      const baseInt = inFever ? (ultraLite ? 3.2 : liteMode ? 2.2 : 1.1) : inTitle ? 1.6 : 1.9;
+      const spread = inFever ? (ultraLite ? 1.0 : liteMode ? 0.8 : 0.6) : 1.0;
+      fireworkTimer = (baseInt + Math.random() * spread) * (ultraLite ? 1.25 : liteMode ? 1.15 : 1);
     }
 
     // Petals
@@ -5408,9 +5591,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       const cfg = getModeCfg();
       const progress = clamp(elapsed / cfg.duration, 0, 1);
       spawnItem();
-      if (feverTimer > 0 && spawnRng() < 0.35) spawnItem();
+      if (feverTimer > 0 && !ultraLite && items.length < getMaxItems() && spawnRng() < 0.28) spawnItem();
       spawnTimer = feverTimer > 0
-        ? 0.26 + spawnRng() * 0.16
+        ? (ultraLite ? 0.36 : 0.29) + spawnRng() * 0.18
         : Math.max(cfg.spawnMin, cfg.spawnBase - progress * 0.28) + spawnRng() * 0.16;
     }
 
@@ -5471,7 +5654,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
             sfx.setComplete();
             spawnBurst(W / 2, H * 0.42, '#ffe066', 20, 175);
             addText(W / 2, H * 0.36, `三が日セット！ +${setBonus}`, '#ffe066', 24);
-            launchFirework(W * 0.5, H * 0.24, 1.0, true);
+            if (!ultraLite && feverTimer <= 0) launchFirework(W * 0.5, H * 0.24, liteMode ? 0.85 : 1.0, true);
           }
         }
         const comboMult = 1 + Math.min(combo - 1, 20) * 0.1;
@@ -5484,8 +5667,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
         if (combo === 10 || combo === 20 || combo === 30 || combo === 40 || (combo > 40 && combo % 10 === 0)) {
           sfx.comboBurst();
-          launchFirework(W * 0.22, H * 0.24, 1.15, true);
-          launchFirework(W * 0.78, H * 0.22, 1.15, true);
+          if (!ultraLite && feverTimer <= 0) launchFirework(W * 0.22, H * 0.24, liteMode ? 0.9 : 1.15, true);
+          if (!liteMode && feverTimer <= 0) launchFirework(W * 0.78, H * 0.22, 1.15, true);
           addText(W / 2, H * 0.28, `${combo} COMBO!!`, '#fff3a1', 26);
         }
 
@@ -5533,7 +5716,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           if (!liteMode) hitstopTimer = 0.075;
           zoomPunch = 1;
           sfx.sheep();
-          spawnBurst(it.x, it.y, '#ffe066', 28, 210);
+          spawnBurst(it.x, it.y, '#ffe066', ultraLite ? 6 : liteMode ? 10 : 20, 195);
           addText(it.x, Math.max(H * 0.44, it.y - 18), `黄金未 +${earned}!`, '#fff3a1', 26);
           activateFever(0.24, true);
         } else {
@@ -5541,7 +5724,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
           const col = it.type === 'goldBag' ? '#ffd76b' : it.type === 'daruma' ? '#ff6b6b' : '#ffe6a3';
           spawnBurst(it.x, it.y, col, it.type === 'goldBag' ? 20 : 12, it.type === 'goldBag' ? 175 : 130);
           addText(it.x, it.y - 12, `+${earned}`, it.type === 'goldBag' ? '#fff08a' : '#ffffff', it.type === 'goldBag' ? 22 : 18);
-          if (it.type === 'goldBag') {
+          if (it.type === 'goldBag' && !ultraLite && feverTimer <= 0) {
             launchFirework(it.x, Math.max(H * 0.18, it.y - 120), 0.75, true);
           }
           addFeverCharge(it.fever * cfg.feverGainMul);
@@ -5677,15 +5860,14 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     const sunX = W * 0.5;
     const sunY = lerp(horizonY + sunR * 0.45, horizonY - sunR * 0.68, Math.pow(rawProg, 0.85));
 
-    // Rotating golden sunbeams
-    if (rawProg > 0.15 || isFever) {
+    // Rotating golden sunbeams (skipped in ultra-lite, halved in fever/normal for Android WebView stability)
+    if (!ultraLite && (rawProg > 0.15 || isFever)) {
       ctx.save();
       ctx.translate(sunX, sunY);
       ctx.rotate(bgClock * 0.08);
-      const beamAlpha = isFever ? 0.2 : clamp((rawProg - 0.12) * 0.26, 0, 0.22);
-      const rayCount = liteMode ? 6 : 12;
-      const rayLen = Math.hypot(W * 0.5, horizonY) * 1.05;
-      ctx.fillStyle = `rgba(255,226,122,${beamAlpha})`;
+      const rayCount = liteMode ? 4 : 6;
+      const rayLen = Math.hypot(W * 0.5, horizonY) * 1.02;
+      ctx.fillStyle = isFever ? 'rgba(255,226,122,0.18)' : (rawProg > 0.6 ? 'rgba(255,226,122,0.16)' : 'rgba(255,226,122,0.10)');
       const step = (Math.PI * 2) / rayCount;
       ctx.beginPath();
       for (let i = 0; i < rayCount; i++) {
@@ -5705,12 +5887,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       [0, 0.32, 'rgba(255,148,74,0.55)'],
       [0, 1, 'rgba(255,120,60,0)'],
     ]);
-    const haloD = sunR * 5;
-    ctx.drawImage(sunHalo, sunX - haloD / 2, sunY - haloD / 2, haloD, haloD);
+    if (sunHalo) {
+      const haloD = sunR * (ultraLite ? 4.0 : 5.0);
+      ctx.drawImage(sunHalo, sunX - haloD / 2, sunY - haloD / 2, haloD, haloD);
+    }
 
-    // Sun disc (cached offscreen sprite)
+    // Sun disc (cached offscreen sprite with fallback circle)
     const discSprite = getSunDiscSprite();
-    ctx.drawImage(discSprite, sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+    if (discSprite) ctx.drawImage(discSprite, sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+    else { ctx.fillStyle = '#ffaa44'; ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill(); }
 
     // Fireworks behind clouds/Fuji
     for (const fw of fireworks) {
@@ -5740,7 +5925,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
 
     // Mt. Fuji silhouette with snow cap
-    if (sceneryCache) ctx.drawImage(sceneryCache, 0, 0, W, H);
+    if (sceneryCache) ctx.drawImage(sceneryCache, 0, 0, W, Math.ceil(horizonY + 4));
 
     // Lake / ground reflection (quantized cache)
     const waterKey = `${isFever ? 1 : 0}:${progStep}:${Math.round(horizonY)}:${Math.round(H)}`;
@@ -5754,10 +5939,9 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ctx.fillStyle = cachedWaterGrad;
     ctx.fillRect(0, horizonY, W, H - horizonY);
 
-    // Shimmering sunrise reflection on water
-    const reflAlpha = 0.25 + rawProg * 0.35;
-    ctx.fillStyle = `rgba(255,215,107,${reflAlpha})`;
-    const reflCount = liteMode ? 4 : 8;
+    // Shimmering sunrise reflection on water (quantized color, no per-frame string churn)
+    ctx.fillStyle = rawProg > 0.65 ? 'rgba(255,215,107,0.55)' : rawProg > 0.35 ? 'rgba(255,215,107,0.40)' : 'rgba(255,215,107,0.28)';
+    const reflCount = ultraLite ? 3 : liteMode ? 4 : 8;
     for (let i = 0; i < reflCount; i++) {
       const ry = horizonY + 8 + i * ((H - horizonY) * (0.68 / reflCount));
       const rw = (sunR * 1.65 - i * 6) + Math.sin(bgClock * 3 + i * 1.1) * 14;
@@ -5790,7 +5974,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       [2, 0, 'rgba(255,140,80,0.45)'],
       [0, 1, 'rgba(255,100,60,0)'],
     ]);
-    ctx.drawImage(lg, -30, -12, 60, 60);
+    if (lg) ctx.drawImage(lg, -30, -12, 60, 60);
 
     ctx.fillStyle = '#e63946';
     ctx.beginPath();
@@ -5961,12 +6145,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     ctx.stroke();
 
     // Lacquered vermilion tray (held above the sheep head to catch blessings!)
-    if (feverTimer > 0) {
+    if (feverTimer > 0 && !ultraLite) {
       const fa = getGlowSprite('feverAura', 60, [
         [8, 0, 'rgba(255,230,110,0.6)'],
         [0, 1, 'rgba(255,180,50,0)'],
       ]);
-      ctx.drawImage(fa, -60, -108, 120, 120);
+      if (fa) ctx.drawImage(fa, -60, -108, 120, 120);
     }
 
     // Tray arms
@@ -6006,7 +6190,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [0, 0.85, 'rgba(123,216,255,0.22)'],
         [0, 1, 'rgba(255,230,130,0.48)'],
       ]);
-      ctx.drawImage(sg, -58, -82, 116, 116);
+      if (sg) ctx.drawImage(sg, -58, -82, 116, 116);
       ctx.strokeStyle = '#9be4ff';
       ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.arc(0, -24, 56, 0, Math.PI * 2); ctx.stroke();
@@ -6023,12 +6207,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
     if (it.type === 'otoshidama' || it.type === 'goldBag') {
       const isGold = it.type === 'goldBag';
-      if (isGold) {
+      if (isGold && !ultraLite) {
         const gl = getGlowSprite('goldBag', 32, [
           [6, 0, 'rgba(255,235,130,0.75)'],
           [0, 1, 'rgba(255,190,40,0)'],
         ]);
-        ctx.drawImage(gl, -32, -32, 64, 64);
+        if (gl) ctx.drawImage(gl, -32, -32, 64, 64);
       }
       ctx.fillStyle = isGold ? '#ffd75e' : '#e63946';
       ctx.strokeStyle = isGold ? '#fff5be' : '#ffd76b';
@@ -6096,7 +6280,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [6, 0, 'rgba(255,240,120,0.9)'],
         [0, 1, 'rgba(255,180,30,0)'],
       ]);
-      ctx.drawImage(gl, -38, -38, 76, 76);
+      if (gl) ctx.drawImage(gl, -38, -38, 76, 76);
 
       ctx.fillStyle = '#ffe066';
       const puffs = [[-13, -6, 10], [0, -13, 12], [13, -6, 10], [-10, 7, 10], [10, 7, 10], [0, 2, 13]];
@@ -6120,7 +6304,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [4, 0, 'rgba(130,245,190,0.65)'],
         [0, 1, 'rgba(60,210,140,0)'],
       ]);
-      ctx.drawImage(gl, -30, -30, 60, 60);
+      if (gl) ctx.drawImage(gl, -30, -30, 60, 60);
 
       ctx.fillStyle = '#f8fff8';
       ctx.strokeStyle = '#2f9e6b';
@@ -6140,7 +6324,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [5, 0, 'rgba(123,216,255,0.82)'],
         [0, 1, 'rgba(56,189,248,0)'],
       ]);
-      ctx.drawImage(gl, -31, -31, 62, 62);
+      if (gl) ctx.drawImage(gl, -31, -31, 62, 62);
       ctx.fillStyle = '#2563eb';
       ctx.strokeStyle = '#ffd76b';
       ctx.lineWidth = 2;
@@ -6160,7 +6344,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [5, 0, 'rgba(216,158,255,0.82)'],
         [0, 1, 'rgba(168,85,247,0)'],
       ]);
-      ctx.drawImage(gl, -32, -32, 64, 64);
+      if (gl) ctx.drawImage(gl, -32, -32, 64, 64);
       ctx.strokeStyle = '#d946ef';
       ctx.lineWidth = 7;
       ctx.lineCap = 'butt';
@@ -6181,7 +6365,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [5, 0, 'rgba(255,224,130,0.82)'],
         [0, 1, 'rgba(255,193,7,0)'],
       ]);
-      ctx.drawImage(gl, -32, -32, 64, 64);
+      if (gl) ctx.drawImage(gl, -32, -32, 64, 64);
       ctx.fillStyle = '#fff9ec'; ctx.strokeStyle = '#e5a52a'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.ellipse(0, 2, 16, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-14, -20); ctx.lineTo(-3, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -6198,7 +6382,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
         [8, 0, 'rgba(255,60,95,0.55)'],
         [0, 1, 'rgba(90,10,50,0)'],
       ]);
-      ctx.drawImage(gl, -29, -29, 58, 58);
+      if (gl) ctx.drawImage(gl, -29, -29, 58, 58);
 
       // Spikes
       ctx.fillStyle = '#ff4d6d';
@@ -6229,6 +6413,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
 
   function render() {
+    if (ctxLost || !ctx) return;
     ctx.save();
     if (zoomPunch > 0 && !liteMode) {
       const z = 1 + Math.sin(zoomPunch * Math.PI) * 0.022;
@@ -6238,8 +6423,8 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       ctx.scale(z, z);
       ctx.translate(-px, -py);
     }
-    if (shakeTimer > 0) {
-      const m = shakeMag * (shakeTimer / 0.32);
+    if (shakeTimer > 0 && !ultraLite) {
+      const m = (liteMode ? 0.55 : 1) * shakeMag * (shakeTimer / 0.32);
       ctx.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2);
     }
 
@@ -6285,12 +6470,17 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     // Player sheep
     drawPlayer();
 
-    // Burst & firework particles
-    const fastRectParticles = liteMode || feverTimer > 0 || particles.length > 90;
+    // Burst & firework particles (quantized alpha buckets to minimize state switches)
+    const fastRectParticles = liteMode || feverTimer > 0 || particles.length > 72;
     let lastParticleColor = '';
+    let lastParticleAlpha = -1;
     for (const p of particles) {
-      const a = clamp(p.life / p.maxLife, 0, 1);
-      ctx.globalAlpha = a;
+      const rawA = clamp(p.life / p.maxLife, 0, 1);
+      const a = rawA < 0.35 ? 0.35 : rawA < 0.72 ? 0.68 : 1;
+      if (lastParticleAlpha !== a) {
+        lastParticleAlpha = a;
+        ctx.globalAlpha = a;
+      }
       if (lastParticleColor !== p.color) {
         lastParticleColor = p.color;
         ctx.fillStyle = p.color;
@@ -6306,13 +6496,16 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     }
     ctx.globalAlpha = 1;
 
-    // Floating score popups
+    // Floating score popups (skip heavy strokeText in lite/ultra-lite)
     ctx.textAlign = 'center';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(24,10,36,0.85)';
+    if (!liteMode) {
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(24,10,36,0.85)';
+    }
     let lastFontSize = -1;
     for (const t of floatingTexts) {
-      const a = clamp(t.life / t.maxLife, 0, 1);
+      const rawA = clamp(t.life / t.maxLife, 0, 1);
+      const a = rawA < 0.4 ? 0.45 : rawA < 0.75 ? 0.8 : 1;
       ctx.globalAlpha = a;
       if (lastFontSize !== t.size) {
         lastFontSize = t.size;
@@ -6321,26 +6514,28 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       if (t.textHalf < 0) t.textHalf = (ctx.measureText(t.text).width || 0) * 0.5 + 10;
       const halfW = Math.min(W * 0.45, t.textHalf);
       const tx = clamp(t.x, halfW, Math.max(halfW, W - halfW));
-      ctx.strokeText(t.text, tx, t.y);
+      if (!liteMode) ctx.strokeText(t.text, tx, t.y);
       ctx.fillStyle = t.color;
       ctx.fillText(t.text, tx, t.y);
     }
     ctx.globalAlpha = 1;
 
-    // Subtle golden fever vignette border
+    // Subtle golden fever vignette border (no per-frame rgba string churn)
     if (mode === 'playing' && feverTimer > 0) {
-      ctx.strokeStyle = `rgba(255,222,115,${0.35 + Math.sin(bgClock * 12) * 0.2})`;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(4, 4, W - 8, H - 8);
+      ctx.strokeStyle = ultraLite ? 'rgba(255,222,115,0.48)' : (Math.sin(bgClock * 10) > 0 ? 'rgba(255,222,115,0.52)' : 'rgba(255,200,90,0.28)');
+      ctx.lineWidth = ultraLite ? 5 : 7;
+      ctx.strokeRect(3, 3, W - 6, H - 6);
     } else if (mode === 'playing' && slowTimer > 0) {
-      ctx.fillStyle = 'rgba(130,195,255,0.10)';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = `rgba(170,220,255,${0.32 + Math.sin(bgClock * 7) * 0.14})`;
-      ctx.lineWidth = 6;
+      if (!ultraLite) {
+        ctx.fillStyle = 'rgba(130,195,255,0.08)';
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.strokeStyle = ultraLite ? 'rgba(170,220,255,0.4)' : (Math.sin(bgClock * 6) > 0 ? 'rgba(170,220,255,0.44)' : 'rgba(170,220,255,0.24)');
+      ctx.lineWidth = 5;
       ctx.strokeRect(3, 3, W - 6, H - 6);
     }
     if (mode === 'playing' && countdownFlash > 0 && !liteMode) {
-      ctx.fillStyle = `rgba(255,232,140,${(countdownFlash * 0.24).toFixed(3)})`;
+      ctx.fillStyle = countdownFlash > 0.3 ? 'rgba(255,232,140,0.14)' : 'rgba(255,232,140,0.07)';
       ctx.fillRect(0, 0, W, H);
     }
 
@@ -6367,15 +6562,37 @@ html.lite-mode .set-chip .lit{text-shadow:none}
   }
   function frame(now) {
     rafId = 0;
-    if (!loopActive || document.hidden || paused) {
+    if (!loopActive || document.hidden || paused || ctxLost) {
       loopActive = false;
       return;
     }
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    const elapsedMs = now - lastTime;
+    // Ultra-lite 30fps pacing prevents thermal/GPU exhaustion on WebView devices
+    if (ultraLite && mode === 'playing' && elapsedMs < 31) {
+      if (loopActive && !document.hidden && !paused) rafId = requestAnimationFrame(frame);
+      return;
+    }
+    // Auto-degrade watchdog during active play if sustained severe jank occurs
+    if (mode === 'playing' && !autoDegraded && getEffectiveTier() < 2 && elapsedMs < 500) {
+      slowFrameAvgMs = slowFrameAvgMs * 0.85 + elapsedMs * 0.15;
+      if (elapsedMs > 70) slowFrameStreak++;
+      else slowFrameStreak = Math.max(0, slowFrameStreak - 1);
+      if (slowFrameStreak >= 8 || slowFrameAvgMs > 62) {
+        autoDegraded = true;
+        syncLiteBtn();
+        trimPools();
+        clearGlowSprites();
+        initPetals();
+        initStars();
+        resize(true);
+        queueToast('🛡 安定動作のため超軽量モードへ切替');
+      }
+    }
+    const dt = Math.min(0.05, Math.max(0.001, elapsedMs / 1000));
     lastTime = now;
     update(dt);
     render();
-    if (loopActive && !document.hidden && !paused) {
+    if (loopActive && !document.hidden && !paused && !ctxLost) {
       rafId = requestAnimationFrame(frame);
     }
   }
@@ -6393,10 +6610,12 @@ html.lite-mode .set-chip .lit{text-shadow:none}
       clearHeldInputs();
       persistNick();
       persistMotto();
+      flushTitles();
       clearTimeout(resizeDebounceTimer);
       resizeDebounceTimer = 0;
       clearToast(false);
       if (mode === 'playing' && !paused) pauseGame();
+      reapVoices(true);
       if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
     } else {
       if (mode === 'title') syncRuleUI();
@@ -6411,14 +6630,15 @@ html.lite-mode .set-chip .lit{text-shadow:none}
     clearHeldInputs();
     persistNick();
     persistMotto();
+    flushTitles();
     clearTimeout(resizeDebounceTimer);
     resizeDebounceTimer = 0;
     closeImgPreview();
     clearToast(true);
+    releaseAudioNodes();
     if (audioCtx && audioCtx.state !== 'closed') {
       audioCtx.close().catch(() => {});
       audioCtx = null;
-      activeVoices = 0;
     }
     clearCaches();
   });
@@ -6434,7 +6654,7 @@ html.lite-mode .set-chip .lit{text-shadow:none}
 
   const scheduleResize = () => {
     clearTimeout(resizeDebounceTimer);
-    resizeDebounceTimer = setTimeout(resize, 80);
+    resizeDebounceTimer = setTimeout(() => resize(false), 140);
   };
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scheduleResize).observe(arena);
   else window.addEventListener('resize', scheduleResize);
